@@ -9,8 +9,15 @@ qmk_image := "ghcr.io/qmk/qmk_cli:latest"
 default:
     @just --list
 
-# Everything quick without hardware or Docker (firmware link, greyd, configurator, FreeCAD add-on, PCB generator, pins)
-test: test-firmware test-host test-configurator test-freecad pcb-test check
+# Everything quick without hardware or Docker (firmware link, greyd, configurator, FreeCAD add-on, PCB generator, pins, release packager)
+test: test-firmware test-host test-configurator test-freecad pcb-test test-tools check
+
+test-tools:
+    cd {{root}} && python3 -B -m unittest discover -s tools -p 'test_*.py'
+
+# Build and verify a release archive (.tar.gz + .sha256) in .build/release/
+release-bundle version="dev":
+    python3 {{root}}/tools/package_release.py --version {{version}} --out {{root}}/.build/release --verify
 
 test-firmware:
     mkdir -p {{root}}/.build

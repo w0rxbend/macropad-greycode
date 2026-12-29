@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  firmware-and-pins:
+    name: Firmware Hostlink & Pin Contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify pin contract against board.toml
+        run: python3 tools/check_pins.py
+
+      - name: Run firmware hostlink C tests (ASan + UBSan)
+        run: |
+          mkdir -p .build
+          gcc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
+            -Ifirmware/greycode -DVECTORS='"firmware/test/vectors.txt"' \
+            firmware/greycode/hostlink.c firmware/test/test_hostlink.c \
+            -o .build/test_hostlink
+          .build/test_hostlink
+
+      - name: Verify committed Vial UF2 binary header
+        run: |
+          python3 -c '
+          import pathlib, sys
+          sys.path.insert(0, "tools")
+          import package_release
+          package_release.validate_uf2(pathlib.Path("firmware/dist/greycode_vial.uf2"))
+          print("UF2 header OK")
+          '
+
+  host-rust:
+    name: Host Daemon & CLI (greyd / greyctl)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: host
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: host
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Run unit tests
+        run: cargo test --locked
+
+      - name: Build release binaries
+        run: cargo build --release --locked
+
+  configurator:
+    name: Configurator (Core & UI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: configurator/core
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check configurator core formatting
+        working-directory: configurator/core
+        run: cargo fmt --check
+
+      - name: Run configurator core clippy
+        working-directory: configurator/core
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Run configurator core tests
+        working-directory: configurator/core
+        run: cargo test --locked
+
+      - name: Run configurator UI tests
+        working-directory: configurator/ui
+        run: node --test test/
+
+  pcb-freecad-release-check:
+    name: PCB, FreeCAD & Release Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run FreeCAD add-on tests
+        run: python3 -B -m unittest discover -s freecad/tests
+
+      - name: Run PCB generator & order-file integrity tests
+        run: make -C pcb test
+
+      - name: Run release packaging unit tests
+        run: python3 -B -m unittest discover -s tools -p 'test_*.py'
+
+      - name: Dry-run release tarball build & verification
+        run: python3 tools/package_release.py --version ci-check --out .build/release --verify

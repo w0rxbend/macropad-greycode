@@ -1,0 +1,252 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to package and publish (e.g. v1.0.0). Leave empty for a dry-run bundle artifact."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify Release Readiness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            host
+            configurator/core
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify pin contract
+        run: python3 tools/check_pins.py
+
+      - name: Run firmware hostlink C tests (ASan + UBSan)
+        run: |
+          mkdir -p .build
+          gcc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
+            -Ifirmware/greycode -DVECTORS='"firmware/test/vectors.txt"' \
+            firmware/greycode/hostlink.c firmware/test/test_hostlink.c \
+            -o .build/test_hostlink
+          .build/test_hostlink
+
+      - name: Test host daemon & CLI
+        working-directory: host
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --locked
+
+      - name: Test configurator core
+        working-directory: configurator/core
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --locked
+
+      - name: Test configurator UI
+        working-directory: configurator/ui
+        run: node --test test/
+
+      - name: Test FreeCAD add-on
+        run: python3 -B -m unittest discover -s freecad/tests
+
+      - name: Test PCB generator & order files
+        run: make -C pcb test
+
+      - name: Test release packager
+        run: python3 -B -m unittest discover -s tools -p 'test_*.py'
+
+  build-host:
+    name: Build Host Binaries (linux-x86_64)
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: host
+
+      - name: Build greyd and greyctl (release)
+        working-directory: host
+        run: cargo build --release --locked
+
+      - name: Upload host binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: host-binaries-linux-x86_64
+          path: |
+            host/target/release/greyd
+            host/target/release/greyctl
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Package Archive & Publish Release
+    needs: [verify, build-host]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download host binaries
+        uses: actions/download-artifact@v4
+        with:
+          name: host-binaries-linux-x86_64
+          path: .build/host-bin
+
+      - name: Resolve release version
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          SHA_SHORT: ${{ github.sha }}
+        run: |
+          if [ "${EVENT_NAME}" = "push" ]; then
+            VERSION="${REF_NAME}"
+            PUBLISH="true"
+          elif [ -n "${INPUT_TAG}" ]; then
+            VERSION="${INPUT_TAG}"
+            PUBLISH="true"
+          else
+            VERSION="dry-run-${SHA_SHORT:0:7}"
+            PUBLISH="false"
+          fi
+          if [[ "${VERSION}" == *-* && "${PUBLISH}" = "true" ]]; then
+            PRERELEASE="true"
+          else
+            PRERELEASE="false"
+          fi
+          {
+            echo "version=${VERSION}"
+            echo "publish=${PUBLISH}"
+            echo "prerelease=${PRERELEASE}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Build and verify release tarball
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          chmod +x .build/host-bin/greyd .build/host-bin/greyctl
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          python3 tools/package_release.py \
+            --version "${VERSION}" \
+            --host-bin-dir .build/host-bin \
+            --out dist \
+            --verify
+
+      - name: Upload release bundle workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: greycode-${{ steps.meta.outputs.version }}
+          path: |
+            dist/greycode-*.tar.gz
+            dist/greycode-*.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Generate release notes
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re
+
+          version = os.environ["VERSION"]
+          bare = version.lstrip("v")
+          sha_line = pathlib.Path(f"dist/greycode-{version}.tar.gz.sha256").read_text(encoding="utf-8").strip()
+
+          changelog_section = ""
+          changelog = pathlib.Path("CHANGELOG.md")
+          if changelog.is_file():
+              text = changelog.read_text(encoding="utf-8")
+              pattern = rf"^## \[{re.escape(bare)}\][^\n]*\n(.*?)(?=^## \[|\Z)"
+              match = re.search(pattern, text, flags=re.MULTILINE | re.DOTALL)
+              if match:
+                  changelog_section = match.group(1).strip()
+
+          parts = [f"# greycode {version}\n"]
+          if changelog_section:
+              parts.append(changelog_section + "\n")
+          parts.append(
+              f"## Release Archive Contents (`greycode-{version}.tar.gz`)\n\n"
+              "- **Firmware (`firmware/`):** Hardware-verified RP2040 QMK/Vial binary (`greycode_vial.uf2`) and `vial.json`\n"
+              "- **Build Guide & Docs (`docs/`):** `greycode-build-guide.pdf`, `schematic.pdf`, architecture & protocol specs, subsystem guides, and renders\n"
+              "- **CAD / 3D Models (`cad/`):** CNC 6061-T6 (`cad/cnc/`) and FDM-printable (`cad/fdm-print/`) STL & STEP files plus clearance check reports\n"
+              "- **PCB Manufacturing & Design (`pcb/`):** Production-verified Rev 1 `greycode-gerbers.zip`, JLCPCB/PCBWay BOM & CPL CSVs, individual Gerbers/drills, KiCad 9 project, footprints, and 3D models\n"
+              "- **Host Tools (`host/`):** Prebuilt Linux x86_64 `greyd` and `greyctl` binaries, `config.example.toml`, udev rule, and systemd user unit\n"
+              "- **FreeCAD Add-on (`freecad/`):** `GreycodeBridge` workbench/Sketcher reporter\n"
+              "- **Integrity (`SHA256SUMS`):** SHA-256 checksums for every file inside the archive\n\n"
+              "## Verification\n\n"
+              "```sh\n"
+              f"sha256sum -c greycode-{version}.tar.gz.sha256\n"
+              f"tar -xzf greycode-{version}.tar.gz\n"
+              f"cd greycode-{version} && sha256sum -c SHA256SUMS\n"
+              "```\n\n"
+              f"```\n{sha_line}\n```\n"
+          )
+          pathlib.Path("dist/RELEASE_NOTES.md").write_text("\n".join(parts), encoding="utf-8")
+          PY
+
+      - name: Publish GitHub Release
+        if: steps.meta.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          PRERELEASE: ${{ steps.meta.outputs.prerelease }}
+        run: |
+          TARBALL="dist/greycode-${VERSION}.tar.gz"
+          CHECKSUM="dist/greycode-${VERSION}.tar.gz.sha256"
+          if gh release view "${VERSION}" >/dev/null 2>&1; then
+            gh release upload "${VERSION}" "${TARBALL}" "${CHECKSUM}" --clobber
+            gh release edit "${VERSION}" --title "greycode ${VERSION}" --notes-file dist/RELEASE_NOTES.md
+          else
+            ARGS=(
+              release create "${VERSION}"
+              "${TARBALL}" "${CHECKSUM}"
+              --title "greycode ${VERSION}"
+              --notes-file dist/RELEASE_NOTES.md
+              --verify-tag
+            )
+            if [ "${PRERELEASE}" = "true" ]; then
+              ARGS+=(--prerelease)
+            fi
+            gh "${ARGS[@]}"
+          fi

@@ -1,0 +1,63 @@
+name: Firmware Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "firmware/greycode/**"
+      - "board.toml"
+      - "justfile"
+      - ".github/workflows/firmware.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "firmware/greycode/**"
+      - "board.toml"
+      - "justfile"
+      - ".github/workflows/firmware.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-uf2:
+    name: Build QMK/Vial Firmware (RP2040)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install just
+        uses: extractions/setup-just@v2
+
+      - name: Verify pin contract
+        run: just check
+
+      - name: Fetch pinned vial-qmk and build firmware
+        run: just firmware
+
+      - name: Verify built UF2 header
+        run: |
+          python3 -c '
+          import pathlib, sys
+          sys.path.insert(0, "tools")
+          import package_release
+          package_release.validate_uf2(pathlib.Path("firmware/dist/greycode_vial.uf2"))
+          print("Built UF2 header OK")
+          '
+
+      - name: Upload built firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: greycode-firmware-uf2
+          path: firmware/dist/greycode_vial.uf2
+          if-no-files-found: error
+          retention-days: 14

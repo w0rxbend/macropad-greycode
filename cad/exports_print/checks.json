@@ -1,0 +1,1456 @@
+{
+  "soundness": [
+    {
+      "part": "top",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 27467.3,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 30222.18,
+      "ok": true
+    },
+    {
+      "part": "knob",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 5667.19,
+      "ok": true
+    },
+    {
+      "part": "light strip",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 331.58,
+      "ok": true
+    },
+    {
+      "part": "lens",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 656.04,
+      "ok": true
+    },
+    {
+      "part": "pcb",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 10091.93,
+      "ok": true
+    },
+    {
+      "part": "encoder",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 982.3,
+      "ok": true
+    },
+    {
+      "part": "oled module",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 3325.74,
+      "ok": true
+    },
+    {
+      "part": "usb receptacle",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 214.21,
+      "ok": true
+    },
+    {
+      "part": "usb plug",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1430.66,
+      "ok": true
+    },
+    {
+      "part": "switch 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 8",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 8",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 9",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 9",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "screw 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 41.13,
+      "ok": true
+    },
+    {
+      "part": "screw 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 41.13,
+      "ok": true
+    },
+    {
+      "part": "screw 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 41.13,
+      "ok": true
+    },
+    {
+      "part": "screw 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 41.13,
+      "ok": true
+    },
+    {
+      "part": "screw 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 41.13,
+      "ok": true
+    },
+    {
+      "part": "screw 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 41.13,
+      "ok": true
+    },
+    {
+      "part": "screw 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 41.13,
+      "ok": true
+    },
+    {
+      "part": "keycap 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 8",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 9",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "encoder shaft",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 398.07,
+      "ok": true
+    }
+  ],
+  "interference": [
+    {
+      "state": "at rest",
+      "pairs": 990,
+      "clashes": []
+    },
+    {
+      "state": "keys and knob pressed (moving parts only)",
+      "pairs": 429,
+      "clashes": []
+    }
+  ],
+  "clearances": [
+    {
+      "name": "keycaps at rest to top shell",
+      "value_mm": 2.743,
+      "minimum_mm": 0.4,
+      "ok": true
+    },
+    {
+      "name": "keycaps pressed to top shell",
+      "value_mm": 0.828,
+      "minimum_mm": 0.4,
+      "ok": true
+    },
+    {
+      "name": "knob pressed to top shell",
+      "value_mm": 0.3,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "hot-swap sockets to base",
+      "value_mm": 1.511,
+      "minimum_mm": 0.3,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold to top shell",
+      "value_mm": 0.45,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold to base",
+      "value_mm": 0.367,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold above the case underside (table plane, feet excluded)",
+      "value_mm": 2.65,
+      "minimum_mm": 0.0,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold in the opening (radial, inside the back wall)",
+      "value_mm": 0.367,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "standoff and base boss inside pcb.hole_keepout_diameter (radial margin)",
+      "value_mm": 0.2,
+      "minimum_mm": 0.0,
+      "ok": true
+    }
+  ],
+  "fits": [
+    {
+      "name": "lens to its recess wall (per side)",
+      "value_mm": 0.2,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "lens top under the top face",
+      "value_mm": 0.3,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "light strip to top shell (sides and height)",
+      "value_mm": 0.2,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "PCB edge to base pocket wall",
+      "value_mm": 0.5,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "encoder shaft to knob bore (radial)",
+      "value_mm": 0.1,
+      "minimum_mm": 0.1,
+      "ok": true
+    },
+    {
+      "name": "bushing to its hole (radial)",
+      "value_mm": 0.4,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "EC11 body to its pocket",
+      "value_mm": 0.2,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "OLED module to its pockets",
+      "value_mm": 0.2,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "switch bodies to their cut-outs (per side)",
+      "value_mm": 0.075,
+      "minimum_mm": 0.05,
+      "ok": true
+    },
+    {
+      "name": "switch bodies to standoffs and cavity wall",
+      "value_mm": 0.675,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "bed mouths stand back (key well, lens recess, bushing hole)",
+      "value_mm": 0.3,
+      "minimum_mm": 0.3,
+      "ok": true
+    }
+  ],
+  "fasteners": [
+    {
+      "name": "screw in the standoff, point included",
+      "value_mm": 3.2,
+      "minimum_mm": 3.0,
+      "ok": true
+    },
+    {
+      "name": "full thread in the standoff",
+      "value_mm": 2.3,
+      "minimum_mm": 2.0,
+      "ok": true
+    },
+    {
+      "name": "screw tip below the pilot end",
+      "value_mm": 1.0,
+      "minimum_mm": 0.5,
+      "ok": true
+    },
+    {
+      "name": "screw head face above the underside",
+      "value_mm": 0.3,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "screw in the standoff, point included, worst for heads 0.9 to 1.3 high",
+      "value_mm": 3.1,
+      "minimum_mm": 3.0,
+      "ok": true
+    },
+    {
+      "name": "full thread in the standoff, worst for heads 0.9 to 1.3 high",
+      "value_mm": 2.2,
+      "minimum_mm": 2.0,
+      "ok": true
+    },
+    {
+      "name": "screw tip below the pilot end, worst for heads 0.9 to 1.3 high",
+      "value_mm": 0.7,
+      "minimum_mm": 0.5,
+      "ok": true
+    },
+    {
+      "name": "screw head face above the underside, worst for heads 0.9 to 1.3 high",
+      "value_mm": 0.2,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "skin above the pilot holes (key-well floor)",
+      "value_mm": 0.8,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "name": "screw thread in the PCB hole (radial play)",
+      "value_mm": 0.1,
+      "minimum_mm": 0.05,
+      "ok": true
+    },
+    {
+      "name": "screw head in its counterbore (radial)",
+      "value_mm": 0.3,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "standoff diameter over twice the thread",
+      "value_mm": 0.6,
+      "minimum_mm": 0.0,
+      "ok": true
+    }
+  ],
+  "pilot_ratios": [
+    {
+      "name": "M2 pilot to thread diameter",
+      "value": 0.9,
+      "range": [
+        0.8,
+        0.9
+      ],
+      "ok": true
+    },
+    {
+      "name": "M3 grub-screw pilot to thread diameter",
+      "value": 0.933,
+      "range": [
+        0.85,
+        0.95
+      ],
+      "ok": true
+    }
+  ],
+  "hole_pattern": {
+    "holes": [
+      1,
+      7
+    ],
+    "span_mm": 80.32,
+    "play_mm": 0.1,
+    "shrink_percent": 0.25
+  },
+  "walls": [
+    {
+      "part": "top",
+      "samples": 6000,
+      "thinnest_mm": 0.8,
+      "at": [
+        23.49,
+        39.78,
+        14.1
+      ],
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "samples": 6000,
+      "thinnest_mm": 1.099,
+      "at": [
+        61.09,
+        91.21,
+        3.83
+      ],
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "knob",
+      "samples": 6000,
+      "thinnest_mm": 1.0,
+      "at": [
+        53.03,
+        77.7,
+        34.0
+      ],
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "light strip",
+      "samples": 6000,
+      "thinnest_mm": 1.4,
+      "at": [
+        3.12,
+        -1.71,
+        10.5
+      ],
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "lens",
+      "samples": 6000,
+      "thinnest_mm": 1.0,
+      "at": [
+        32.54,
+        74.96,
+        17.3
+      ],
+      "minimum_mm": 0.8,
+      "ok": true
+    }
+  ],
+  "feature_gaps": [
+    {
+      "part": "top",
+      "between": [
+        "key well",
+        "M2 pilot 1 envelope"
+      ],
+      "metal_mm": 0.8,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "between": [
+        "foot 4",
+        "M2 countersunk 7 envelope"
+      ],
+      "metal_mm": 1.216,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "knob",
+      "between": [
+        "flutes",
+        "M3 set screw envelope"
+      ],
+      "metal_mm": 1.062,
+      "minimum_mm": 0.8,
+      "ok": true
+    }
+  ],
+  "screw_holes": [
+    {
+      "part": "top",
+      "hole": "M2 pilot 1",
+      "plastic_mm": 1.297,
+      "minimum_mm": 1.2,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 pilot 2",
+      "plastic_mm": 1.297,
+      "minimum_mm": 1.2,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 pilot 3",
+      "plastic_mm": 1.297,
+      "minimum_mm": 1.2,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 pilot 4",
+      "plastic_mm": 1.297,
+      "minimum_mm": 1.2,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 pilot 5",
+      "plastic_mm": 1.297,
+      "minimum_mm": 1.2,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 pilot 6",
+      "plastic_mm": 1.297,
+      "minimum_mm": 1.2,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 pilot 7",
+      "plastic_mm": 1.297,
+      "minimum_mm": 1.2,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 1",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 2",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 3",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 4",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 5",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 6",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 7",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    },
+    {
+      "part": "knob",
+      "hole": "M3 set screw",
+      "plastic_mm": 1.094,
+      "minimum_mm": 0.8,
+      "ok": true
+    }
+  ],
+  "plates": [
+    {
+      "part": "top",
+      "volume_cm3": 27.47,
+      "bed": {
+        "size_mm": [
+          77.0,
+          107.0,
+          8.5
+        ],
+        "ok": true
+      },
+      "stl": {
+        "triangles": 14650,
+        "watertight": true,
+        "lowest_mm": 0.0,
+        "bed_contact_mm2": 3780.9,
+        "volume_error": 1.5658947421587256e-05,
+        "ok": true
+      },
+      "overhang": {
+        "overhang_mm2": 1742.9,
+        "bed_contact_mm2": 3780.9,
+        "regions": 2,
+        "largest": [
+          {
+            "area_mm2": 1590.2,
+            "height_mm": 3.5
+          },
+          {
+            "area_mm2": 152.7,
+            "height_mm": 1.3
+          }
+        ],
+        "maximum_mm2": 1800,
+        "other_way_mm2": 4606.8,
+        "ok": true
+      },
+      "layers": {
+        "fit_faces": {
+          "plate top": 3.5,
+          "joint": 8.5
+        },
+        "fit_between_layers": [],
+        "accepted": [
+          {
+            "part": "top",
+            "print_height": 5.0,
+            "face": "plate underside",
+            "outcome": "the 1.5 web is 7.5 layers: it prints 1.4 or 1.6 (MX plate 1.5 +/- 0.1, MEASURE)"
+          },
+          {
+            "part": "top",
+            "print_height": 8.0,
+            "face": "USB notch",
+            "outcome": "the notch is 0.4 or 0.6 deep; the plug keeps its room either way"
+          }
+        ],
+        "unnamed": [],
+        "stale": [],
+        "ok": true
+      }
+    },
+    {
+      "part": "base",
+      "volume_cm3": 30.22,
+      "bed": {
+        "size_mm": [
+          77.0,
+          107.0,
+          9.1
+        ],
+        "ok": true
+      },
+      "stl": {
+        "triangles": 17146,
+        "watertight": true,
+        "lowest_mm": 0.0,
+        "bed_contact_mm2": 7666.6,
+        "volume_error": 1.1908202209124065e-05,
+        "ok": true
+      },
+      "overhang": {
+        "overhang_mm2": 228.9,
+        "bed_contact_mm2": 7666.6,
+        "regions": 6,
+        "largest": [
+          {
+            "area_mm2": 55.4,
+            "height_mm": 0.6
+          },
+          {
+            "area_mm2": 55.4,
+            "height_mm": 0.6
+          },
+          {
+            "area_mm2": 55.4,
+            "height_mm": 0.6
+          },
+          {
+            "area_mm2": 55.4,
+            "height_mm": 0.6
+          }
+        ],
+        "maximum_mm2": 240,
+        "other_way_mm2": 6521.1,
+        "ok": true
+      },
+      "layers": {
+        "fit_faces": {
+          "floor": 2.3,
+          "PCB seat": 7.5,
+          "joint": 9.1
+        },
+        "fit_between_layers": [],
+        "accepted": [
+          {
+            "part": "base",
+            "print_height": 0.6,
+            "face": "feet pocket ceilings",
+            "outcome": "pockets 0.5 or 0.7 deep; soft bumpers take it"
+          },
+          {
+            "part": "base",
+            "print_height": 2.2,
+            "face": "USB opening, lower edge",
+            "outcome": "it lands 0.1 low or high; at 2.3 it is level with the pocket floor"
+          }
+        ],
+        "unnamed": [],
+        "stale": [],
+        "ok": true
+      }
+    },
+    {
+      "part": "knob",
+      "volume_cm3": 5.67,
+      "bed": {
+        "size_mm": [
+          22.0,
+          22.0,
+          16.6
+        ],
+        "ok": true
+      },
+      "stl": {
+        "triangles": 9520,
+        "watertight": true,
+        "lowest_mm": 0.0,
+        "bed_contact_mm2": 339.7,
+        "volume_error": 0.0003820116692480857,
+        "ok": true
+      },
+      "overhang": {
+        "overhang_mm2": 32.4,
+        "bed_contact_mm2": 339.7,
+        "regions": 31,
+        "largest": [
+          {
+            "area_mm2": 19.3,
+            "height_mm": 11.85
+          },
+          {
+            "area_mm2": 0.4,
+            "height_mm": 8.3
+          },
+          {
+            "area_mm2": 0.4,
+            "height_mm": 8.3
+          },
+          {
+            "area_mm2": 0.4,
+            "height_mm": 8.3
+          }
+        ],
+        "maximum_mm2": 40,
+        "other_way_mm2": 87.8,
+        "ok": true
+      },
+      "layers": {
+        "fit_faces": {},
+        "fit_between_layers": [],
+        "accepted": [
+          {
+            "part": "knob",
+            "print_height": 8.3,
+            "face": "flute ends",
+            "outcome": "the fluted band starts 0.1 early or late; looks only"
+          }
+        ],
+        "unnamed": [],
+        "stale": [],
+        "ok": true
+      }
+    },
+    {
+      "part": "light strip",
+      "volume_cm3": 0.33,
+      "bed": {
+        "size_mm": [
+          60.0,
+          4.1,
+          1.4
+        ],
+        "ok": true
+      },
+      "stl": {
+        "triangles": 36,
+        "watertight": true,
+        "lowest_mm": 0.0,
+        "bed_contact_mm2": 236.8,
+        "volume_error": 3.9850997713201424e-08,
+        "ok": true
+      },
+      "overhang": {
+        "overhang_mm2": 0.0,
+        "bed_contact_mm2": 236.8,
+        "regions": 0,
+        "largest": [],
+        "maximum_mm2": 0,
+        "other_way_mm2": 0.0,
+        "ok": true
+      },
+      "layers": {
+        "fit_faces": {},
+        "fit_between_layers": [],
+        "accepted": [],
+        "unnamed": [],
+        "stale": [],
+        "ok": true
+      }
+    },
+    {
+      "part": "lens",
+      "volume_cm3": 0.66,
+      "bed": {
+        "size_mm": [
+          34.02,
+          19.3,
+          1.0
+        ],
+        "ok": true
+      },
+      "stl": {
+        "triangles": 524,
+        "watertight": true,
+        "lowest_mm": 0.0,
+        "bed_contact_mm2": 656.0,
+        "volume_error": 1.256013702930503e-06,
+        "ok": true
+      },
+      "overhang": {
+        "overhang_mm2": 0.0,
+        "bed_contact_mm2": 656.0,
+        "regions": 0,
+        "largest": [],
+        "maximum_mm2": 0,
+        "other_way_mm2": 0.0,
+        "ok": true
+      },
+      "layers": {
+        "fit_faces": {},
+        "fit_between_layers": [],
+        "accepted": [],
+        "unnamed": [],
+        "stale": [],
+        "ok": true
+      }
+    }
+  ],
+  "self_test_shared": [
+    {
+      "name": "clash: overlapping boxes",
+      "value": [
+        {
+          "parts": [
+            "a",
+            "b"
+          ],
+          "volume_mm3": 100.0
+        }
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "clash: touching boxes",
+      "value": [],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "wall: pocket 0.6 mm from a side",
+      "value": 0.6,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "wall: pocket 1.5 mm from a side",
+      "value": 1.5,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "corner: pocket R0.0 2.0 mm deep",
+      "value": [],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "corner: pocket R0.3 2.0 mm deep",
+      "value": [
+        {
+          "feature": "",
+          "corners": 4,
+          "radius_mm": 0.3,
+          "wall_mm": 2.0,
+          "reach_mm": 2.0,
+          "from": "top"
+        }
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "corner: pocket R1.0 2.0 mm deep",
+      "value": [
+        {
+          "feature": "",
+          "corners": 4,
+          "radius_mm": 1.0,
+          "wall_mm": 2.0,
+          "reach_mm": 2.0,
+          "from": "top"
+        }
+      ],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "corner: pocket R1.0 4.0 mm deep",
+      "value": [
+        {
+          "feature": "",
+          "corners": 4,
+          "radius_mm": 1.0,
+          "wall_mm": 4.0,
+          "reach_mm": 4.0,
+          "from": "top"
+        }
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "corner: pocket R1.5 4.0 mm deep",
+      "value": [
+        {
+          "feature": "",
+          "corners": 4,
+          "radius_mm": 1.5,
+          "wall_mm": 4.0,
+          "reach_mm": 4.0,
+          "from": "top"
+        }
+      ],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "corner: R1.0 pocket 2 mm deep in a 2 mm pocket",
+      "value": [
+        {
+          "feature": "",
+          "corners": 4,
+          "radius_mm": 1.0,
+          "wall_mm": 2.0,
+          "reach_mm": 4.0,
+          "from": "top"
+        }
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "corner: R1.5 pocket 2 mm deep in a 2 mm pocket",
+      "value": [],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "screw hole: M2 1.6 mm from a side",
+      "value": 0.594,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "screw hole: M2 4.0 mm from a side",
+      "value": 2.0,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "soundness: one box",
+      "value": null,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "soundness: two separate boxes",
+      "value": null,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "metal between two pockets 0.5 mm apart",
+      "value": 0.5,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "metal between two pockets 2.0 mm apart",
+      "value": 2.0,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "clearance: parts 0.3 mm apart",
+      "value": 0.3,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "clearance: parts 0.6 mm apart",
+      "value": 0.6,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "clash: pin through a plate",
+      "value": [
+        {
+          "parts": [
+            "plate",
+            "pin"
+          ],
+          "volume_mm3": 3.142
+        }
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    }
+  ],
+  "self_test": [
+    {
+      "name": "wall: pocket 0.6 mm from a side",
+      "value": 0.6,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "wall: pocket 1.0 mm from a side",
+      "value": 1.0,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "thread wall: thread 1.0 mm from a side",
+      "value": 1.0,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "thread wall: thread 2.0 mm from a side",
+      "value": 2.0,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "bed mouth: sharp mouth",
+      "value": 0.0,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "bed mouth: mouth chamfered 0.3",
+      "value": 0.3,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "bed mouth: no opening in the bed face",
+      "value": 0.0,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "fastener: blunt screw, head 1.2 high, point 0.9 long",
+      "value": [],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "fastener: pointed screw, point 2.0 long",
+      "value": [
+        "full thread in the standoff"
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "fastener: head 1.5 high, proud of the underside",
+      "value": [
+        "screw in the standoff, point included",
+        "screw head face above the underside"
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "fastener: pilot ratio 0.85",
+      "value": [
+        0.8,
+        0.9
+      ],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "fastener: pilot ratio 0.95",
+      "value": [
+        0.8,
+        0.9
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "overhang: plain block",
+      "value": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    {
+      "name": "overhang: block with a 10 x 20 ledge",
+      "value": 200.0,
+      "expected": 200.0,
+      "ok": true
+    },
+    {
+      "name": "overhang: the same block turned over",
+      "value": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    {
+      "name": "overhang: side leaning out 45 degrees",
+      "value": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    {
+      "name": "overhang: side leaning out 60 degrees",
+      "value": 400.0,
+      "expected": 400.0,
+      "ok": true
+    },
+    {
+      "name": "bed fit: 77 x 107",
+      "value": true,
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "bed fit: 175 x 20",
+      "value": false,
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "stl: closed box on the bed",
+      "value": [
+        true,
+        0.0
+      ],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "stl: box with one triangle removed",
+      "value": [
+        false,
+        0.0
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "stl: box 1 mm above the bed",
+      "value": [
+        true,
+        1.0
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "orientation: pocketed block on its bottom face, bed contact",
+      "value": 400.0,
+      "expected": 400.0,
+      "ok": true
+    },
+    {
+      "name": "orientation: pocketed block on its top face, bed contact",
+      "value": 303.4,
+      "expected": 303.43,
+      "ok": true
+    },
+    {
+      "name": "layers, first 0.3: fit face at 3.5",
+      "value": [
+        3.5
+      ],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "layers, first 0.3: fit face at 3.4",
+      "value": [],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "layers, first 0.3: face at 5.0 that print.toml does not name",
+      "value": [
+        5.0
+      ],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    },
+    {
+      "name": "layers, first 0.3: face at 5.0 that print.toml names",
+      "value": [
+        5.0
+      ],
+      "expected_fault": false,
+      "found_fault": false,
+      "ok": true
+    },
+    {
+      "name": "layers, first 0.3: named face that is not there",
+      "value": [],
+      "expected_fault": true,
+      "found_fault": true,
+      "ok": true
+    }
+  ]
+}

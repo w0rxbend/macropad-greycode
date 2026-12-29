@@ -1,0 +1,133 @@
+# greycode case, printed variant: every number that differs from the CNC case (greycode_case/spec.py)
+# or exists only because the parts are printed. The PCB contract stays in board.toml.
+# "guess" marks an initial print-tolerance estimate; MEASURE marks a dimension to verify with calipers before slicing.
+# Millimetres throughout.
+
+[printing]
+process = "FDM"
+nozzle = 0.4
+line_width = 0.4             # walls are counted in lines of this width
+layer_height = 0.2           # skins are counted in layers
+materials = ["PETG", "PLA"]  # PETG is the default for the shells (guess: less brittle round a formed thread)
+bed = [180.0, 180.0]         # smallest bed the parts must fit
+bed_margin = 5.0             # room per side for a skirt or brim (guess)
+supports = true              # supports enabled for key well and lens recess
+overhang_limit_deg = 45.0    # a face flatter than this, measured from vertical, counts as overhang
+
+[limits]
+min_wall_lines = 2           # 0.8: thinnest wall a 0.4 nozzle closes
+min_skin_layers = 4          # 0.8: thinnest closed skin along the print height
+min_thread_wall_lines = 3    # 1.2 round a formed thread that sits in a printed ring (the seven M2 standoffs)
+min_drop_in_fit = 0.2        # smallest gap for a part that drops in: lens, strip, PCB, bushing, OLED, encoder
+min_sliding_fit = 0.1        # radial, knob bore on the shaft
+min_switch_fit = 0.05        # per side, switch in its cut-out: what the opening is expected to print small (guess)
+min_engagement = 3.0         # screw inside the standoff, point included: 1.5 d (guess; 2 d does not fit under the key well)
+min_full_thread = 2.0        # the same less the screw's point: 1 d (guess). A pointed screw fails this
+min_tip_margin = 0.5         # screw tip below the pilot end: length tolerance, head bedding into the cone (guess)
+min_thread_play = 0.05       # radial, screw thread in the PCB hole: proves the screw passes
+screw_pilot_ratio = [0.80, 0.90]      # M2 pilot to thread diameter, as modelled (thermoplastic thread-forming screw guidance)
+set_screw_pilot_ratio = [0.85, 0.95]  # M3 x 0.5 grub screw: 0.85 is near the tap drill, 0.95 leaves a quarter of the flank (guess)
+
+[shell]
+floor = 2.3                  # CNC 2.4. Whole layers on a 0.3 first layer; 2.4 could print as 2.5, too near the USB plug
+bed_edge_chamfer = 0.3       # elephant-foot relief on the key-well, lens-recess and bushing-hole mouths: one first layer
+
+[fit]
+switch_cutout = 0.05         # per side: cut-out 14.1. Guess, MEASURE with a switch
+lens = 0.2                   # per side, lens in its recess. CNC 0.1
+lens_seat = 0.3              # recess this much deeper than the lens: support sag plus tape or glue (guess)
+strip = 0.2                  # per side and in height, strip in its channel. CNC 0.1. Sets the shadow gap to 1.6
+knob_bore = 0.10             # radial, D-bore on the 6.0 / 4.5 shaft. CNC 0.025. Guess, MEASURE
+bushing_hole = 7.8           # diameter. CNC 7.4. 0.4 radial round the M7 bushing
+usb_opening = 0.2            # per side, added to the CNC 13.0 x 7.0 opening
+
+[fasteners]
+# Seven thread-forming screws for thermoplastics, 90 degree countersunk, blunt tip, from the underside
+# into a printed pilot hole in each standoff. Same direction and stack as the CNC case.
+thread_diameter = 2.0        # must pass the 2.2 PCB hole (an ST2.2 screw does not)
+screw_length = 12.0          # overall, head included. 10 engages 2 mm less
+head_diameter = 3.8          # MEASURE on the bought screws
+head_height = 1.2            # MEASURE. Sets how deep the screw sits: cone plus rim (nominal ISO 7046 M2)
+head_height_range = [0.9, 1.3]  # heads the model must still pass with (guess)
+point_length = 0.9           # MEASURE. Lead-in without full thread: about one pitch on a blunt tip (guess)
+standoff_diameter = 4.6      # CNC 4.0. 3 lines round the thread, 0.2 inside the PCB keep-out
+pilot_diameter = 1.8         # as modelled; expected 1.6 to 1.7 printed (guess, MEASURE)
+pilot_depth = 4.2            # ends 0.8 (4 layers) under the key-well floor
+clearance_hole = 2.4         # base boss, as CNC: 0.2 radial, the thread never bites the boss
+counterbore_diameter = 4.4   # CNC 4.0. Head 3.8 plus 0.3 radial for a printed mouth on the bed
+counterbore_recess = 0.3     # CNC 1.1. One first layer; the screw reaches further into the standoff
+set_screw_pilot = 2.8        # hole the M3 grub screw forms its thread in. Guess, MEASURE
+
+# One print orientation per part. bed_face "top" turns the part over; any other value than "top" or
+# "bottom" stops the build. first_layer_height 0.3 puts the shells' fit faces on layer boundaries.
+[parts.top]
+made = "printed"
+material = "PETG"
+bed_face = "top"
+first_layer_height = 0.3
+supports = ["key well, under the plate web", "lens recess, under the ledge"]
+max_overhang_mm2 = 1800
+
+[parts.base]
+made = "printed"
+material = "PETG"
+bed_face = "bottom"
+first_layer_height = 0.3
+supports = []
+max_overhang_mm2 = 240
+
+[parts.knob]
+made = "printed"
+material = "PETG"
+bed_face = "top"
+first_layer_height = 0.2
+supports = []
+max_overhang_mm2 = 40
+
+[parts."light strip"]
+made = "printed"             # other option: frosted acrylic from 1.4 or 1.5 sheet, as the CNC case
+material = "translucent PETG"
+bed_face = "bottom"
+first_layer_height = 0.2
+supports = []
+max_overhang_mm2 = 0
+
+[parts.lens]
+made = "sheet"               # other option: printed clear PETG (hazy, guess: it blurs the display)
+material = "1.0 clear or smoked sheet"
+bed_face = "bottom"
+first_layer_height = 0.2
+supports = []
+max_overhang_mm2 = 0
+
+# Horizontal faces that do not land on a layer boundary and are accepted. The check fails on any
+# other one, and on an entry here that no longer matches a face. print_height is from the bed.
+[[off_grid]]
+part = "top"
+print_height = 5.0
+face = "plate underside"
+outcome = "the 1.5 web is 7.5 layers: it prints 1.4 or 1.6 (MX plate 1.5 +/- 0.1, MEASURE)"
+
+[[off_grid]]
+part = "top"
+print_height = 8.0
+face = "USB notch"
+outcome = "the notch is 0.4 or 0.6 deep; the plug keeps its room either way"
+
+[[off_grid]]
+part = "base"
+print_height = 0.6
+face = "feet pocket ceilings"
+outcome = "pockets 0.5 or 0.7 deep; soft bumpers take it"
+
+[[off_grid]]
+part = "base"
+print_height = 2.2
+face = "USB opening, lower edge"
+outcome = "it lands 0.1 low or high; at 2.3 it is level with the pocket floor"
+
+[[off_grid]]
+part = "knob"
+print_height = 8.3
+face = "flute ends"
+outcome = "the fluted band starts 0.1 early or late; looks only"

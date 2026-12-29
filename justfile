@@ -83,3 +83,10 @@ pcb-fab:
 # PCB generator unit tests (no Docker)
 pcb-test:
     make -C {{root}}/pcb test
+
+# Printed (FDM) case variant: checks, STEP + STL on the bed face, renders (needs cad/.venv, under 1 minute)
+cad-print:
+    cd {{root}} && cad/.venv/bin/python -B cad/build_print.py all
+
+cad-print-check:
+    cd {{root}} && cad/.venv/bin/python -B cad/build_print.py check

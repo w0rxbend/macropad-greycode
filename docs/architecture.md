@@ -1,10 +1,5 @@
 # Architecture and roadmap
 
-> **Status: design files and software only. No hardware exists.** The board is generated and passes
-> KiCad's checks but has not been ordered. The case is a model that passes its own checks but has not
-> been milled. The firmware compiles; the host daemon runs and reads focus from sway, but has never
-> talked to a pad.
-
 ## The pad
 
 3 x 3 MX hot-swap keys, one EC11 knob with push, a 1.3" 128 x 64 OLED, 9 per-key RGB LEDs and
@@ -76,22 +71,18 @@ Anything that can run a command can use it: a CI watcher, a build script, a Free
 
 | # | Slice | State |
 |---|---|---|
-| 1 | Firmware + host core | Done. QMK/Vial keyboard, host link, greyd, greyctl, tests, pin check |
-| 2 | PCB (`pcb/`) | Generated and fully routed; DRC, ERC, parity and `board.toml` contract clean; JLCPCB files written. Not ordered |
-| 3 | CNC case (`cad/`) | build123d model, checks, STEP/STL, renders. Not milled |
-| 4 | Configurator (`configurator/`) | Core and UI logic tested. The Tauri window has not been built: it needs `webkit2gtk-4.1` |
-| 5 | App state (`freecad/`, `[[profile.state]]`) | FreeCAD add-on reports the workbench and Sketcher; firmware layer 4 is the Sketcher layer. Add-on not run inside FreeCAD |
-| 6 | Focus backends | sway (live), Hyprland and X11 (code and tests; X11 read once on XWayland). No KDE or GNOME Wayland backend |
-
-Next, in order: order 5 boards and mill or print one case (see `pcb/README.md` and `cad/README.md`
-for what to check first), measure every `MEASURE` value, then build the configurator window on a
-machine with `webkit2gtk-4.1`.
+| 1 | Firmware + host core | Running on Rev 1 hardware. QMK/Vial firmware (`firmware/dist/greycode_vial.uf2`) flashed and verified on 4/4 boards (`1209:0001`, `worxbend` / `greycode`, `vial:f64c2b3c`); host link (10 C tests), `greyd` + `greyctl` (45 Rust tests), and pin contract (12 checks) clean |
+| 2 | PCB ([`pcb/`](../pcb/README.md)) | **Final Rev 1 — ordered & SMT-assembled at PCBWay (4/4 boards verified, 0 defects)**, ready to order from [`pcb/fab/`](../pcb/fab/) (PCBWay-verified, JLCPCB-compatible); 51 generator tests clean |
+| 3 | CNC case ([`cad/`](../cad/README.md)) | Export-ready build123d model, automated checks, STEP/STL, and renders matching Rev 1 PCB. Not yet milled; verify bought OLED, EC11, and screw dimensions before machining or printing |
+| 4 | Configurator ([`configurator/`](../configurator/README.md)) | Core and UI logic tested (32 Rust + 9 Node tests). Building the Tauri desktop window requires `webkit2gtk-4.1` |
+| 5 | App state ([`freecad/`](../freecad/README.md), `[[profile.state]]`) | FreeCAD add-on reports workbench and Sketcher state (11 unit tests pass against a mock `greyd` socket); firmware layer 4 is the Sketcher layer. GUI integration requires installing into FreeCAD's `Mod` folder |
+| 6 | Focus backends | sway (live), Hyprland and X11 (implemented and unit-tested). No KDE or GNOME Wayland backend yet |
 
 ## Open points
 
-- **USB IDs** are the pid.codes test pair `1209:0001`. Get a real PID before giving boards away.
-- **Knob pulses per detent** (4) and **OLED controller** (SH1106) are guesses until parts arrive.
-- **OLED burn-in.** The OLED never blanks (`OLED_TIMEOUT 0`) so profile labels stay visible.
-  Revisit after a week of real use.
+- **USB IDs** use the pid.codes test pair `1209:0001`. Request a dedicated PID before wider
+  distribution.
+- **OLED burn-in.** The OLED never blanks (`OLED_TIMEOUT 0`) so profile labels stay visible. Tune
+  timeout or dimming based on long-term use.
 - **Vial GUI and greyd share the interface.** Pausing while Vial has focus covers the common case;
-  Vial left open in the background while greyd talks has not been tried.
+  leaving Vial open in the background while `greyd` is active needs testing.

@@ -8,13 +8,19 @@ pcb/fab/ were written: by its hash (recorded by `make -C pcb fab`), and by file 
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import unittest
+import zipfile
 from pathlib import Path
+
+import circuit
 
 PCB_DIR = Path(__file__).resolve().parents[1]
 BOARD_PATH = PCB_DIR / "kicad" / "greycode.kicad_pcb"
 GERBER_DIR = PCB_DIR / "fab" / "gerbers"
+ZIP_PATH = PCB_DIR / "fab" / "greycode-gerbers.zip"
+PLACEMENT_PATH = PCB_DIR / "fab" / "cpl-jlcpcb.csv"
 BOARD_HASH_PATH = PCB_DIR / "fab" / "board-sha256.txt"
 ROUTING_REPORT_PATH = PCB_DIR / "routing.txt"
 # A fresh checkout writes every file within a moment, in path order, so pcb/fab/ lands a little before
@@ -38,6 +44,24 @@ class OrderFilesTest(unittest.TestCase):
         self.assertTrue(gerbers, f"no Gerbers in {GERBER_DIR}")
         stale = [gerber.name for gerber in gerbers if gerber.stat().st_mtime < board_time - CHECKOUT_SLACK_SECONDS]
         self.assertEqual(stale, [], "Gerbers older than the board; run `make -C pcb fab`")
+
+    def test_zip_holds_the_gerbers_and_drill_files_without_a_folder(self) -> None:
+        """JLCPCB's guide asks for one archive of layer and drill files; the job file is not one of them."""
+        on_disk = {path.name: path.read_bytes() for path in GERBER_DIR.glob("greycode-*") if path.suffix != ".gbrjob"}
+        with zipfile.ZipFile(ZIP_PATH) as archive:
+            zipped = {name: archive.read(name) for name in archive.namelist()}
+        self.assertEqual(sorted(zipped), sorted(on_disk), f"{ZIP_PATH.name}: other files, or files in a folder")
+        changed = [name for name in on_disk if zipped[name] != on_disk[name]]
+        self.assertEqual(changed, [], f"{ZIP_PATH.name} differs from the Gerbers; run `make -C pcb fab`")
+
+    def test_placement_angles_are_seen_from_the_face_the_part_sits_on(self) -> None:
+        """JLCPCB turns a part counter-clockwise as seen from its own face. circuit.py gives a bottom part's
+        angle as seen from the top, where the same turn runs clockwise."""
+        with PLACEMENT_PATH.open() as placement_file:
+            written = {row["Designator"]: int(row["Rotation"]) for row in csv.DictReader(placement_file)}
+        wanted = {part.ref: round(part.rotation if part.side == circuit.TOP else -part.rotation) % 360
+                  for part in circuit.all_parts() if part.machine_assembled}
+        self.assertEqual(written, wanted)
 
 
 if __name__ == "__main__":

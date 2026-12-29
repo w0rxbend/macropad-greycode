@@ -36,7 +36,18 @@ CLEARANCE = 0.15
 VIA_DIAMETER = 0.6
 VIA_DRILL = 0.3
 EDGE_CLEARANCE = 0.3
+# Tracks, vias and pours stay this far inside the board's outer edges. JLCPCB asks for 0.4 mm between copper and
+# a V-cut, and its Standard assembly adds rails, V-cut by default, to a board under 70 mm wide. The router keeps
+# the same distance from the LED cut-outs; their pads and the pours round them hold EDGE_CLEARANCE, which is
+# enough for a milled edge.
+OUTLINE_CLEARANCE = 0.5
 SILK_EDGE_CLEARANCE = 0.2
+# JLCPCB makes a plated slot only when it is at least this many times as long as it is wide.
+PLATED_SLOT_ASPECT = 2.0
+# KiCad's stock EC11 footprint drills the two mounting-lug slots 2.8 x 1.5 mm (Alps asks for a 2.6 x 1.5 mm
+# rectangle): under twice as long as wide. The slots grow to this, and the pads round them with them.
+ENCODER_LUG_SLOT = (3.0, 1.5)
+ENCODER_LUG_PAD = (3.6, 2.0)
 # Copper layer of each plane. Ground sits next to the bottom face, which carries every machine-placed part;
 # the 5 V plane with its 3.3 V and 1.1 V islands sits next to the top face.
 GROUND_LAYER = pcbnew.In2_Cu
@@ -44,12 +55,12 @@ POWER_LAYER = pcbnew.In1_Cu
 # The 3.3 V island on the power layer (left, top, right, bottom): the strip behind the keys with the MCU, the
 # flash, the display header and the regulator output. The 5 V plane keeps the back edge right of the display
 # header (fuse, regulator input), a strip along the right edge, and everything in front of the keys' back row.
-V3_ISLAND = [(1.0, 6.0, 57.0, 36.0), (1.0, 0.3, 28.0, 6.5)]
+V3_ISLAND = [(1.0, 6.0, 57.0, 36.0), (1.0, OUTLINE_CLEARANCE, 28.0, 6.5)]
 # The 1.1 V island inside it: under the chip, with a lobe to the back for the capacitors of VREG_VOUT and the DVDD
 # pins, between the capacitors of IOVDD pins 33 and 42.
 V1_ISLAND = [(22.6, 18.6, 29.4, 23.6), (25.5, 8.0, 28.1, 18.7)]
 ROUTING_RULES = Rules(track_width=TRACK_WIDTH, clearance=CLEARANCE, via_diameter=VIA_DIAMETER,
-                      via_drill=VIA_DRILL, edge_clearance=EDGE_CLEARANCE)
+                      via_drill=VIA_DRILL, edge_clearance=OUTLINE_CLEARANCE)
 # The board-wide limits kicad-cli's DRC checks against, as they are written into greycode.kicad_pro.
 # KiCad 9 keeps the design rules in the project file, not in the board file.
 DRC_RULES = {
@@ -119,6 +130,8 @@ def _board_net(board: pcbnew.BOARD, board_name: str) -> pcbnew.NETINFO_ITEM:
 
 def _place(board: pcbnew.BOARD, part: Part, open_pin_nets: dict[str, str]) -> pcbnew.FOOTPRINT:
     footprint = _load_footprint(part.footprint)
+    if part.footprint_key == "EC11":
+        _lengthen_lug_slots(footprint)
     models.attach(part.footprint_key, footprint)
     board.Add(footprint)  # pcbnew crashes when it flips a footprint that has no board
     footprint.SetReference(part.ref)
@@ -148,6 +161,13 @@ def _place(board: pcbnew.BOARD, part: Part, open_pin_nets: dict[str, str]) -> pc
         footprint.SetExcludedFromPosFiles(True)
     _connect(board, footprint, part, open_pin_nets)
     return footprint
+
+
+def _lengthen_lug_slots(encoder: pcbnew.FOOTPRINT) -> None:
+    for pad in encoder.Pads():
+        if pad.GetNumber() == "MP":
+            pad.SetDrillSize(pcbnew.VECTOR2I(mm(ENCODER_LUG_SLOT[0]), mm(ENCODER_LUG_SLOT[1])))
+            pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(ENCODER_LUG_PAD[0]), mm(ENCODER_LUG_PAD[1])))
 
 
 def _remove_silkscreen_off_the_board(footprint: pcbnew.FOOTPRINT) -> None:
@@ -270,7 +290,12 @@ def hole_centres() -> list[tuple[float, float]]:
 
 
 def _whole_board() -> list[tuple]:
-    return [(0.0, 0.0, WIDTH, DEPTH)]
+    return [_inside_outline_clearance()]
+
+
+def _inside_outline_clearance() -> tuple[float, float, float, float]:
+    """The board less OUTLINE_CLEARANCE along each outer edge: (left, top, right, bottom)."""
+    return OUTLINE_CLEARANCE, OUTLINE_CLEARANCE, WIDTH - OUTLINE_CLEARANCE, DEPTH - OUTLINE_CLEARANCE
 
 
 def add_inner_planes(board: pcbnew.BOARD) -> None:
@@ -387,6 +412,32 @@ def _pads(footprint: pcbnew.FOOTPRINT, number: str) -> list[tuple[float, float]]
     return [pad_xy(pad) for pad in footprint.Pads() if pad.GetNumber() == number]
 
 
+def _pad_quadrants(footprint: pcbnew.FOOTPRINT) -> dict[str, tuple[int, int]]:
+    """Seen from the top, the side of the footprint's origin each pad is on: (column, row), +1 = right and down."""
+    origin = footprint.GetPosition()
+    offsets = {pad.GetNumber(): pad.GetPosition() - origin for pad in footprint.Pads()}
+    return {number: (_sign(offset.x), _sign(offset.y)) for number, offset in offsets.items()}
+
+
+def _sign(value: int) -> int:
+    return (value > 0) - (value < 0)
+
+
+def _check_key_led(ref: str, led: pcbnew.FOOTPRINT) -> None:
+    """A reverse-mount LED: on the bottom face, its pads laid out as its legs, its silkscreen bar at the pad
+    of the chamfered corner."""
+    assert led.IsFlipped(), f"{ref}: a reverse-mount LED belongs on the bottom face"
+    lens_view = circuit.MINI_E_LENS_VIEW
+    half_turn = {pad: (-column, -row) for pad, (column, row) in lens_view.items()}
+    assert _pad_quadrants(led) in (lens_view, half_turn), f"{ref}: the pads are the mirror image of the LED's legs"
+    bars = [item for item in led.GraphicalItems()
+            if item.GetLayer() == pcbnew.B_SilkS and item.GetClass() == "PCB_SHAPE"]
+    assert len(bars) == 1, f"{ref}: {len(bars)} silkscreen marks, one bar expected"
+    bar_xy = pcbnew.ToMM(bars[0].GetCenter().x), pcbnew.ToMM(bars[0].GetCenter().y)
+    marked = min(led.Pads(), key=lambda pad: math.dist(pad_xy(pad), bar_xy))
+    assert marked.GetNumber() == circuit.MINI_E_MARKED_PAD, f"{ref}: the silkscreen bar is at pad {marked.GetNumber()}"
+
+
 def check_placement(placed: dict[str, pcbnew.FOOTPRINT]) -> None:
     mcu = placed["U1"]
     for pin in (1, 14, 15, 29, 43, 56):
@@ -404,8 +455,10 @@ def check_placement(placed: dict[str, pcbnew.FOOTPRINT]) -> None:
             pad_y = _pads(footprint, "2")[0][1]
             # The pads are at the back of a side-emitter, so they must sit inboard of the body.
             assert pad_y < body_y, f"{ref} shines into the board"
-        if footprint.GetValue() == "SK6812MINI-E":
-            assert footprint.IsFlipped(), f"{ref}: a reverse-mount LED belongs on the bottom face"
+    key_leds = {ref: footprint for ref, footprint in placed.items() if footprint.GetValue() == "SK6812MINI-E"}
+    assert len(key_leds) == circuit.KEY_COUNT, f"{len(key_leds)} per-key LEDs, {circuit.KEY_COUNT} keys"
+    for ref, footprint in key_leds.items():
+        _check_key_led(ref, footprint)
 
     for ref, pin in circuit.DECOUPLING_CAPS.items():
         cap = placed[ref]
@@ -445,6 +498,33 @@ def check_hole_keepouts(board: pcbnew.BOARD) -> None:
                 if courtyard.OutlineCount():
                     assert not courtyard.Collide(point(x, y), mm(radius)), \
                         f"{footprint.GetReference()} courtyard inside the keep-out of the hole at ({x}, {y})"
+
+
+def check_plated_slots(board: pcbnew.BOARD) -> None:
+    """Every plated slot is long enough for JLCPCB to make (PLATED_SLOT_ASPECT)."""
+    for footprint in board.GetFootprints():
+        for pad in footprint.Pads():
+            width, length = sorted((pad.GetDrillSize().x, pad.GetDrillSize().y))
+            is_plated_slot = pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and width != length
+            assert not is_plated_slot or length >= PLATED_SLOT_ASPECT * width, (
+                f"{footprint.GetReference()} pad {pad.GetNumber()}: a plated slot of {pcbnew.ToMM(length)} x "
+                f"{pcbnew.ToMM(width)} mm is under {PLATED_SLOT_ASPECT} times as long as wide")
+
+
+def check_copper_clear_of_outline(board: pcbnew.BOARD) -> None:
+    """No track, via, pad or pour comes within OUTLINE_CLEARANCE of the board's outer edges. KiCad's own edge
+    rule cannot hold this: it is EDGE_CLEARANCE, for the cut-outs too."""
+    copper = [(f"{track.GetClass()} on {track.GetNetname()}", track.GetBoundingBox()) for track in board.GetTracks()]
+    copper += [(f"{footprint.GetReference()} pad {pad.GetNumber()}", pad.GetBoundingBox())
+               for footprint in board.GetFootprints() for pad in footprint.Pads() if pad.IsOnCopperLayer()]
+    copper += [(f"{zone.GetNetname()} pour on {board.GetLayerName(layer)}", zone.GetFilledPolysList(layer).BBox())
+               for zone in board.Zones() if not zone.GetIsRuleArea() for layer in zone.GetLayerSet().Seq()]
+    left, top, right, bottom = _inside_outline_clearance()
+    for what, box in copper:
+        box_left, box_top, box_right, box_bottom = route.box_mm(box)
+        inside = (left - POSITION_TOLERANCE <= box_left and top - POSITION_TOLERANCE <= box_top
+                  and box_right <= right + POSITION_TOLERANCE and box_bottom <= bottom + POSITION_TOLERANCE)
+        assert inside, f"{what} is within {OUTLINE_CLEARANCE} mm of the board's outer edge"
 
 
 def check_paste_clear_of_vias(board: pcbnew.BOARD) -> None:
@@ -495,6 +575,7 @@ def build_board(board_path: Path, open_pin_nets: dict[str, str]) -> pcbnew.BOARD
     placed = {part.ref: _place(board, part, open_pin_nets) for part in parts}
     check_placement(placed)
     check_hole_keepouts(board)
+    check_plated_slots(board)
     silk.add_labels(board)
     silk.check_minimums(board)
     add_inner_planes(board)

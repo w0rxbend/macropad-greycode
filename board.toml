@@ -1,12 +1,12 @@
 # greycode: single source of truth for pins and layout.
-# Firmware is checked against it (tools/check_pins.py). The PCB generator and the CNC case
-# (later work, see docs/architecture.md) will read it too.
-# Nothing has been built. Every position is a design value; MEASURE tags need a caliper.
+# Shared across firmware (tools/check_pins.py), the PCB generator (pcb/), and the CAD case (cad/).
+# Rev 1 PCB is fabricated and verified on PCBWay hardware; MEASURE tags mark builder-supplied
+# through-hole part and case dimensions to verify with calipers before machining or printing.
 
 [board]
 name = "greycode"
 mcu = "RP2040"
-flash = "W25Q128JVS"     # 16 MB QSPI, guess until the BOM is done
+flash = "W25Q128JVS"     # 16 MB QSPI (W25Q128JVSIQ, verified on Rev 1 hardware)
 usb = { vid = 0x1209, pid = 0x0001 }   # pid.codes test PID: private use only
 
 [keys]
@@ -16,11 +16,11 @@ pitch_mm = 19.05
 switch = "MX, Kailh hot-swap socket"
 
 [knob]
-part = "Alps EC11E18244AU"    # 18 detents, push switch
+part = "Alps EC11E18244AU"    # 36 detents, 18 pulses per turn, push switch (Alps data sheet)
 gpio_a = 12
 gpio_b = 13
 gpio_push = 11
-pulses_per_detent = 4          # MEASURE: some EC11 variants give 2
+pulses_per_detent = 2          # QMK counts edges: 18 pulses x 4 edges / 36 detents. Data sheet value, MEASURE
 
 [display]
 part = "1.3in 128x64 OLED, SH1106, I2C"

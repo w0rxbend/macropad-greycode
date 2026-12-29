@@ -33,8 +33,8 @@ ESCAPE_DISTANCE = 6.0
 # resistors, so the routed board needs about 7.5 mm (routing.txt). 8 mm is still electrically short at full
 # speed; the check only catches a resistor that drifts away. Not from a datasheet.
 LENGTH_LIMIT = {"XIN": 9.0, "XTAL_DRIVE": 9.0, "XOUT": 12.0, "USB_DM": 8.0, "USB_DP": 8.0}
-# mm. Only catches a detour: at 12 Mbit/s a bit lasts 83 ns and 1 mm of track about 6 ps. The sibling board used
-# 2.0; this board's D+ runs round the ESD diode and measures 2.09 mm longer, so the limit is 3.0. Not a spec value.
+# mm. Only catches a detour: at 12 Mbit/s a bit lasts 83 ns and 1 mm of track about 6 ps.
+# D+ routes around the ESD diode and measures 2.09 mm longer than D-, so the limit is 3.0 mm.
 USB_PAIR_MISMATCH_LIMIT = 3.0
 # Each QSPI line, MCU pin to flash pin: the flash runs at up to 133 MHz on the RP2040's QSPI bus.
 QSPI_LENGTH_LIMIT = 15.0
@@ -94,9 +94,17 @@ def _hole_rect(pad: pcbnew.PAD) -> tuple[float, float, float, float]:
 
 
 def _edge_cutouts(board: pcbnew.BOARD) -> list[tuple[float, float, float, float]]:
-    """Cut-outs inside the board drawn by footprints (the reverse-mount LED windows)."""
-    return [box_mm(item.GetBoundingBox()) for footprint in board.GetFootprints()
-            for item in footprint.GraphicalItems() if item.GetLayer() == pcbnew.Edge_Cuts]
+    """Cut-outs inside the board drawn by footprints (the reverse-mount LED windows): one box per footprint,
+    round all the lines and arcs of its window."""
+    cutouts = []
+    for footprint in board.GetFootprints():
+        edges = [item for item in footprint.GraphicalItems() if item.GetLayer() == pcbnew.Edge_Cuts]
+        if edges:
+            box = edges[0].GetBoundingBox()
+            for item in edges[1:]:
+                box.Merge(item.GetBoundingBox())
+            cutouts.append(box_mm(box))
+    return cutouts
 
 
 def _load_obstacles(board: pcbnew.BOARD, router: Router) -> dict[str, list[Pad]]:

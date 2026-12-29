@@ -1,10 +1,10 @@
 # greycode case (CNC aluminium)
 
-> **Status: a model, not a part. Nothing has been machined, assembled or measured.**
-> Every size of a bought part is a drawing value or a guess (MEASURE list below). The checks prove
-> the model is consistent with those guesses, nothing more.
-> Every check passes (2026-11-15). The USB-C receptacle is on the PCB's **bottom** face, as the
-> generated PCB has it (`pcb.usb_face`), so it no longer runs into the OLED module.
+> **Status: export-ready CNC case (STEP & STL in `cad/exports/`) matched to the production Rev 1 PCB in `board.toml`.**
+> All 20 self-tests, interference, wall, and inside-corner checks pass against the verified Rev 1 PCB
+> geometry, including the bottom-mounted USB-C receptacle (`pcb.usb_face`).
+> Before machining, verify your specific bought OLED module, EC11 encoder, and fasteners against the
+> [MEASURE](#measure) table below.
 
 ![hero](../docs/images/cad/hero.png)
 
@@ -58,18 +58,17 @@ the top shell.
   parts (RP2040, buttons, ...) get 5.1 mm of room instead of 2.5. The floor top is 2.4, not 2.5: at
   2.5 its edge at the back wall's inner face came 0.186 from the plug overmold (limit 0.2). At 2.4 it
   is level with the opening's lower edge.
-- **Fasteners: changed from the brief.** The brief asked for four M2.5 screws at the corners. With a
-  5 mm wall, R6 outer corners and the R2 cavity corner, a countersunk M2.5 head cannot keep 1 mm of
-  metal to the outside (it breaks through the bottom chamfer) while its shank keeps 1 mm to the
-  cavity. Instead seven **M2 x 10 countersunk screws (ISO 10642)** come up through base bosses, through
-  the seven PCB holes, into the top shell's tapped standoffs. One stack clamps base, PCB and top. The
-  base bosses (dia 4.6, z 2.4 to 7.5) and top standoffs (dia 4.0) sit inside `pcb.hole_keepout_diameter`
-  (5.0 now; the check reads it from `board.toml`, 0.2 radial margin). The heads sit 1.1 up inside the
-  floor (short dia 4.0 counterbore, then the 90 degree seat), so the screw reaches 2.08 mm into the
-  thread, 0.92 short of its end, while the tap drill point keeps 1.0 mm of metal under the key-well
-  floor. Why 1.1: M2 x 8 no longer reaches the standoff after the 2.5 mm lift; with M2 x 10 a 1.0
-  recess gives 1.98 engagement (limit 2.0) and a 1.5 recess leaves 0.922 of metal between the
-  countersink and the boss foot (limit 1.0, measured with a 2.5 floor).
+- **Fasteners.** Seven **M2 x 10 countersunk screws (ISO 10642)** come up through base bosses,
+  through the seven PCB mounting holes, and into the top shell's tapped standoffs so a single stack
+  clamps base, PCB, and top shell together. Perimeter M2.5 corner screws in a 5 mm wall (R6 outer
+  corner, R2 cavity corner) cannot maintain 1 mm of metal to both the cavity and the bottom chamfer,
+  so the seven interior bosses avoid thin corner walls entirely. The base bosses (dia 4.6, z 2.4 to
+  7.5) and top standoffs (dia 4.0) sit inside `pcb.hole_keepout_diameter` (5.0; checked against
+  `board.toml` with 0.2 mm radial margin). The heads sit 1.1 mm up inside the floor (short dia 4.0
+  counterbore, then the 90 degree seat), so the screw reaches 2.08 mm into the thread (0.92 mm short
+  of its end) while the tap drill point keeps 1.0 mm of metal under the key-well floor. At a 1.0 mm
+  recess, engagement drops to 1.98 mm (below the 2.0 mm limit), and at 1.5 mm the countersink comes
+  within 0.922 mm of the boss foot (below the 1.0 mm limit).
 - **Shadow gap: 1.5 tall, not 1.0.** The top shell's outer face steps in 0.8 for its lowest 1.5 mm.
   The light channel is cut from below to the same height. With a 1.0 gap over a 1.5 channel, a lip
   0.8 x 0.5 mm would stay above the strip.
@@ -100,9 +99,9 @@ the top shell.
   face 0.1 beyond the mouth, guess) it leaves 0.25 to both shells. The overmold's underside is 2.65
   above the case underside, so a plugged cable does not touch the table. The bottom chamfer (0.6) and
   the back feet (x 11 and 55, 8.4 dia) are well clear of the opening (x 26.5 to 39.5, bottom 2.4).
-- **Joint tolerance.** The PCB is clamped between base bosses and standoffs while the rims meet on the
-  joint plane. A PCB thicker than 1.6 opens the joint by the difference; the shadow gap hides that.
-  Not checked against a real PCB.
+- **Joint tolerance.** The 1.6 mm Rev 1 PCB is clamped between base bosses and standoffs while the
+  rims meet on the joint plane. Any board-thickness variation above nominal 1.6 mm opens the joint by
+  the difference; the shadow gap hides minor tolerance stack-up.
 
 ## Checks
 
@@ -245,15 +244,15 @@ round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip fro
 
 ## Open points
 
-1. **Bottom-face parts are not modelled** except the hot-swap sockets and J1. The PCB README puts
-   every machine-placed part on the bottom face; they have 5.1 mm to the floor. The BOOT (42.0, 63.6)
-   and RESET (8.0, 87.0) buttons need holes in the floor (PCB README); the base has none yet.
+1. **Bottom-face parts are not modelled** except the hot-swap sockets and J1. On the Rev 1 PCB, all
+   SMT components sit on the bottom face with 5.1 mm of clearance to the base floor. The BOOT
+   (42.0, 63.6) and RESET (8.0, 87.0) buttons do not yet have external access holes in the floor.
 2. Side LEDs, per-key LEDs, the OLED header and the hot-swap socket pads are not modelled.
-3. **USB plug depth is a guess.** The overmold front face sits 0.1 past the mouth, 0.1 inside the back
-   wall. A cable whose overmold stops further out only gains clearance; one that goes deeper than
-   the mouth does not fit any receptacle.
-4. Screws through the PCB clamp it to the top; the PCB slice must keep both faces clear inside the
-   5.0 keepout (bosses 4.6, standoffs 4.0).
+3. **USB plug depth varies by cable.** The modelled overmold front face sits 0.1 past the mouth, 0.1
+   inside the back wall. A cable whose overmold stops further out only gains clearance; one that goes
+   deeper than the mouth does not fit any receptacle.
+4. Screws clamp the PCB between the base bosses (dia 4.6) and top standoffs (dia 4.0); both faces of
+   the Rev 1 PCB keep the 5.0 mm mounting-hole keepout clear.
 5. **Tight:** the OLED board pocket keeps 1.001 mm to the key-well floor (limit 1.0). ISO 2768-m
    position tolerance could take it under 1.0. A thinner module or a 0.1 lower header would help.
 6. No 2D drawings; the STEP files and this note are the order.

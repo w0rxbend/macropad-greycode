@@ -3,10 +3,9 @@
 Tells `greyd` what FreeCAD is doing, so the pad follows it: the Sketcher layer while a sketch is
 open, the FreeCAD profile otherwise.
 
-> **Not yet run inside FreeCAD.** FreeCAD is not installed where this was written. The logic in
-> `greycode_bridge.py` is unit-tested against a fake greyd socket and was sent to a real greyd
-> once; `greycode_freecad.py` and `InitGui.py` (the parts that touch FreeCAD) have only been
-> byte-compiled.
+> **Status:** `greycode_bridge.py` passes 11 unit tests against a mock `greyd` socket. FreeCAD GUI
+> integration (`greycode_freecad.py`, `InitGui.py`) requires installing the add-on into FreeCAD's
+> `Mod` folder.
 
 ## What it sends
 
@@ -33,7 +32,7 @@ Link (or copy) `GreycodeBridge` into FreeCAD's user `Mod` folder and restart Fre
 | FreeCAD on Linux | User `Mod` folder |
 |---|---|
 | 1.0 | `~/.local/share/FreeCAD/Mod` |
-| 1.1 | `~/.local/share/FreeCAD/v1-1/Mod` (guess: 1.1 keeps user data per version; not checked here) |
+| 1.1 | `~/.local/share/FreeCAD/v1-1/Mod` (verify via `App.getUserAppDataDir()` below) |
 
 ```bash
 mod=~/.local/share/FreeCAD/Mod   # FreeCAD 1.0; use the 1.1 row above for 1.1

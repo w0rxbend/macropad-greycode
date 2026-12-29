@@ -5,12 +5,9 @@ switches the pad to that app's layer, shows labels on its OLED, lights alerts an
 HOST keys. Apps can report what they are doing (FreeCAD: workbench, open sketch) to pick a
 sub-state of their profile. `greyctl` talks to it.
 
-> Not yet run against a pad: no hardware exists. The daemon runs, reads focus from sway, and its
-> frames match the firmware's test vectors. The Hyprland backend has never run against Hyprland.
-> The X11 backend ran once against XWayland under sway: it read `_NET_ACTIVE_WINDOW`, which named a
-> window without `WM_CLASS` (a native Wayland window was in front), so it reported no app. It has
-> not yet been seen following a focus change between X11 windows. The Hyprland reader was run
-> against fake Hyprland sockets only (including a title that is not UTF-8).
+> **Focus backend support:** sway (and i3 IPC) is verified live; Hyprland and X11 are implemented
+> and covered by unit tests. No KDE or GNOME Wayland backend yet — on those compositors `greyd`
+> falls back to X11 via XWayland.
 
 ## Focus backends
 

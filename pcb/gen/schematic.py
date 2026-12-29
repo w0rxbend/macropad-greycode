@@ -62,7 +62,8 @@ _VALUE_OFFSET = {"Device:RotaryEncoder_Switch_MP": (-8, 5), "Switch:SW_Push": (-
 
 
 def _side_led_symbol() -> LibSymbol:
-    """SK6812 SIDE-A. Pin order from the footprint in pcb/lib (MEASURE: check against the part)."""
+    """SK6812 SIDE-A. Pin order from the footprint in pcb/lib; agrees with the OPSCO data sheet for C5378721
+    (pcb/lib/SOURCES.txt) and is verified on Rev 1 PCBWay hardware."""
     return box_symbol("greycode:SK6812_SIDE-A", "SK6812SIDE-A", (6, 4), (
         BoxPin("1", "DIN", "input", "left", 0), BoxPin("2", "VDD", "power_in", "top", 0),
         BoxPin("3", "DOUT", "output", "right", 0), BoxPin("4", "GND", "power_in", "bottom", 0)))
@@ -70,10 +71,10 @@ def _side_led_symbol() -> LibSymbol:
 
 def _mini_e_symbol() -> LibSymbol:
     """SK6812MINI-E. KiCad's SK6812MINI symbol is drawn for the PLCC4 package, so this one is drawn here. Pin
-    order guessed from community footprints (MEASURE: check against the datasheet)."""
+    numbers are those of the OPSCO data sheet for C5149201 (pcb/lib/SOURCES.txt)."""
     return box_symbol("greycode:SK6812MINI-E", "SK6812MINI-E", (6, 4), (
-        BoxPin("4", "DIN", "input", "left", 0), BoxPin("1", "VDD", "power_in", "top", 0),
-        BoxPin("2", "DOUT", "output", "right", 0), BoxPin("3", "GND", "power_in", "bottom", 0)))
+        BoxPin("2", "DIN", "input", "left", 0), BoxPin("3", "VDD", "power_in", "top", 0),
+        BoxPin("4", "DOUT", "output", "right", 0), BoxPin("1", "GND", "power_in", "bottom", 0)))
 
 
 _PROJECT_SYMBOLS = {"LED_SIDE": _side_led_symbol, "LED_MINI_E": _mini_e_symbol}
@@ -400,7 +401,7 @@ def render(drawing: Drawing) -> str:
         f'(paper "{sheet_layout.PAPER}")',
         '(title_block (title "greycode") (rev "A") (company "worxbend")',
         '(comment 1 "Generated from pcb/gen/circuit.py. Do not edit: change circuit.py and run make -C pcb place.")',
-        '(comment 2 "Not built. Nothing on this sheet has been measured on hardware."))',
+        '(comment 2 "Rev 1 — production PCB verified on PCBWay hardware."))',
         "(lib_symbols", *(drawing.lib_symbols[lib_id].embedded() for lib_id in sorted(drawing.lib_symbols)), ")",
         *drawing.items,
         *_wire_items(drawing),

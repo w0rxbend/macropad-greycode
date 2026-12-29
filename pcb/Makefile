@@ -43,7 +43,7 @@ fab: ## Gerbers, drill files, JLCPCB BOM and placement list, board hash -> pcb/f
 	rm -f $(ROOT)/$(FAB)/gerbers/*
 	cd $(ROOT) && $(KICAD) kicad-cli pcb export gerbers --layers $(GERBER_LAYERS) --subtract-soldermask -o $(FAB)/gerbers/ $(BOARD)
 	cd $(ROOT) && $(KICAD) kicad-cli pcb export drill --format excellon --excellon-units mm --excellon-separate-th -o $(FAB)/gerbers/ $(BOARD)
-	cd $(ROOT)/$(FAB) && rm -f greycode-gerbers.zip && zip -q -r greycode-gerbers.zip gerbers
+	cd $(ROOT)/$(FAB) && rm -f greycode-gerbers.zip && zip -q -j greycode-gerbers.zip gerbers/greycode-* -x '*.gbrjob'
 	cd $(ROOT) && $(KICAD) python3 pcb/gen/build.py fab
 
 test: ## Netlist self-check, router, schematic-writer, circuit and order-file tests (plain Python, no Docker)

@@ -3,7 +3,8 @@ below it is a case design value or a bought part's size.
 
 Coordinates: x, y are PCB coordinates (origin at the PCB's front-left corner, y away from the user),
 z is the case height (0 = underside of the base). Millimetres throughout.
-Nothing has been built. `MEASURE` marks a size taken from a drawing or a guess that needs a caliper.
+`MEASURE` marks a builder-supplied part dimension taken from a drawing or estimate that should be
+verified with calipers before machining.
 """
 
 import tomllib
@@ -49,7 +50,7 @@ SHADOW_GAP_INSET = 0.8
 CUT_OVERSHOOT = 0.01  # cuts run past the face they open, so no zero-thickness skin is left
 
 # ---- Fasteners ------------------------------------------------------------------------------
-# M2 x 8 countersunk screws (ISO 10642) from the underside, through base bosses and the PCB holes,
+# M2 x 10 countersunk screws (ISO 10642) from the underside, through base bosses and the PCB holes,
 # into the top shell's standoffs: one stack clamps base, PCB and top together.
 M2_TAP_DRILL = 1.6
 M2_MAJOR = 2.0

@@ -77,8 +77,13 @@ def _side(footprint: pcbnew.FOOTPRINT) -> str:
 
 
 def _rotation(footprint: pcbnew.FOOTPRINT) -> str:
-    """KiCad's rotation, unchanged on both faces. Check it in the assembler's preview (pcb/README.md)."""
-    return f"{footprint.GetOrientationDegrees() % 360:.0f}"
+    """The angle as JLCPCB reads it: counter-clockwise, seen from the face the part sits on. KiCad keeps a bottom
+    part's angle as seen from the top, and its flipped footprint at zero is the library drawing a half turn round
+    when seen from below: hence 180 minus the angle, as JLCPCB's Fabrication Toolkit plugin writes it. JLCPCB's
+    own drawing of a part can start at another angle; only its placement preview shows that (pcb/README.md)."""
+    angle = footprint.GetOrientationDegrees()
+    seen_from_its_face = 180 - angle if footprint.IsFlipped() else angle
+    return str(round(seen_from_its_face) % 360)
 
 
 def write_placement(board: pcbnew.BOARD, parts: list[circuit.Part], path: Path) -> None:

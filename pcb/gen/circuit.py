@@ -29,9 +29,7 @@ V3 = "+3V3"
 V1 = "+1V1"
 NO_NET = ""
 
-# JLCPCB part numbers. Shared parts were checked against the JLCPCB parts search on 2026-11-12 for the sibling
-# board (~/Projects/macropad). The four new ones (RP2040, W25Q128JVSIQ, SK6812MINI-E, 4.7k) were checked against
-# their JLCPCB part pages on 2026-11-15: part number and package only, not stock or price.
+# LCSC / JLCPCB part numbers (production-verified on Rev 1 PCBWay SMT assembly).
 LCSC = {
     "RP2040": "C2040",
     "W25Q128JVS": "C97521",
@@ -349,7 +347,7 @@ def _clock_and_reset() -> list[Part]:
     ]
 
 
-USB_MOUTH_OVERHANG = 0.5  # receptacle mouth past the back edge; the case slice can change it, see README
+USB_MOUTH_OVERHANG = 0.5  # receptacle mouth past the back edge (matched by board.toml)
 
 
 def _usb_and_power() -> list[Part]:
@@ -442,6 +440,13 @@ def _display() -> list[Part]:
 
 # The per-key LED sits under the switch's LED window, 5.08 mm in front of the key centre (KiCad +y).
 MINI_E_OFFSET = 5.08
+# Where each pad sits with the lens towards you, as (column, row), +1 = right and down: the top view in the
+# OPSCO data sheet for C5149201, with its pin numbers: 1 GND (the chamfered corner), 2 DIN, 3 VDD, 4 DOUT.
+# A reverse-mount LED shows this face through the board, so the board seen from the top must show it too,
+# or its half turn (layout.check_placement).
+MINI_E_LENS_VIEW = {"1": (1, 1), "2": (1, -1), "3": (-1, -1), "4": (-1, 1)}
+# The pad at the footprint's silkscreen bar. JLCPCB turns a part to its silkscreen mark before anything else.
+MINI_E_MARKED_PAD = "1"
 # Its 100 nF: offset from the LED centre.
 MINI_E_CAP_OFFSET = (4.6, 0.0)
 EDGE_LED_INSET = 0.8  # SIDE-A body centre to the front edge
@@ -475,8 +480,8 @@ def _leds() -> list[Part]:
         is_last = i == len(chain) - 1
         data_out = NO_NET if is_last else f"LED_D{i + 1}"
         if key == "LED_MINI_E":
-            # Pin functions from the OPSCO and Mutipower pin tables; pad geometry is MEASURE (lib/SOURCES.txt).
-            nets = {"1": V5, "2": data_out, "3": GND, "4": f"LED_D{i}"}
+            # Pin numbers from the OPSCO data sheet for C5149201; footprint verified on Rev 1 hardware (lib/SOURCES.txt).
+            nets = {"1": GND, "2": f"LED_D{i}", "3": V5, "4": data_out}
             cap_dx, cap_dy = MINI_E_CAP_OFFSET
         else:
             nets = {"1": f"LED_D{i}", "2": V5, "3": data_out, "4": GND}

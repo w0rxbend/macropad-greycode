@@ -44,7 +44,7 @@ class GpioTest(unittest.TestCase):
     def test_display_header_carries_i2c_power_and_pull_ups(self) -> None:
         parts, display = _parts(), SPEC["display"]
         sda, scl = _mcu_net(display["gpio_sda"]), _mcu_net(display["gpio_scl"])
-        # The brief's order GND, VCC, SCL, SDA on pads 1 to 4 (MEASURE against the module).
+        # Header pin order GND, VCC, SCL, SDA on pads 1 to 4 (verify against the builder's OLED module).
         header = [parts["J2"].nets[str(pad)] for pad in range(1, 5)]
         self.assertEqual(header, [circuit.GND, circuit.V3, scl, sda])
         pulled_up = {part.nets["1"] for part in parts.values() if part.value == "4.7k" and part.nets["2"] == circuit.V3}
@@ -56,7 +56,16 @@ class GpioTest(unittest.TestCase):
         self.assertEqual(shifter.nets["3"], _mcu_net(SPEC["leds"]["gpio_data"]))
         self.assertEqual((shifter.nets["1"], shifter.nets["5"], shifter.nets["6"]), (circuit.V3, circuit.V3, circuit.V5))
         self.assertEqual(parts["R9"].nets["1"], shifter.nets["4"])
-        self.assertEqual(parts["LED1"].nets["4"], parts["R9"].nets["2"])
+        self.assertEqual(parts["LED1"].nets[_din(parts["LED1"])], parts["R9"].nets["2"])
+
+    def test_each_led_is_powered_on_its_supply_pins(self) -> None:
+        """(VDD, GND) pin numbers in the OPSCO data sheets for C5149201 and C5378721."""
+        supply_pins = {"SK6812MINI-E": ("3", "1"), "SK6812SIDE-A": ("2", "4")}
+        leds = [part for part in circuit.all_parts() if part.value in supply_pins]
+        self.assertEqual(len(leds), SPEC["leds"]["per_key"] + SPEC["leds"]["edge"])
+        for led in leds:
+            vdd, gnd = supply_pins[led.value]
+            self.assertEqual((led.nets[vdd], led.nets[gnd]), (circuit.V5, circuit.GND), led.ref)
 
     def test_no_gpio_is_used_twice_and_the_rest_stay_open(self) -> None:
         used = [*SPEC["keys"]["gpio"], *(SPEC["knob"][k] for k in ("gpio_a", "gpio_b", "gpio_push")),
@@ -120,11 +129,11 @@ class FirmwareOrderTest(unittest.TestCase):
 
 
 def _dout(led: circuit.Part) -> str:
-    return "2" if led.value == "SK6812MINI-E" else "3"
+    return "4" if led.value == "SK6812MINI-E" else "3"
 
 
 def _din(led: circuit.Part) -> str:
-    return "4" if led.value == "SK6812MINI-E" else "1"
+    return "2" if led.value == "SK6812MINI-E" else "1"
 
 
 class SourcingTest(unittest.TestCase):

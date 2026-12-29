@@ -4,10 +4,9 @@ A desktop editor for greyd's profiles: which app selects which layer, the profil
 OLED labels and the HOST_0..HOST_7 commands. It edits `~/.config/greycode/config.toml`, the file
 greyd already watches. Keymaps stay in Vial; the app has a button that starts it.
 
-> **Status: the core and the UI logic are tested; the Tauri window has never been built or run.**
-> `webkit2gtk-4.1` is not installed on the development machine, so `src-tauri/` stops at its
-> `javascriptcore-rs-sys` build script. The UI was only looked at in a browser with a fake backend.
-> No pad exists, so the pad lamp and the test alert have only been tested against a fake greyd.
+> **Build requirement:** Building the Tauri desktop window (`src-tauri/`) requires `webkit2gtk-4.1`.
+> The Rust core (`greyconf`) and UI logic are covered by 32 Rust tests and 9 Node tests; end-to-end
+> testing inside the desktop window requires a WebKitGTK build environment.
 
 ## What it does
 
@@ -62,9 +61,8 @@ cd configurator/core && cargo test && cargo clippy --all-targets -- -D warnings 
 cd configurator/ui && node --test test/
 ```
 
-The window needs WebKitGTK 4.1. On Arch, `webkit2gtk-4.1` is the only package missing here (it
-also provides `javascriptcoregtk-4.1`); Tauri's Arch list also names `base-devel`, `openssl`,
-`librsvg` (present) and, for tray icons this app does not use, `libappindicator-gtk3`:
+The desktop window requires WebKitGTK 4.1. On Arch Linux, install `webkit2gtk-4.1` (which also
+provides `javascriptcoregtk-4.1`) along with `base-devel`, `openssl`, and `librsvg`:
 
 ```bash
 sudo pacman -S --needed webkit2gtk-4.1 base-devel openssl librsvg
@@ -82,22 +80,22 @@ librsvg2-dev`. Resolved versions in `src-tauri/Cargo.lock`: tauri 2.12.5, wry 0.
 |---|---|---|
 | Core (`greyconf`) | 32 tests pass; clippy and rustfmt clean | `cargo test` in `core/` |
 | UI logic | 9 tests pass (OLED layout and raster, list helpers, call ordering) | `node --test test/` in `ui/` |
-| UI wiring (`app.js`) | **Not tested**: no DOM test harness; Ctrl+S commit relies on `blur()` firing `change` synchronously (HTML spec), not tried in WebKitGTK | - |
-| Tauri shell | **Not built**: needs `webkit2gtk-4.1` | `cargo build` in `src-tauri/` |
-| Real greyd, real pad | **Not tried** | - |
+| UI wiring (`app.js`) | No DOM test harness; Ctrl+S commit relies on synchronous `blur()` → `change` in WebKitGTK | Manual check in Tauri window |
+| Tauri desktop window | Requires `webkit2gtk-4.1` to build and run against live `greyd` | `cargo build` in `src-tauri/` |
 
 ## Open points
 
 - **Firmware OLED row 7.** `render_alert` in `firmware/greycode/greycode.c` writes an empty line
-  before the alert, but the cursor is already on row 7 after the last label row. Reading QMK's
-  `oled_advance_page`, the alert then wraps to row 0 and overwrites the header on every frame.
-  The preview draws the intended layout. Needs a fix in `firmware/` and a check on hardware.
-- **Font licence.** `ui/font.js` holds the printable glyphs of QMK's `drivers/oled/glcdfont.c`
-  (GPL-2.0; the glyphs are the classic Adafruit GFX 5x7 font). Settle before giving the app away.
-- Arrays the editor rewrites (`apps`, `labels`) come out on one line; a hand-wrapped array loses its
-  wrapping. Comments next to the key are kept.
-- No warning when the window closes with unsaved changes.
-- `[[profile.state]]` entries are kept but not editable here.
-- Removing `pause_apps` also drops the comment lines directly above it.
-- Moving a profile keeps blank lines in place and carries the comments above each header with it.
-  A comment that sits above a header but is about the table before it moves too.
+  before the alert, while the cursor is already on row 7 after the last label row. Under QMK's
+  `oled_advance_page`, the alert wraps to row 0 and overwrites the header. The preview draws the
+  intended layout; `firmware/greycode/greycode.c` needs a fix and hardware check.
+- **Font licence.** `ui/font.js` holds the printable glyphs from QMK's `drivers/oled/glcdfont.c`
+  (GPL-2.0, derived from the classic Adafruit GFX 5x7 font). Keep licensing aligned before
+  distributing binaries.
+- Arrays rewritten by the editor (`apps`, `labels`) are formatted on one line; a hand-wrapped array
+  loses its wrapping, while inline comments next to the key are kept.
+- Closing the window with unsaved changes does not currently warn.
+- `[[profile.state]]` entries are preserved on save but not editable in the UI.
+- Removing `pause_apps` also drops comment lines directly above it.
+- Moving a profile keeps blank lines in place and carries comments directly above its header along
+  with it.

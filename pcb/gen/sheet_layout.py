@@ -209,14 +209,15 @@ def _leds() -> Block:
             wires.append(Wire(f"LED_D{i + 1}", (f"LED{i + 1}.{_DOUT[i < circuit.KEY_COUNT]}",
                                                  f"LED{i + 2}.{_DIN[i + 1 < circuit.KEY_COUNT]}"), label=(x + 9, y)))
     notes = (Note("LED1-9: SK6812MINI-E under the keys, row by row from the back left.", 2, 120),
-             Note("LED10-15: SK6812 SIDE-A on the front edge, left to right. Pin orders: MEASURE.", 2, 124))
+             Note("LED10-15: SK6812 SIDE-A on the front edge, left to right. Pin orders: OPSCO data sheets, "
+                  "MEASURE.", 2, 124))
     return Block("LED chain: 15 x SK6812, one 100 nF each, the firmware's order", 194, 90, 132, 128,
                  tuple(places), tuple(wires), notes=notes)
 
 
 # Data pins per LED type: MINI-E (True) and SIDE-A (False). See circuit._leds.
-_DOUT = {True: "2", False: "3"}
-_DIN = {True: "4", False: "1"}
+_DOUT = {True: "4", False: "3"}
+_DIN = {True: "2", False: "1"}
 
 BLOCKS = (_USB, _REGULATOR_3V3, _CLOCK, _DISPLAY, _LEVEL_SHIFTER, _MCU, _DECOUPLING, _FLASH, _RESET_BOOT_DEBUG,
           _MECHANICAL, _KEYS, _ENCODER, _leds())

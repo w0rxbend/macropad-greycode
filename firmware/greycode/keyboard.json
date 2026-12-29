@@ -32,7 +32,7 @@
     },
     "encoder": {
         "rotary": [
-            {"pin_a": "GP12", "pin_b": "GP13", "resolution": 4}
+            {"pin_a": "GP12", "pin_b": "GP13", "resolution": 2}
         ]
     },
     "ws2812": {

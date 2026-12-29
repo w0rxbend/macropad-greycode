@@ -40,9 +40,9 @@ KIID_SEED = 1
 ASSEMBLED_VIEW_ROTATION = "-50,0,25"
 UNDERSIDE_VIEW_ROTATION = "-130,0,-25"
 # DRC findings that are meant: (kind, item). layout.py cuts the part of J1's silkscreen outline that
-# hangs over the board edge with the receptacle, and drops J2's outline (layout.NO_SILK_OUTLINE), so both
-# differ from KiCad's library copy.
-ACCEPTED_FINDINGS = {("lib_footprint_mismatch", "Footprint J1"), ("lib_footprint_mismatch", "Footprint J2")}
+# hangs over the board edge with the receptacle, drops J2's outline (layout.NO_SILK_OUTLINE) and lengthens
+# ENC1's lug slots (layout.ENCODER_LUG_SLOT), so all three differ from KiCad's library copy.
+ACCEPTED_FINDINGS = {("lib_footprint_mismatch", f"Footprint {ref}") for ref in ("J1", "J2", "ENC1")}
 _ORDER_HEADER = """\
 # MCU nets that are routed before the others, first line first.
 # Written by `build.py order`. Run it again after moving parts or pins, when `build.py place`
@@ -96,6 +96,7 @@ def place() -> None:
     route.check_sensitive_lengths(result)
     saved = pcbnew.LoadBoard(str(BOARD_PATH))
     layout.check_paste_clear_of_vias(saved)
+    layout.check_copper_clear_of_outline(saved)
     contract.check(saved)
     write_images()
 

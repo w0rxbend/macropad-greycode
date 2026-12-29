@@ -28,13 +28,13 @@ The venv holds build123d 0.13, trimesh, numpy, matplotlib, rtree (`pyproject.tom
 
 | Part | Made how | Size (mm) | Mass |
 |---|---|---|---|
-| Top shell | 6061-T6, CNC, 2 setups + back face for the USB notch | 77 x 107 x 8.5 (z 9.1 to 17.6) | 74.2 g |
-| Base | 6061-T6, CNC, 2 setups + back face for the USB opening | 77 x 107 x 9.1 (z 0 to 9.1) | 83.3 g |
+| Top shell | 6061-T6, CNC, 2 setups + back face for the USB notch | 77 x 107 x 8.5 (z 9.1 to 17.6) | 76.4 g |
+| Base | 6061-T6, CNC, 2 setups + back face for the USB opening | 77 x 107 x 9.1 (z 0 to 9.1) | 79.3 g |
 | Knob | 6061-T6, lathe + 4th axis (or live tooling) for the flutes | 22 dia x 16.6 (z 18.4 to 35.0) | 15.4 g |
-| Light strip | Frosted acrylic, laser cut, 1.4 sheet | 60 x 4.1 (front tongue 56) | - |
+| Light strip | Frosted acrylic, laser cut, 2.8 sheet | 60 x 4.1 x 2.8 (front tongue 56) | - |
 | Lens | Smoked glass or acrylic, 1.0 sheet | 34.22 x 19.5, R0.9 | - |
 
-Masses from the solid volumes (27492.9, 30858.89, 5695.42 mm^3) at 2.70 g/cm^3.
+Masses from the solid volumes (28283.72, 29353.47, 5695.42 mm^3) at 2.70 g/cm^3.
 Case height 17.6 (underside to top face, feet excluded); 35.0 to the knob top.
 
 | | |
@@ -69,13 +69,15 @@ the top shell.
   of its end) while the tap drill point keeps 1.0 mm of metal under the key-well floor. At a 1.0 mm
   recess, engagement drops to 1.98 mm (below the 2.0 mm limit), and at 1.5 mm the countersink comes
   within 0.922 mm of the boss foot (below the 1.0 mm limit).
-- **Shadow gap: 1.5 tall, not 1.0.** The top shell's outer face steps in 0.8 for its lowest 1.5 mm.
-  The light channel is cut from below to the same height. With a 1.0 gap over a 1.5 channel, a lip
-  0.8 x 0.5 mm would stay above the strip.
-- **Light strip.** Frosted acrylic rests on the base rim, front edge flush with the gap face, back
-  edge 0.6 from the PCB front edge where the six side LEDs (`leds.edge_x`) shine in. It is 2 mm wider
+- **Shadow gap: 2.9 tall in the base (z 6.2 to 9.1).** The base's outer face steps in 0.8 below the
+  joint plane, matching the open-top light channel's depth so the channel leaves no thin lip below
+  the strip and aligns directly with the bottom-mounted front-edge LEDs.
+- **Light strip.** Frosted acrylic (2.8 mm thick, z 6.2 to 9.0) rests in the base's front light
+  channel, trapped vertically by the top shell at z 9.1. Its front edge sits flush with the shadow
+  gap face; its back edge sits 0.6 mm in front of the PCB front edge where the six bottom-mounted
+  `SK6812 SIDE-A` side LEDs (`leds.edge_x`, z 6.5 to 7.5) shine directly into it. It is 2 mm wider
   on each side behind the front wall (ears), so it cannot slide out. The channel corners behind the
-  ears are R0.5; the ears are chamfered 0.6 to clear them.
+  ears are R0.5 (reach 2.9 mm from the base top face); the ears are chamfered 0.6 to clear them.
 - **OLED.** Module underside 2.2 above the PCB (needs a low-profile header, MEASURE). Board pocket
   ceiling 13.1, glass pocket ceiling 14.9, both R1.5 (cut from the joint face: 4.0 and 5.8 deep) (glass top 0.2 below it), window ledge 1.7 thick, lens recess
   1.0 deep with a 1.5 ledge, window = active area + 1.0 per side. The glass top is 0.2 under the
@@ -182,7 +184,7 @@ pocket wall is 1.8 tall but sits 5.8 above the joint face.
 
 | R | Feature | Wall | Reach, from | Tool |
 |---|---|---|---|---|
-| 0.5 | light channel behind the ears | 1.5 | 1.5, bottom | 1 mm end mill |
+| 0.5 | light channel behind the ears (base) | 2.9 | 2.9, top (base) | 1 mm end mill |
 | 0.5 | OLED window | 1.7 | 2.7, top (through the lens recess) | 1 mm |
 | 1.0 | lens recess | 1.0 | 1.0, top | 2 mm |
 | 1.5 | switch cutout dog-bones | 1.5 | 5.0, either side (well or cavity) | 3 mm |
@@ -212,14 +214,14 @@ D-bore flat (broached).
   underside.
 - **Chamfers.** Top outer edge 0.6 x 45 degrees; base bottom outer edge 0.6 x 45 degrees; knob 0.4
   bottom, 0.6 top.
-- **Setups.** Top shell: underside (cavity, pockets, standoffs, light channel), top (well, cutouts,
-  window, lens recess, chamfer), back face for the 0.3 USB notch. Base: inside, underside, back face
-  for the USB opening (13 x 7, round ends, z 2.4 to 9.4 in the assembly).
+- **Setups.** Top shell: underside (cavity, pockets, standoffs), top (well, cutouts,
+  window, lens recess, chamfer), back face for the 0.3 USB notch. Base: inside (pocket, bosses,
+  shadow gap, light channel), underside, back face for the USB opening (13 x 7, round ends, z 2.4 to 9.4 in the assembly).
 
 ## Hardware
 
 7x ISO 10642 M2 x 10 (head dia 3.8 max, MEASURE), 1x ISO 4029 M3 x 3 cup-point grub screw, 4x 8 mm
-round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip from 1.4 sheet, lens from
+round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip from 2.8 sheet, lens from
 1.0 smoked glass or acrylic (VHB ring or glue on the ledge).
 
 ## MEASURE
@@ -247,7 +249,8 @@ round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip fro
 1. **Bottom-face parts are not modelled** except the hot-swap sockets and J1. On the Rev 1 PCB, all
    SMT components sit on the bottom face with 5.1 mm of clearance to the base floor. The BOOT
    (42.0, 63.6) and RESET (8.0, 87.0) buttons do not yet have external access holes in the floor.
-2. Side LEDs, per-key LEDs, the OLED header and the hot-swap socket pads are not modelled.
+2. Per-key LEDs, the OLED header and the hot-swap socket pads are not modelled (the six bottom-mounted
+   `SK6812 SIDE-A` edge LEDs are modelled as 4.0 x 1.6 x 1.0 envelopes at `y = 0..1.6`, `z = 6.5..7.5`).
 3. **USB plug depth varies by cable.** The modelled overmold front face sits 0.1 past the mouth, 0.1
    inside the back wall. A cable whose overmold stops further out only gains clearance; one that goes
    deeper than the mouth does not fit any receptacle.

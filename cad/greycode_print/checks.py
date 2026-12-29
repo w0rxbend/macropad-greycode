@@ -44,6 +44,7 @@ BED_MOUTHS = ("key well", "lens recess", "bushing hole")  # top-shell openings t
 CROP = 0.01  # a part is cut this far from a face it rests on, so that contact is not measured
 PCB_LIFT = 1.0  # the PCB is lifted this far off the bosses, so that only its side gap is measured
 LENS_LIFT = 0.5  # and the lens off its ledge
+STRIP_LIFT = 0.5  # and the light strip off the base channel floor (above drop-in fit so only walls count)
 # What the self-test judges its shapes against, whatever print.toml says: overhang limit in degrees
 # from vertical, bed and margin, first layer and layer height.
 TEST_OVERHANG_LIMIT = 45.0
@@ -116,6 +117,17 @@ def _between(part: Part, low: float, high: float) -> Part:
 def _clearances(rest: dict[str, Part], pressed: dict[str, Part]) -> list[dict]:
     """The rows of the CNC clearance check that do not depend on its screws, on the print parts."""
     top, plug = rest["top"], rest["usb plug"]
+    edge_leds = _named(rest, "edge led")
+    strip_box = rest["light strip"].bounding_box()
+    led_boxes = [led.bounding_box() for led in edge_leds]
+    led_z_margin = min(
+        min(lb.min.Z - strip_box.min.Z for lb in led_boxes),
+        min(strip_box.max.Z - lb.max.Z for lb in led_boxes),
+    )
+    led_x_margin = min(
+        min(lb.min.X - (parts.strip_centre_x() - cnc.STRIP_LENGTH / 2) for lb in led_boxes),
+        min((parts.strip_centre_x() + cnc.STRIP_LENGTH / 2) - lb.max.X for lb in led_boxes),
+    )
     wall_y = PCB.depth + CASE.pcb_clearance  # inner face of the back wall
     in_wall = plug & box((0.0, PCB.width), (wall_y, wall_y + 100.0), (0.0, 100.0))
     return [
@@ -139,6 +151,18 @@ def _clearances(rest: dict[str, Part], pressed: dict[str, Part]) -> list[dict]:
             min(measure.clearance(socket, rest["base"]) for socket in _named(rest, "socket")),
             cnc_checks.MIN_SOCKET_CLEARANCE,
         ),
+        _row(
+            "side LEDs to base",
+            min(measure.clearance(led, rest["base"]) for led in edge_leds),
+            cnc_checks.MIN_EDGE_LED_CLEARANCE,
+        ),
+        _row(
+            "side LEDs to light strip",
+            min(measure.clearance(led, rest["light strip"]) for led in edge_leds),
+            cnc_checks.MIN_EDGE_LED_CLEARANCE,
+        ),
+        _row("side LEDs within light strip Z span", led_z_margin, 0.0),
+        _row("side LEDs within light strip front aperture X span", led_x_margin, 0.0),
         _row("USB plug overmold to top shell", measure.clearance(plug, top), cnc_checks.MIN_PLUG_CLEARANCE),
         _row("USB plug overmold to base", measure.clearance(plug, rest["base"]), cnc_checks.MIN_PLUG_CLEARANCE),
         _row("USB plug overmold above the case underside (table plane, feet excluded)", plug.bounding_box().min.Z, 0.0),
@@ -167,7 +191,12 @@ def _fits(rest: dict[str, Part], top: Built) -> list[dict]:
             "lens to its recess wall (per side)", measure.clearance(Pos(0, 0, LENS_LIFT) * rest["lens"], shell), drop_in
         ),
         _row("lens top under the top face", CASE.top_z - rest["lens"].bounding_box().max.Z, PRINTING.layer_height),
-        _row("light strip to top shell (sides and height)", measure.clearance(rest["light strip"], shell), drop_in),
+        _row(
+            "light strip to base channel walls (per side)",
+            measure.clearance(Pos(0, 0, STRIP_LIFT) * rest["light strip"], rest["base"]),
+            drop_in,
+        ),
+        _row("light strip top to top shell", measure.clearance(rest["light strip"], shell), drop_in),
         _row(
             "PCB edge to base pocket wall", measure.clearance(Pos(0, 0, PCB_LIFT) * rest["pcb"], rest["base"]), drop_in
         ),

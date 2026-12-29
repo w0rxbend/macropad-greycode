@@ -33,6 +33,7 @@ PREFIX_LOOKS = {
     "socket": Look((0.1, 0.1, 0.1)),
     "keycap": Look((0.86, 0.85, 0.81)),
     "screw": Look((0.22, 0.22, 0.24)),
+    "edge": Look((0.95, 0.93, 0.85)),
 }
 CENTRE = (PCB.width / 2, PCB.depth / 2, 8.0)
 # Exploded view: lift per part group, mm.
@@ -45,6 +46,7 @@ LIFT = {
     "encoder": 14.0,
     "oled module": 14.0,
     "usb receptacle": 14.0,
+    "edge": 14.0,
     "light strip": 8.0,
     "top": 34.0,
     "lens": 46.0,

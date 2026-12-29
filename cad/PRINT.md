@@ -20,7 +20,7 @@ diameter, length, and point length into `greycode_print/print.toml`, then run `j
 3. Slice `cad/exports_print/*.stl` as they are. Each one already lies on its bed face. Settings are
    in [Slicer settings](#slicer-settings).
 4. Print the base first (no supports). Measure the rows in [MEASURE](#measure).
-5. Assemble: light strip into the top shell's channel, PCB on the standoffs, base on, seven screws.
+5. Assemble: light strip into the base's front light channel, PCB onto the base bosses, top shell on, seven screws.
 
 ## Run it
 
@@ -39,15 +39,15 @@ package's bytecode. The model reads `board.toml` and `greycode_print/print.toml`
 
 | Part | Made how | Face on the bed | Supports | Size on the bed (mm) | Volume |
 |---|---|---|---|---|---|
-| Top shell | printed, PETG | top face (turned over) | key well, lens recess | 77 x 107 x 8.5 | 27.47 cm^3 |
-| Base | printed, PETG | underside | none | 77 x 107 x 9.1 | 30.22 cm^3 |
+| Top shell | printed, PETG | top face (turned over) | key well, lens recess | 77 x 107 x 8.5 | 28.31 cm^3 |
+| Base | printed, PETG | underside | none | 77 x 107 x 9.1 | 28.66 cm^3 |
 | Knob | printed, PETG | top face (turned over) | none | 22 dia x 16.6 | 5.67 cm^3 |
-| Light strip | printed, translucent PETG | either wide face | none | 60 x 4.1 x 1.4 | 0.33 cm^3 |
+| Light strip | printed, translucent PETG | either wide face | none | 60 x 4.1 x 2.8 | 0.66 cm^3 |
 | Lens | cut from 1.0 sheet | if printed: the face that shows | none | 34.02 x 19.3 x 1.0, R0.8 | 0.66 cm^3 |
 
-Volumes are solid volumes from the check output: 63.36 cm^3 for the three PETG parts, before infill
+Volumes are solid volumes from the check output: 62.64 cm^3 for the three PETG parts, before infill
 savings and supports. PLA is allowed for them (guess: it cracks sooner round a formed thread).
-The strip can also be frosted acrylic from 1.4 or 1.5 sheet, as in the CNC case. The lens can also
+The strip can also be frosted acrylic from 2.8 sheet, as in the CNC case. The lens can also
 be printed in clear PETG (guess: its haze blurs the display, the lens sits 1.6 above the glass).
 
 ![parts on the bed](../docs/images/cad_print/print_orientation.png)
@@ -72,7 +72,6 @@ for a cutting tool. CNC values are from [README.md](README.md).
 | Switch cut-outs | 14.0, R1.5 dog-bones | 14.1, square corners | Printed openings come out small (guess 0.05 per side). Dog-bones exist for an end mill |
 | Standoffs | dia 4.0 | dia 4.6 | 3 lines (1.2) round a formed thread; 4.0 leaves 1.0. Still 0.2 inside the 5.0 keep-out |
 | Threads | M2 tapped 3.0 deep, drill 1.6 x 3.5 with point | blind pilot dia 1.8 x 4.2, flat end | A 0.4 pitch thread is two layers of plastic. The screw forms its own |
-| Shadow gap, light channel | 1.5 tall; slot 56.2, ear pocket 60.2 | 1.6 tall; 56.4, 60.4 | Strip fit 0.2 per side and in height; 0.1 is under what FDM holds |
 | Lens recess | 1.0 deep, ledge 1.7 thick | 1.3 deep, ledge 1.4 thick | The seat prints on support and sags; tape adds height (guess 0.3 together) |
 | Bushing hole | dia 7.4 | dia 7.8 | Hole shrink, first-layer spread and seven printed bosses' position error |
 | Mouths on the top face | edges broken 0.1 to 0.2 | 0.3 x 45 degree chamfer on key well, lens recess, bushing hole | These mouths lie on the bed; the first layer spreads into them |
@@ -82,6 +81,7 @@ for a cutting tool. CNC values are from [README.md](README.md).
 | Feature | CNC | Print | Why |
 |---|---|---|---|
 | Floor | 2.4 | 2.3 | 2.4 is between layers and can print as 2.5, which the CNC notes put 0.186 from the USB plug |
+| Shadow gap, light channel | 2.9 tall (z 6.2 to 9.1); slot 56.2, ear pocket 60.2 | 3.0 tall (z 6.1 to 9.1); 56.4, 60.4 | Strip fit 0.2 per side and in height; floor at z 6.1 lands on a 0.2 layer boundary with zero overhang |
 | Screw seats | dia 4.0 x 1.1 counterbore, 90 degree seat | dia 4.4 x 0.3 counterbore, 90 degree seat | Printed mouth shrinks; shallower so a 12 mm screw reaches further. Underside down the seat is a 45 degree cone: no support |
 | USB opening | 13.0 x 7.0, z 2.4 to 9.4, 0.3 notch in the top shell | 13.4 x 7.4, z 2.2 to 9.6, 0.5 notch | 0.25 round a guessed overmold is inside print error |
 | Boss foot | z 2.4 | z 2.3 | Follows the floor |
@@ -93,7 +93,7 @@ for a cutting tool. CNC values are from [README.md](README.md).
 | Knob D-bore | 6.05 / 4.55 across the flat | 6.2 / 4.7 | 0.025 radial is far under FDM tolerance; 0.10 slides on, the grub screw holds |
 | Grub screw hole | M3 tapped, drill 2.5 | pilot dia 2.8 | The M3 x 3 grub screw forms its thread (guess) |
 | Lens | 34.22 x 19.5, R0.9, flush | 34.02 x 19.3, R0.8, 0.3 under the top face | Fit 0.2 per side for a hand-cut or printed part |
-| Light strip | laser-cut frosted acrylic | same solid, printed flat in translucent filament, 7 layers | Only the making changes |
+| Light strip | laser-cut frosted acrylic (2.8 mm) | same solid, printed flat in translucent filament, 14 layers | Only the making changes |
 | Screws | 7 x ISO 10642 M2 x 10 | 7 x thread-forming 2.0 x 12, countersunk | See [Fasteners](#fasteners) |
 
 **Kept as the CNC case:** outline 77 x 107 with R6 corners; the z stack (base 0 to 9.1, PCB 7.5 to

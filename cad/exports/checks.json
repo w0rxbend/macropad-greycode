@@ -4,14 +4,14 @@
       "part": "top",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 27492.9,
+      "volume_mm3": 28283.72,
       "ok": true
     },
     {
       "part": "base",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 30858.89,
+      "volume_mm3": 29353.47,
       "ok": true
     },
     {
@@ -25,7 +25,7 @@
       "part": "light strip",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 331.58,
+      "volume_mm3": 663.15,
       "ok": true
     },
     {
@@ -246,6 +246,48 @@
       "ok": true
     },
     {
+      "part": "edge led 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
       "part": "keycap 1",
       "solids": 1,
       "valid": true,
@@ -319,12 +361,12 @@
   "interference": [
     {
       "state": "at rest",
-      "pairs": 990,
+      "pairs": 1275,
       "clashes": []
     },
     {
       "state": "keys and knob pressed (moving parts only)",
-      "pairs": 429,
+      "pairs": 495,
       "clashes": []
     }
   ],
@@ -351,6 +393,30 @@
       "name": "hot-swap sockets to base",
       "value_mm": 1.511,
       "minimum_mm": 0.3,
+      "ok": true
+    },
+    {
+      "name": "side LEDs to base",
+      "value_mm": 0.583,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "side LEDs to light strip",
+      "value_mm": 0.6,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "side LEDs within light strip Z span",
+      "value_mm": 0.3,
+      "minimum_mm": 0.0,
+      "ok": true
+    },
+    {
+      "name": "side LEDs within light strip front aperture X span",
+      "value_mm": 1.0,
+      "minimum_mm": 0.0,
       "ok": true
     },
     {
@@ -402,9 +468,9 @@
       "samples": 6000,
       "thinnest_mm": 1.199,
       "at": [
-        40.85,
-        20.43,
-        9.5
+        60.09,
+        57.59,
+        9.96
       ],
       "minimum_mm": 1.0,
       "ok": true
@@ -414,9 +480,9 @@
       "samples": 6000,
       "thinnest_mm": 1.099,
       "at": [
-        63.98,
-        90.83,
-        5.47
+        60.28,
+        93.52,
+        5.92
       ],
       "minimum_mm": 1.0,
       "ok": true
@@ -539,14 +605,6 @@
     {
       "part": "top",
       "features": [
-        {
-          "feature": "light channel",
-          "corners": 2,
-          "radius_mm": 0.5,
-          "wall_mm": 1.5,
-          "reach_mm": 1.5,
-          "from": "bottom"
-        },
         {
           "feature": "oled window",
           "corners": 4,
@@ -686,6 +744,14 @@
     {
       "part": "base",
       "features": [
+        {
+          "feature": "light channel",
+          "corners": 2,
+          "radius_mm": 0.5,
+          "wall_mm": 2.9,
+          "reach_mm": 2.9,
+          "from": "top"
+        },
         {
           "feature": "interior pocket",
           "corners": 4,

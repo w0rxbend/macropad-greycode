@@ -35,6 +35,7 @@ MIN_HOLE_METAL = 1.0
 MIN_KEYCAP_CLEARANCE = 0.4
 MIN_KNOB_CLEARANCE = 0.2  # guess at enough for anodise, flatness and a wobbling knob
 MIN_SOCKET_CLEARANCE = 0.3
+MIN_EDGE_LED_CLEARANCE = 0.2
 MIN_PLUG_CLEARANCE = 0.2
 MIN_THREAD_MARGIN = 0.2  # screw tip below the end of the full thread
 MIN_ENGAGEMENT = M2_MAJOR  # 1 x d of thread in 6061; a guess at enough for a part that is not loaded
@@ -99,6 +100,17 @@ def _clearances() -> list[dict]:
     rest, pressed = assembly(False), assembly(True)
     caps = [name for name in rest if name.startswith("keycap")]
     sockets = [name for name in rest if name.startswith("socket")]
+    edge_leds = [name for name in rest if name.startswith("edge led")]
+    strip_box = rest["light strip"].bounding_box()
+    led_boxes = [rest[name].bounding_box() for name in edge_leds]
+    led_z_margin = min(
+        min(lb.min.Z - strip_box.min.Z for lb in led_boxes),
+        min(strip_box.max.Z - lb.max.Z for lb in led_boxes),
+    )
+    led_x_margin = min(
+        min(lb.min.X - (parts.strip_centre_x() - parts.STRIP_LENGTH / 2) for lb in led_boxes),
+        min((parts.strip_centre_x() + parts.STRIP_LENGTH / 2) - lb.max.X for lb in led_boxes),
+    )
     thread_end = PCB_TOP + M2_THREAD_DEPTH
     wall_y = PCB.depth + CASE.pcb_clearance  # inner face of the back wall
     in_wall = rest["usb plug"] & box((0.0, PCB.width), (wall_y, wall_y + 100.0), (0.0, 100.0))
@@ -119,6 +131,18 @@ def _clearances() -> list[dict]:
             min(measure.clearance(rest[s], rest["base"]) for s in sockets),
             MIN_SOCKET_CLEARANCE,
         ),
+        _row(
+            "side LEDs to base",
+            min(measure.clearance(rest[led], rest["base"]) for led in edge_leds),
+            MIN_EDGE_LED_CLEARANCE,
+        ),
+        _row(
+            "side LEDs to light strip",
+            min(measure.clearance(rest[led], rest["light strip"]) for led in edge_leds),
+            MIN_EDGE_LED_CLEARANCE,
+        ),
+        _row("side LEDs within light strip Z span", led_z_margin, 0.0),
+        _row("side LEDs within light strip front aperture X span", led_x_margin, 0.0),
         _row(
             "USB plug overmold to top shell",
             measure.clearance(rest["usb plug"], rest["top"]),

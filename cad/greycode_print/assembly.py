@@ -7,7 +7,6 @@ from functools import cache
 from build123d import Part, Pos
 
 from greycode_case import spec as cnc
-from greycode_case.parts import light_strip
 from greycode_case.reference import moving_parts
 
 from . import parts, reference
@@ -20,7 +19,7 @@ def case_parts() -> dict[str, Part]:
         "top": built["top"].solid,
         "base": built["base"].solid,
         "knob": built["knob"].solid,
-        "light strip": light_strip(),
+        "light strip": parts.light_strip(),
         "lens": parts.lens(),
     }
 

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-29
+
+### Fixed
+- **CAD (CNC & FDM cases):** Moved the perimeter shadow gap, open-top front light channel, and diffuser light strip from the top shell (`z = 9.1–10.6 mm`, above the PCB) into the base (`z = 6.2–9.1 mm` CNC, `z = 6.1–9.1 mm` FDM) with a `2.8 mm` light strip so the six bottom-mounted `SK6812 SIDE-A` edge LEDs on the Rev 1 PCB (`z = 6.5–7.5 mm`) shine directly into the light strip instead of being blocked by the solid base wall.
+- **CAD verification:** Added reference envelopes and automated clearance/optical-aperture alignment checks for all 6 bottom-mounted `SK6812 SIDE-A` edge LEDs, plus an FDM layer-boundary check on the `6.1 mm` base light-channel floor (zero added overhang/supports on the printed base).
+- Regenerated all CNC (`cad/exports/`) and FDM (`cad/exports_print/`) STEP/STL exports, `checks.json` reports, and renders (`docs/images/cad/`, `docs/images/cad_print/`).
+
 ## [1.0.0] - 2026-12-29
 
 First stable release of **greycode** — hardware-verified Rev 1 open-hardware 3 x 3 RP2040 macropad.

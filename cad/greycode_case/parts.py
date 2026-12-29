@@ -126,9 +126,6 @@ def top_shell() -> Built:
     body = slab(case_outline(), (CASE.joint_z, CASE.top_z))
     body = chamfer(body.edges().group_by(Axis.Z)[-1], TOP_CHAMFER)
     below = {
-        "shadow gap": slab(
-            case_outline(1.0) - case_outline(-SHADOW_GAP_INSET), (CASE.joint_z - OVER, CASE.joint_z + SHADOW_GAP_HEIGHT)
-        ),
         "cavity": slab(pcb_outline(CASE.pcb_clearance), (CASE.joint_z - OVER, PLATE_UNDER)),
     }
     body = _cut_all(body, below)
@@ -139,7 +136,6 @@ def top_shell() -> Built:
         **{f"switch {index + 1}": _switch_cutout(centre) for index, centre in enumerate(key_centres())},
         **_oled_cuts(),
         **_encoder_cuts(),
-        "light channel": _light_channel(),
         "usb opening": usb_opening(),
     }
     holes = [_standoff_hole(index, centre) for index, centre in enumerate(PCB.holes)]
@@ -208,13 +204,13 @@ def strip_ear_y() -> float:
 
 
 def _light_channel() -> Part:
-    """Cut from below through the front wall: a slot the strip's front shows through, and behind it a
-    wider pocket for the strip's ears. The two corners behind the ears get the end mill's radius."""
+    """Cut from above through the base front wall: a slot the strip's front shows through, and behind it a
+    wider pocket for the strip's ears. Directly faces the bottom-mounted SK6812 SIDE-A edge LEDs."""
     half_front = STRIP_LENGTH / 2 + STRIP_FIT
     half_back = half_front + STRIP_EAR
     shoulder = strip_ear_y() - STRIP_FIT
     x = strip_centre_x()
-    z = (CASE.joint_z - OVER, CASE.joint_z + SHADOW_GAP_HEIGHT)
+    z = (CASE.joint_z - SHADOW_GAP_HEIGHT, CASE.joint_z + OVER)
     front = box((x - half_front, x + half_front), (-OUTLINE_GROW - 1.0, shoulder + OVER), z)
     back = box((x - half_back, x + half_back), (shoulder, -CASE.pcb_clearance + 0.1), z)
     channel = front + back
@@ -258,7 +254,13 @@ def _standoff_hole(index: int, centre: tuple[float, float]) -> Hole:
 def base() -> Built:
     body = slab(case_outline(), (0.0, CASE.joint_z))
     body = chamfer(body.edges().group_by(Axis.Z)[0], BOTTOM_CHAMFER)
-    pocket = {"interior pocket": slab(pcb_outline(CASE.pcb_clearance), (FLOOR, CASE.joint_z + OVER))}
+    pocket = {
+        "shadow gap": slab(
+            case_outline(1.0) - case_outline(-SHADOW_GAP_INSET),
+            (CASE.joint_z - SHADOW_GAP_HEIGHT, CASE.joint_z + OVER),
+        ),
+        "interior pocket": slab(pcb_outline(CASE.pcb_clearance), (FLOOR, CASE.joint_z + OVER)),
+    }
     body = _cut_all(body, pocket)
     for x, y in PCB.holes:
         body += cylinder((x, y), BASE_BOSS_DIAMETER, (FLOOR, PCB.bottom_z))
@@ -267,6 +269,7 @@ def base() -> Built:
             f"foot {index + 1}": cylinder(centre, FOOT_DIAMETER, (-OVER, FOOT_DEPTH))
             for index, centre in enumerate(foot_centres())
         },
+        "light channel": _light_channel(),
         "usb opening": usb_opening(),
     }
     holes = [_countersunk_hole(index, centre) for index, centre in enumerate(PCB.holes)]
@@ -367,9 +370,10 @@ def _set_screw_hole(centre: tuple[float, float]) -> Hole:
 # ---- Acrylic -----------------------------------------------------------------------------------------
 
 
-def light_strip() -> Part:
-    """Frosted acrylic, laser cut from STRIP_THICKNESS sheet. The front edge shows in the shadow gap,
-    the back edge faces the side LEDs; the ears keep it from sliding out."""
+def light_strip(z_bottom: float | None = None) -> Part:
+    """Frosted acrylic, laser cut from STRIP_THICKNESS sheet. Sits in the base's front light channel,
+    its back edge directly facing the bottom-mounted SK6812 SIDE-A edge LEDs; the ears keep it from
+    sliding out and the top shell traps it from above."""
     x, front, ears = strip_centre_x(), strip_front_y(), strip_ear_y()
     back = -STRIP_BACK_GAP
     half_front, half_back = STRIP_LENGTH / 2, STRIP_LENGTH / 2 + STRIP_EAR
@@ -382,7 +386,8 @@ def light_strip() -> Part:
         (half_back, back),
     ]
     points = [(x + px, py) for px, py in half_outline] + [(x - px, py) for px, py in reversed(half_outline)]
-    return Pos(0, 0, CASE.joint_z) * extrude(Polygon(*points, align=None), STRIP_THICKNESS)
+    floor_z = CASE.joint_z - SHADOW_GAP_HEIGHT if z_bottom is None else z_bottom
+    return Pos(0, 0, floor_z) * extrude(Polygon(*points, align=None), STRIP_THICKNESS)
 
 
 def lens() -> Part:

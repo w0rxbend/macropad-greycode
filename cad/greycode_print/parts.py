@@ -18,6 +18,7 @@ from greycode_case.parts import (
     foot_centres,
     knob_bore_end,
     knob_counterbore_top,
+    light_strip as cnc_light_strip,
     set_screw_z,
     strip_centre_x,
     strip_ear_y,
@@ -61,10 +62,6 @@ def top_shell() -> Built:
     body = slab(case_outline(), (CASE.joint_z, CASE.top_z))
     body = chamfer(body.edges().group_by(Axis.Z)[-1], cnc.TOP_CHAMFER)
     below = {
-        "shadow gap": slab(
-            case_outline(1.0) - case_outline(-cnc.SHADOW_GAP_INSET),
-            (CASE.joint_z - OVER, CASE.joint_z + SHADOW_GAP_HEIGHT),
-        ),
         "cavity": slab(pcb_outline(CASE.pcb_clearance), (CASE.joint_z - OVER, cnc.PLATE_UNDER)),
     }
     body = _cut_all(body, below)
@@ -76,7 +73,6 @@ def top_shell() -> Built:
         **{f"switch {index + 1}": _switch_cutout(centre) for index, centre in enumerate(cnc.key_centres())},
         **_oled_cuts(),
         **_encoder_cuts(),
-        "light channel": _light_channel(),
         "usb opening": usb_opening(),
     }
     holes = [_pilot_hole(index, centre) for index, centre in enumerate(PCB.holes)]
@@ -137,13 +133,13 @@ def _encoder_cuts() -> dict[str, Part]:
 
 
 def _light_channel() -> Part:
-    """As the CNC channel, with the print fit round the strip. It opens toward the print top, so
-    nothing bridges it."""
+    """Open-top channel in the base front wall with print fit round the strip, directly facing the
+    bottom-mounted SK6812 SIDE-A edge LEDs. Printed underside down, it opens upward: zero overhang."""
     half_front = cnc.STRIP_LENGTH / 2 + FIT.strip
     half_back = half_front + cnc.STRIP_EAR
     shoulder = strip_ear_y() - FIT.strip
     x = strip_centre_x()
-    z = (CASE.joint_z - OVER, CASE.joint_z + SHADOW_GAP_HEIGHT)
+    z = (CASE.joint_z - SHADOW_GAP_HEIGHT, CASE.joint_z + OVER)
     front = box((x - half_front, x + half_front), (-cnc.OUTLINE_GROW - 1.0, shoulder + OVER), z)
     back = box((x - half_back, x + half_back), (shoulder, -CASE.pcb_clearance + 0.1), z)
     channel = front + back
@@ -184,7 +180,13 @@ def _pilot_hole(index: int, centre: tuple[float, float]) -> Hole:
 def base() -> Built:
     body = slab(case_outline(), (0.0, CASE.joint_z))
     body = chamfer(body.edges().group_by(Axis.Z)[0], cnc.BOTTOM_CHAMFER)
-    pocket = {"interior pocket": slab(pcb_outline(CASE.pcb_clearance), (SHELL.floor, CASE.joint_z + OVER))}
+    pocket = {
+        "shadow gap": slab(
+            case_outline(1.0) - case_outline(-cnc.SHADOW_GAP_INSET),
+            (CASE.joint_z - SHADOW_GAP_HEIGHT, CASE.joint_z + OVER),
+        ),
+        "interior pocket": slab(pcb_outline(CASE.pcb_clearance), (SHELL.floor, CASE.joint_z + OVER)),
+    }
     body = _cut_all(body, pocket)
     for x, y in PCB.holes:
         body += cylinder((x, y), cnc.BASE_BOSS_DIAMETER, (SHELL.floor, PCB.bottom_z))
@@ -193,6 +195,7 @@ def base() -> Built:
             f"foot {index + 1}": cylinder(centre, cnc.FOOT_DIAMETER, (-OVER, cnc.FOOT_DEPTH))
             for index, centre in enumerate(foot_centres())
         },
+        "light channel": _light_channel(),
         "usb opening": usb_opening(),
     }
     holes = [_countersunk_hole(index, centre) for index, centre in enumerate(PCB.holes)]
@@ -271,6 +274,11 @@ def lens_outline() -> Sketch:
     inset = cnc.WINDOW_MARGIN + cnc.LENS_LEDGE - FIT.lens
     size = (cnc.OLED_ACTIVE[0] + 2 * inset, cnc.OLED_ACTIVE[1] + 2 * inset)
     return rounded(tuple(PCB.oled_window_centre), size, cnc.LENS_RADIUS - FIT.lens)
+
+
+def light_strip() -> Part:
+    """The CNC strip solid seated on the printed base's light-channel floor (FIT.strip below joint_z)."""
+    return cnc_light_strip(CASE.joint_z - SHADOW_GAP_HEIGHT)
 
 
 def lens() -> Part:

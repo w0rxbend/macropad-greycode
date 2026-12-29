@@ -4,14 +4,14 @@
       "part": "top",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 27467.3,
+      "volume_mm3": 28311.45,
       "ok": true
     },
     {
       "part": "base",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 30222.18,
+      "volume_mm3": 28662.43,
       "ok": true
     },
     {
@@ -25,7 +25,7 @@
       "part": "light strip",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 331.58,
+      "volume_mm3": 663.15,
       "ok": true
     },
     {
@@ -246,6 +246,48 @@
       "ok": true
     },
     {
+      "part": "edge led 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
       "part": "keycap 1",
       "solids": 1,
       "valid": true,
@@ -319,12 +361,12 @@
   "interference": [
     {
       "state": "at rest",
-      "pairs": 990,
+      "pairs": 1275,
       "clashes": []
     },
     {
       "state": "keys and knob pressed (moving parts only)",
-      "pairs": 429,
+      "pairs": 495,
       "clashes": []
     }
   ],
@@ -351,6 +393,30 @@
       "name": "hot-swap sockets to base",
       "value_mm": 1.511,
       "minimum_mm": 0.3,
+      "ok": true
+    },
+    {
+      "name": "side LEDs to base",
+      "value_mm": 0.64,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "side LEDs to light strip",
+      "value_mm": 0.6,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "side LEDs within light strip Z span",
+      "value_mm": 0.4,
+      "minimum_mm": 0.0,
+      "ok": true
+    },
+    {
+      "name": "side LEDs within light strip front aperture X span",
+      "value_mm": 1.0,
+      "minimum_mm": 0.0,
       "ok": true
     },
     {
@@ -398,7 +464,13 @@
       "ok": true
     },
     {
-      "name": "light strip to top shell (sides and height)",
+      "name": "light strip to base channel walls (per side)",
+      "value_mm": 0.2,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "light strip top to top shell",
       "value_mm": 0.2,
       "minimum_mm": 0.2,
       "ok": true
@@ -561,8 +633,8 @@
       "samples": 6000,
       "thinnest_mm": 0.8,
       "at": [
-        23.49,
-        39.78,
+        61.91,
+        57.56,
         14.1
       ],
       "minimum_mm": 0.8,
@@ -573,9 +645,9 @@
       "samples": 6000,
       "thinnest_mm": 1.099,
       "at": [
-        61.09,
-        91.21,
-        3.83
+        64.27,
+        56.66,
+        6.2
       ],
       "minimum_mm": 0.8,
       "ok": true
@@ -595,11 +667,11 @@
     {
       "part": "light strip",
       "samples": 6000,
-      "thinnest_mm": 1.4,
+      "thinnest_mm": 1.9,
       "at": [
-        3.12,
-        -1.71,
-        10.5
+        62.39,
+        -2.5,
+        8.15
       ],
       "minimum_mm": 0.8,
       "ok": true
@@ -759,7 +831,7 @@
   "plates": [
     {
       "part": "top",
-      "volume_cm3": 27.47,
+      "volume_cm3": 28.31,
       "bed": {
         "size_mm": [
           77.0,
@@ -769,11 +841,11 @@
         "ok": true
       },
       "stl": {
-        "triangles": 14650,
+        "triangles": 13834,
         "watertight": true,
         "lowest_mm": 0.0,
         "bed_contact_mm2": 3780.9,
-        "volume_error": 1.5658947421587256e-05,
+        "volume_error": 1.5746761976265624e-05,
         "ok": true
       },
       "overhang": {
@@ -791,7 +863,7 @@
           }
         ],
         "maximum_mm2": 1800,
-        "other_way_mm2": 4606.8,
+        "other_way_mm2": 4085.0,
         "ok": true
       },
       "layers": {
@@ -821,7 +893,7 @@
     },
     {
       "part": "base",
-      "volume_cm3": 30.22,
+      "volume_cm3": 28.66,
       "bed": {
         "size_mm": [
           77.0,
@@ -831,15 +903,15 @@
         "ok": true
       },
       "stl": {
-        "triangles": 17146,
+        "triangles": 17966,
         "watertight": true,
         "lowest_mm": 0.0,
         "bed_contact_mm2": 7666.6,
-        "volume_error": 1.1908202209124065e-05,
+        "volume_error": 1.148559418089824e-05,
         "ok": true
       },
       "overhang": {
-        "overhang_mm2": 228.9,
+        "overhang_mm2": 227.7,
         "bed_contact_mm2": 7666.6,
         "regions": 6,
         "largest": [
@@ -861,12 +933,13 @@
           }
         ],
         "maximum_mm2": 240,
-        "other_way_mm2": 6521.1,
+        "other_way_mm2": 7040.1,
         "ok": true
       },
       "layers": {
         "fit_faces": {
           "floor": 2.3,
+          "light channel floor": 6.1,
           "PCB seat": 7.5,
           "joint": 9.1
         },
@@ -953,12 +1026,12 @@
     },
     {
       "part": "light strip",
-      "volume_cm3": 0.33,
+      "volume_cm3": 0.66,
       "bed": {
         "size_mm": [
           60.0,
           4.1,
-          1.4
+          2.8
         ],
         "ok": true
       },

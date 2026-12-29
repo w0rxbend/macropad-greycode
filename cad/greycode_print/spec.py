@@ -61,7 +61,12 @@ SET_SCREW_MAJOR = cnc.M3_MAJOR
 # Case z of the horizontal faces something else sits on. They must print on a layer boundary.
 FIT_FACES = {
     "top": {"plate top": CASE.plate_top_z, "joint": CASE.joint_z},
-    "base": {"floor": SHELL.floor, "PCB seat": PCB.bottom_z, "joint": CASE.joint_z},
+    "base": {
+        "floor": SHELL.floor,
+        "light channel floor": round(CASE.joint_z - SHADOW_GAP_HEIGHT, 6),
+        "PCB seat": PCB.bottom_z,
+        "joint": CASE.joint_z,
+    },
 }
 
 

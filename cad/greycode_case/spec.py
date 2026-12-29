@@ -44,8 +44,8 @@ WELL_SIZE = 3 * KEYS.pitch_mm + 1.0
 WELL_RADIUS = 1.5
 KEY_GRID_CENTRE = (sum(PCB.key_x) / 3, sum(PCB.key_y) / 3)
 STANDOFF_DIAMETER = 4.0  # must fit inside pcb.hole_keepout_diameter (checked)
-# Shadow gap: the top shell's outer face steps in for its lowest part. Its height equals the light
-# channel's, so the channel leaves no thin lip above the strip (README: design notes).
+# Shadow gap: the base's outer face steps in below the joint plane, matching the light channel's
+# height so the channel leaves no thin lip below the strip and faces the bottom-mounted side LEDs.
 SHADOW_GAP_INSET = 0.8
 CUT_OVERSHOOT = 0.01  # cuts run past the face they open, so no zero-thickness skin is left
 
@@ -111,14 +111,17 @@ LENS_RADIUS = 1.0
 LENS_FIT = 0.1  # per side
 
 # ---- Light strip (frosted acrylic, laser cut) -----------------------------------------------------
+# Sits in an open-top channel in the base front wall (below CASE.joint_z), directly facing the six
+# bottom-mounted SK6812 SIDE-A edge LEDs under the PCB front edge (z = PCB.bottom_z - SIDE_LED[2]..PCB.bottom_z).
 STRIP_LENGTH = 56.0  # the part that shows through the shadow gap
 STRIP_EAR = 2.0  # the strip is this much wider on each side behind the front wall: it cannot slide out
-STRIP_THICKNESS = 1.4
+STRIP_THICKNESS = 2.8  # spans from below the bottom-mounted side LEDs up to just under the joint plane
 STRIP_FRONT_DEPTH = 2.2  # from the gap face to the ears
 STRIP_BACK_GAP = 0.6  # strip back face to the PCB front edge, where the side LEDs sit
 STRIP_FIT = 0.1  # per side
 STRIP_CORNER_RADIUS = 0.5  # channel corners behind the ears
 SHADOW_GAP_HEIGHT = STRIP_THICKNESS + STRIP_FIT
+SIDE_LED = (4.0, 1.6, 1.0)  # SK6812 SIDE-A body (width, depth, height), mounted on PCB bottom face at y = 0..1.6
 
 # ---- USB-C ----------------------------------------------------------------------------------
 USB_OPENING = (13.0, 7.0)  # rounded ends

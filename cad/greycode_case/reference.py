@@ -19,6 +19,7 @@ from .spec import (
     EC11_SHAFT,
     EC11_SHAFT_TIP,
     KEYCAP,
+    LEDS,
     M2_MAJOR,
     M2_TAP_DRILL,
     OLED_BOARD,
@@ -28,6 +29,7 @@ from .spec import (
     SCREW_HEAD,
     SCREW_HEAD_GAP,
     SCREW_LENGTH,
+    SIDE_LED,
     SOCKET,
     SWITCH_BOTTOM,
     SWITCH_TOP,
@@ -80,6 +82,12 @@ def socket(centre: tuple[float, float]) -> Part:
     x, y = centre[0] + SOCKET.offset[0], centre[1] + SOCKET.offset[1]
     half_x, half_y = SOCKET.size[0] / 2, SOCKET.size[1] / 2
     return box((x - half_x, x + half_x), (y - half_y, y + half_y), (PCB.bottom_z - SOCKET.height, PCB.bottom_z))
+
+
+def edge_led(x: float) -> Part:
+    """Bottom-mounted SK6812 SIDE-A along the PCB front edge (emitting lens at y = 0)."""
+    width, depth, height = SIDE_LED
+    return box((x - width / 2, x + width / 2), (0.0, depth), (PCB.bottom_z - height, PCB.bottom_z))
 
 
 def encoder() -> Part:
@@ -161,6 +169,8 @@ def static_parts() -> dict[str, Part]:
         parts[f"socket {index + 1}"] = socket(centre)
     for index, centre in enumerate(PCB.holes):
         parts[f"screw {index + 1}"] = screw(centre)
+    for index, x in enumerate(LEDS.edge_x):
+        parts[f"edge led {index + 1}"] = edge_led(x)
     return parts
 
 

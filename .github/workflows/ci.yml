@@ -108,7 +108,7 @@ jobs:
 
       - name: Run configurator UI tests
         working-directory: configurator/ui
-        run: node --test test/
+        run: node --test test/*.test.js
 
   pcb-freecad-release-check:
     name: PCB, FreeCAD & Release Bundle

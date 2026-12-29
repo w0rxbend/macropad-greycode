@@ -64,7 +64,7 @@ host-install:
 
 test-configurator:
     cd {{root}}/configurator/core && cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
-    cd {{root}}/configurator/ui && node --test test/
+    cd {{root}}/configurator/ui && node --test test/*.test.js
 
 # FreeCAD add-on logic against a fake greyd (FreeCAD itself not needed)
 test-freecad:

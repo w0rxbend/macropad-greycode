@@ -107,17 +107,21 @@ the top shell.
 
 ## Checks
 
-`build.py check` on 2026-11-15, exact output:
+`build.py check` on Rev 1 (`v1.0.1`), exact output:
 
 ```text
 self-test: 20 of 20 known faults and sound shapes judged right
-soundness: 45 of 45 parts are one valid closed solid
-interference (at rest): 990 pairs, 0 clashes
-interference (keys and knob pressed (moving parts only)): 429 pairs, 0 clashes
+soundness: 51 of 51 parts are one valid closed solid
+interference (at rest): 1275 pairs, 0 clashes
+interference (keys and knob pressed (moving parts only)): 495 pairs, 0 clashes
   keycaps at rest to top shell: 2.634 mm (min 0.4)
   keycaps pressed to top shell: 0.828 mm (min 0.4)
   knob pressed to top shell: 0.3 mm (min 0.2)
   hot-swap sockets to base: 1.511 mm (min 0.3)
+  side LEDs to base: 0.583 mm (min 0.2)
+  side LEDs to light strip: 0.6 mm (min 0.2)
+  side LEDs within light strip Z span: 0.3 mm (min 0.0)
+  side LEDs within light strip front aperture X span: 1.0 mm (min 0.0)
   USB plug overmold to top shell: 0.25 mm (min 0.2)
   USB plug overmold to base: 0.25 mm (min 0.2)
   USB plug overmold above the case underside (table plane, feet excluded): 2.65 mm (min 0.0)
@@ -125,35 +129,35 @@ interference (keys and knob pressed (moving parts only)): 429 pairs, 0 clashes
   standoff and base boss inside pcb.hole_keepout_diameter (radial margin): 0.2 mm (min 0.0)
   M2 screw tip below end of thread: 0.92 mm (min 0.2)
   M2 thread engagement in standoff: 2.08 mm (min 2.0)
-wall top: thinnest 1.199 mm at [40.85, 20.43, 9.5] (6000 samples, min 1.0)
-wall base: thinnest 1.099 mm at [63.98, 90.83, 5.47] (6000 samples, min 1.0)
+wall top: thinnest 1.199 mm at [60.09, 57.59, 9.96] (6000 samples, min 1.0)
+wall base: thinnest 1.099 mm at [60.28, 93.52, 5.92] (6000 samples, min 1.0)
 wall knob: thinnest 1.0 mm at [49.87, 77.28, 34.0] (6000 samples, min 1.0)
 metal between cuts top: 1.001 mm, key well / oled board pocket (min 1.0)
 metal between cuts base: 1.416 mm, foot 4 / M2 countersunk 7 envelope (min 1.0)
 metal between cuts knob: 1.062 mm, flutes / M3 set screw envelope (min 1.0)
-inside corners top: smallest R0.5 (light channel), 0 sharp, tool reach over 3.0 mm: encoder pocket R1.5 (6.8 from bottom), key well R1.5 (3.5 from top), oled board pocket R1.5 (4.0 from bottom), oled glass pocket R1.5 (5.8 from bottom), switch 1 R1.5 (5.0 from top), switch 2 R1.5 (5.0 from top), switch 3 R1.5 (5.0 from top), switch 4 R1.5 (5.0 from top), switch 5 R1.5 (5.0 from top), switch 6 R1.5 (5.0 from top), switch 7 R1.5 (5.0 from top), switch 8 R1.5 (5.0 from top), switch 9 R1.5 (5.0 from top), cavity R2.0 (3.5 from bottom); exempt none
-inside corners base: smallest R2.0 (interior pocket), 0 sharp, tool reach over 3.0 mm: interior pocket R2.0 (6.7 from top); exempt none
+inside corners top: smallest R0.5 (oled window), 0 sharp, tool reach over 3.0 mm: encoder pocket R1.5 (6.8 from bottom), key well R1.5 (3.5 from top), oled board pocket R1.5 (4.0 from bottom), oled glass pocket R1.5 (5.8 from bottom), switch 1 R1.5 (5.0 from top), switch 2 R1.5 (5.0 from top), switch 3 R1.5 (5.0 from top), switch 4 R1.5 (5.0 from top), switch 5 R1.5 (5.0 from top), switch 6 R1.5 (5.0 from top), switch 7 R1.5 (5.0 from top), switch 8 R1.5 (5.0 from top), switch 9 R1.5 (5.0 from top), cavity R2.0 (3.5 from bottom); exempt none
+inside corners base: smallest R0.5 (light channel), 0 sharp, tool reach over 3.0 mm: interior pocket R2.0 (6.7 from top); exempt none
 inside corners knob: smallest R3.025 (d bore), 0 sharp, tool reach over 3.0 mm: d bore R3.025 (15.6 from bottom); exempt {'flutes: ball end mill along the knob axis (4th axis or live tooling), not a vertical cutter': 30, 'D-bore flat corners: broached': 2}
 screw holes top: 7, least metal 1.0 mm (M2 standoff 1, min 1.0)
 screw holes base: 7, least metal 1.094 mm (M2 countersunk 1, min 1.0)
 screw holes knob: 1, least metal 1.094 mm (M3 set screw, min 1.0)
 ```
 
-`build.py export`: 5 part STEPs and `assembly.step` (45 solids) read back valid with volume errors
-below 1e-13 (largest 4.1e-14); 5 STLs watertight, volume within 3.8e-04 of the solid. Exact lines:
+`build.py export`: 5 part STEPs and `assembly.step` (51 solids) read back valid with volume errors
+below 1e-13; 5 STLs watertight, volume within 3.8e-04 of the solid. Exact lines:
 
 ```text
-top.step: 1 solids, valid True, volume off by 2.1e-14
-top.stl: 26744 triangles, watertight True, volume off by 1.2e-05
-base.step: 1 solids, valid True, volume off by 4.5e-15
-base.stl: 17158 triangles, watertight True, volume off by 1.2e-05
-knob.step: 1 solids, valid True, volume off by 4.1e-14
-knob.stl: 9476 triangles, watertight True, volume off by 3.8e-04
-light_strip.step: 1 solids, valid True, volume off by 1.7e-16
-light_strip.stl: 36 triangles, watertight True, volume off by 3.2e-07
-lens.step: 1 solids, valid True, volume off by 2.9e-15
-lens.stl: 524 triangles, watertight True, volume off by 1.5e-06
-assembly.step: 45 solids, valid True, volume off by 2.5e-14
+  top.step: 1 solids, valid True, volume off by 2.1e-14
+  top.stl: 25928 triangles, watertight True, volume off by 1.2e-05
+  base.step: 1 solids, valid True, volume off by 4.5e-15
+  base.stl: 17982 triangles, watertight True, volume off by 1.2e-05
+  knob.step: 1 solids, valid True, volume off by 4.1e-14
+  knob.stl: 9476 triangles, watertight True, volume off by 3.8e-04
+  light_strip.step: 1 solids, valid True, volume off by 1.7e-16
+  light_strip.stl: 36 triangles, watertight True, volume off by 3.2e-07
+  lens.step: 1 solids, valid True, volume off by 2.9e-15
+  lens.stl: 524 triangles, watertight True, volume off by 1.5e-06
+  assembly.step: 51 solids, valid True, volume off by 2.5e-14
 exported 5 parts and assembly.step to cad/exports; 0 faults reading them back
 ```
 
@@ -246,9 +250,12 @@ round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip fro
 
 ## Open points
 
-1. **Bottom-face parts are not modelled** except the hot-swap sockets and J1. On the Rev 1 PCB, all
-   SMT components sit on the bottom face with 5.1 mm of clearance to the base floor. The BOOT
-   (42.0, 63.6) and RESET (8.0, 87.0) buttons do not yet have external access holes in the floor.
+1. **Bottom-face parts are not modelled** except the hot-swap sockets, J1, and the six edge LEDs. On
+   the Rev 1 PCB, all SMT components sit on the bottom face with 5.1 mm of clearance to the base
+   floor. This stock reference base omits external BOOT `(42.0, 63.6)` and RESET `(8.0, 87.0)` floor
+   holes (use `QK_BOOT` on FN + bottom-right key or double-tap reset once assembled; the three
+   Signature Edition case variants in [`VARIANTS.md`](VARIANTS.md) include Ø2.6 mm underside `BOOT`
+   and `RESET` pinholes).
 2. Per-key LEDs, the OLED header and the hot-swap socket pads are not modelled (the six bottom-mounted
    `SK6812 SIDE-A` edge LEDs are modelled as 4.0 x 1.6 x 1.0 envelopes at `y = 0..1.6`, `z = 6.5..7.5`).
 3. **USB plug depth varies by cable.** The modelled overmold front face sits 0.1 past the mouth, 0.1

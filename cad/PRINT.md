@@ -169,19 +169,23 @@ chosen), the base turned over 6521.1 (228.9), the knob bottom-down 87.8 (32.4).
 
 ## Checks
 
-`build_print.py check` on 2026-11-21, exact output:
+`build_print.py check` on Rev 1 (`v1.0.1`), exact output:
 
 ```text
 printing: FDM, 0.4 nozzle, 0.2 layers, PETG or PLA, bed 180.0 x 180.0, supports allowed
 self-test, shared measures: 20 of 20 judged right
 self-test, print measures: 29 of 29 judged right
-soundness: 45 of 45 parts are one valid closed solid
-interference (at rest): 990 pairs, 0 clashes
-interference (keys and knob pressed (moving parts only)): 429 pairs, 0 clashes
+soundness: 51 of 51 parts are one valid closed solid
+interference (at rest): 1275 pairs, 0 clashes
+interference (keys and knob pressed (moving parts only)): 495 pairs, 0 clashes
   keycaps at rest to top shell: 2.743 mm (min 0.4)
   keycaps pressed to top shell: 0.828 mm (min 0.4)
   knob pressed to top shell: 0.3 mm (min 0.2)
   hot-swap sockets to base: 1.511 mm (min 0.3)
+  side LEDs to base: 0.64 mm (min 0.2)
+  side LEDs to light strip: 0.6 mm (min 0.2)
+  side LEDs within light strip Z span: 0.4 mm (min 0.0)
+  side LEDs within light strip front aperture X span: 1.0 mm (min 0.0)
   USB plug overmold to top shell: 0.45 mm (min 0.2)
   USB plug overmold to base: 0.367 mm (min 0.2)
   USB plug overmold above the case underside (table plane, feet excluded): 2.65 mm (min 0.0)
@@ -189,7 +193,8 @@ interference (keys and knob pressed (moving parts only)): 429 pairs, 0 clashes
   standoff and base boss inside pcb.hole_keepout_diameter (radial margin): 0.2 mm (min 0.0)
   lens to its recess wall (per side): 0.2 mm (min 0.2)
   lens top under the top face: 0.3 mm (min 0.2)
-  light strip to top shell (sides and height): 0.2 mm (min 0.2)
+  light strip to base channel walls (per side): 0.2 mm (min 0.2)
+  light strip top to top shell: 0.2 mm (min 0.2)
   PCB edge to base pocket wall: 0.5 mm (min 0.2)
   encoder shaft to knob bore (radial): 0.1 mm (min 0.1)
   bushing to its hole (radial): 0.4 mm (min 0.2)
@@ -213,10 +218,10 @@ interference (keys and knob pressed (moving parts only)): 429 pairs, 0 clashes
   M2 pilot to thread diameter: 0.9 (range 0.8 to 0.9)
   M3 grub-screw pilot to thread diameter: 0.933 (range 0.85 to 0.95)
   hole pattern: holes 1 and 7 are 80.32 mm apart; 0.25 % of shrink uses up the 0.1 mm play in the PCB holes
-wall top: thinnest 0.8 mm at [23.49, 39.78, 14.1] (6000 samples, min 0.8)
-wall base: thinnest 1.099 mm at [61.09, 91.21, 3.83] (6000 samples, min 0.8)
+wall top: thinnest 0.8 mm at [61.91, 57.56, 14.1] (6000 samples, min 0.8)
+wall base: thinnest 1.099 mm at [64.27, 56.66, 6.2] (6000 samples, min 0.8)
 wall knob: thinnest 1.0 mm at [53.03, 77.7, 34.0] (6000 samples, min 0.8)
-wall light strip: thinnest 1.4 mm at [3.12, -1.71, 10.5] (6000 samples, min 0.8)
+wall light strip: thinnest 1.9 mm at [62.39, -2.5, 8.15] (6000 samples, min 0.8)
 wall lens: thinnest 1.0 mm at [32.54, 74.96, 17.3] (6000 samples, min 0.8)
 plastic between cuts top: 0.8 mm, key well / M2 pilot 1 envelope (min 0.8)
 plastic between cuts base: 1.216 mm, foot 4 / M2 countersunk 7 envelope (min 0.8)
@@ -224,18 +229,18 @@ plastic between cuts knob: 1.062 mm, flutes / M3 set screw envelope (min 0.8)
 screw holes top: 7, least plastic 1.297 mm (M2 pilot 1, min 1.2)
 screw holes base: 7, least plastic 1.094 mm (M2 countersunk 1, min 0.8)
 screw holes knob: 1, least plastic 1.094 mm (M3 set screw, min 0.8)
-plate top (printed, PETG): top face on the bed, 77.0 x 107.0 x 8.5 mm, 27.47 cm^3, first layer 0.3
-  stl: 14650 triangles, watertight True, lowest point 0.0, bed contact 3780.9 mm^2, volume off by 1.6e-05
-  overhang: 1742.9 mm^2 in 2 regions (max 1800; the other way up 4606.8): 1590.2 at height 3.5, 152.7 at height 1.3
+plate top (printed, PETG): top face on the bed, 77.0 x 107.0 x 8.5 mm, 28.31 cm^3, first layer 0.3
+  stl: 13834 triangles, watertight True, lowest point 0.0, bed contact 3780.9 mm^2, volume off by 1.6e-05
+  overhang: 1742.9 mm^2 in 2 regions (max 1800; the other way up 4085.0): 1590.2 at height 3.5, 152.7 at height 1.3
   supports: key well, under the plate web; lens recess, under the ledge
   fit faces, must be on a layer boundary: plate top 3.5, joint 8.5
   WARN between layers: plate underside at 5.0: the 1.5 web is 7.5 layers: it prints 1.4 or 1.6 (MX plate 1.5 +/- 0.1, MEASURE)
   WARN between layers: USB notch at 8.0: the notch is 0.4 or 0.6 deep; the plug keeps its room either way
-plate base (printed, PETG): bottom face on the bed, 77.0 x 107.0 x 9.1 mm, 30.22 cm^3, first layer 0.3
-  stl: 17146 triangles, watertight True, lowest point 0.0, bed contact 7666.6 mm^2, volume off by 1.2e-05
-  overhang: 228.9 mm^2 in 6 regions (max 240; the other way up 6521.1): 55.4 at height 0.6, 55.4 at height 0.6, 55.4 at height 0.6, 55.4 at height 0.6
+plate base (printed, PETG): bottom face on the bed, 77.0 x 107.0 x 9.1 mm, 28.66 cm^3, first layer 0.3
+  stl: 17966 triangles, watertight True, lowest point 0.0, bed contact 7666.6 mm^2, volume off by 1.1e-05
+  overhang: 227.7 mm^2 in 6 regions (max 240; the other way up 7040.1): 55.4 at height 0.6, 55.4 at height 0.6, 55.4 at height 0.6, 55.4 at height 0.6
   supports: none
-  fit faces, must be on a layer boundary: floor 2.3, PCB seat 7.5, joint 9.1
+  fit faces, must be on a layer boundary: floor 2.3, light channel floor 6.1, PCB seat 7.5, joint 9.1
   WARN between layers: feet pocket ceilings at 0.6: pockets 0.5 or 0.7 deep; soft bumpers take it
   WARN between layers: USB opening, lower edge at 2.2: it lands 0.1 low or high; at 2.3 it is level with the pocket floor
 plate knob (printed, PETG): top face on the bed, 22.0 x 22.0 x 16.6 mm, 5.67 cm^3, first layer 0.2
@@ -243,7 +248,7 @@ plate knob (printed, PETG): top face on the bed, 22.0 x 22.0 x 16.6 mm, 5.67 cm^
   overhang: 32.4 mm^2 in 31 regions (max 40; the other way up 87.8): 19.3 at height 11.85, 0.4 at height 8.3, 0.4 at height 8.3, 0.4 at height 8.3
   supports: none
   WARN between layers: flute ends at 8.3: the fluted band starts 0.1 early or late; looks only
-plate light strip (printed, translucent PETG): bottom face on the bed, 60.0 x 4.1 x 1.4 mm, 0.33 cm^3, first layer 0.2
+plate light strip (printed, translucent PETG): bottom face on the bed, 60.0 x 4.1 x 2.8 mm, 0.66 cm^3, first layer 0.2
   stl: 36 triangles, watertight True, lowest point 0.0, bed contact 236.8 mm^2, volume off by 4.0e-08
   overhang: 0.0 mm^2 in 0 regions (max 0; the other way up 0.0)
   supports: none
@@ -258,16 +263,16 @@ variants overlay. STL files lie on the bed face. Exact lines:
 
 ```text
   top.step: 1 solids, valid True, volume off by 1.6e-14
-  top.stl: 14650 triangles, watertight True, top face on the bed (lowest point 0.0, contact 3780.9 mm^2), volume off by 1.6e-05
+  top.stl: 13834 triangles, watertight True, top face on the bed (lowest point 0.0, contact 3780.9 mm^2), volume off by 1.6e-05
   base.step: 1 solids, valid True, volume off by 5.9e-15
-  base.stl: 17146 triangles, watertight True, bottom face on the bed (lowest point 0.0, contact 7666.6 mm^2), volume off by 1.2e-05
+  base.stl: 17966 triangles, watertight True, bottom face on the bed (lowest point 0.0, contact 7666.6 mm^2), volume off by 1.1e-05
   knob.step: 1 solids, valid True, volume off by 5.2e-14
   knob.stl: 9520 triangles, watertight True, top face on the bed (lowest point 0.0, contact 339.7 mm^2), volume off by 3.8e-04
   light_strip.step: 1 solids, valid True, volume off by 1.7e-16
   light_strip.stl: 36 triangles, watertight True, bottom face on the bed (lowest point 0.0, contact 236.8 mm^2), volume off by 4.0e-08
   lens.step: 1 solids, valid True, volume off by 2.6e-15
   lens.stl: 524 triangles, watertight True, bottom face on the bed (lowest point 0.0, contact 656.0 mm^2), volume off by 1.3e-06
-  assembly.step: 45 solids, valid True, volume off by 2.4e-14
+  assembly.step: 51 solids, valid True, volume off by 2.4e-14
 exported 5 parts and assembly.step to cad/exports_print; 0 faults reading them back
 ```
 
@@ -330,8 +335,9 @@ here: EC11 encoder, OLED module and header, USB cable overmold, keycaps, switche
    0.7 at the tip.
 3. **Shrink against the PCB.** See slicer note 3. The PCB hole pattern is fixed by the Rev 1 PCB.
 4. **Tight pockets.** OLED and encoder pockets keep the CNC case's 0.2 at their corners.
-5. **No BOOT or RESET holes in the floor**, as in the CNC case (PCB switches at 42.0, 63.6 and
-   8.0, 87.0).
+5. **No BOOT or RESET holes in this stock base floor**, as in the stock CNC case (PCB switches at
+   `(42.0, 63.6)` and `(8.0, 87.0)`); see [`VARIANTS.md`](VARIANTS.md) for the three Signature
+   Edition variants with Ø2.6 mm underside `BOOT` and `RESET` pinholes.
 
 Not covered by automated checks: boss/thread mechanical strength, filament warping, and a standalone
 fit-test coupon.

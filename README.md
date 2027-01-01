@@ -24,13 +24,13 @@ Verified on 2026-12-29 on Rev 1 hardware and via `just test`.
 |---|---|---|
 | Real hardware (Rev 1 PCB) | **4 / 4 PCBWay-assembled boards verified, zero defects.** 4-layer 1.6 mm FR-4, USB-C (`HRO TYPE-C-31-M-12`), 5.1k CC, `USBLC6-2SC6` ESD, 27 ohm D+/D-, 500 mA polyfuse, `AP2112K-3.3` LDO, RP2040 + internal 1.1 V VREG + 12 MHz `ABM8-272-T3` crystal, `W25Q128JVSIQ` 16 MB QSPI flash, QMK/Vial firmware (`1209:0001`, `worxbend` / `greycode`, `vial:f64c2b3c`), `74LVC1T45` level shifter + 330 ohm resistor, all 60 / 60 RGB LEDs (9 `SK6812MINI-E` + 6 `SK6812 SIDE-A` per board), and bottom-side `CPG151101S11-2` MX hot-swap sockets | Hardware bring-up (4/4) |
 | Firmware | QMK/Vial for RP2040 (`firmware/dist/greycode_vial.uf2`, vial-qmk `dd43959a`); UF2 flashing, boot, and USB/Vial enumeration verified on all 4 boards | `just firmware` |
-| Host link (pad side) | 10 native C tests pass under ASan + UBSan | `just test-firmware` |
-| `greyd`, `greyctl` | 45 Rust tests pass; clippy and rustfmt clean. sway backend verified live; Hyprland and X11 tested in unit/socket tests | `just test-host` |
+| Host link (pad side) | 11 native C tests pass under ASan + UBSan | `just test-firmware` |
+| `greyd`, `greyctl` | 47 Rust tests pass; clippy and rustfmt clean. sway backend verified live; Hyprland and X11 tested in unit/socket tests | `just test-host` |
 | Configurator | 32 Rust core tests and 9 Node UI tests pass; desktop Tauri shell builds on systems with `webkit2gtk-4.1` | `just test-configurator` |
 | FreeCAD add-on | 11 unittest tests pass against a mock `greyd` (logic tested standalone; not yet run inside FreeCAD) | `just test-freecad` |
 | PCB & order files | Generated KiCad 9 4-layer board (66 x 96 mm; 915 tracks, 221 vias, 0 unrouted pads; DRC, ERC, and `board.toml` contract clean; 51 generator tests pass). Gerbers, drill files, BOM, and CPL in `pcb/fab/` are production-verified on PCBWay and compatible with JLCPCB | `just pcb`, `just pcb-test`, `just pcb-fab` |
-| Case (CNC & FDM) | Parametric build123d models matching the verified Rev 1 PCB. CNC 6061-T6 (`cad/`) passes 20 / 20 self-tests with 0 clashes across 990 at-rest and 429 pressed part pairs; export-ready STEP/STL (not yet machined or printed — verify bought OLED, EC11, and screw dimensions before fabrication) | `just cad`, `just cad-print` |
-| Pin contract | 12 checks confirm firmware and `greyd` agree with `board.toml` | `just check` |
+| Case (CNC, FDM & variants) | Parametric build123d models matching the verified Rev 1 PCB. CNC 6061-T6 (`cad/`) passes 20 / 20 self-tests with 0 clashes across 1275 at-rest and 495 pressed part pairs (51 / 51 solids); FDM variant in `cad/PRINT.md`; 3 additional Signature Edition variants (`wedge`, `monolith`, `halo`) with underside `BOOT`/`RESET` pinholes in [`cad/VARIANTS.md`](cad/VARIANTS.md) (verify bought OLED, EC11, and screw dimensions before fabrication) | `just cad`, `just cad-print` |
+| Pin contract | 13 checks confirm firmware, `greyd`, and udev rule agree with `board.toml` | `just check` |
 
 ## What it is
 
@@ -115,6 +115,7 @@ there and in `firmware/greycode/`, then run `just check`.
 | [`pcb/`](pcb/README.md) | Board generator (`gen/`), generated KiCad 9 project, production-verified Rev 1 fab files in `fab/` |
 | [`cad/`](cad/README.md) | Parametric CNC 6061-T6 case model, clearance checks, STEP/STL in `exports/`, machine-shop notes |
 | [`cad/PRINT.md`](cad/PRINT.md) | Export-ready FDM-printable case variant (`cad/greycode_print/`, STEP/STL in `cad/exports_print/`) |
+| [`cad/VARIANTS.md`](cad/VARIANTS.md) | Three additional Signature Edition case designs (`wedge`, `monolith`, `halo`) with `BOOT`/`RESET` pinholes and `Oleksandr B` laser mark |
 | [`configurator/`](configurator/README.md) | Tauri configurator: `core` (Rust logic), `ui` (HTML/JS), `src-tauri` (shell) |
 | [`freecad/`](freecad/README.md) | FreeCAD add-on reporting workbench and Sketcher state to `greyd` |
 | [`host/`](host/README.md) | `greyd` and `greyctl` (Rust), example config, udev rule, systemd unit |

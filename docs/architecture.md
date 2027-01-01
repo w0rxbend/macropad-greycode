@@ -62,8 +62,10 @@ Anything that can run a command can use it: a CI watcher, a build script, a Free
 
 - HOST actions are shell commands from the user's own config file. The pad sends only an index;
   it cannot choose a command.
-- The control socket lives in `$XDG_RUNTIME_DIR` (mode 0700, the user's only) and has no request
-  that runs a command.
+- The control socket (`0600` owner-only permissions, also when `$XDG_RUNTIME_DIR` is unset and it
+  falls back to `/tmp`) enforces a 2 s read/write deadline, a 4 KiB line cap, and bounded concurrent
+  client slots so a stalled local client cannot block `greyctl`, FreeCAD, or the configurator, and
+  has no request that runs a command.
 - The firmware treats every host byte as untrusted: layer and key bounds are checked, text is
   clipped and limited to printable ASCII.
 
@@ -71,17 +73,19 @@ Anything that can run a command can use it: a CI watcher, a build script, a Free
 
 | # | Slice | State |
 |---|---|---|
-| 1 | Firmware + host core | Running on Rev 1 hardware. QMK/Vial firmware (`firmware/dist/greycode_vial.uf2`) flashed and verified on 4/4 boards (`1209:0001`, `worxbend` / `greycode`, `vial:f64c2b3c`); host link (10 C tests), `greyd` + `greyctl` (45 Rust tests), and pin contract (12 checks) clean |
+| 1 | Firmware + host core | Running on Rev 1 hardware. QMK/Vial firmware (`firmware/dist/greycode_vial.uf2`) flashed and verified on 4/4 boards (`1209:0001`, `worxbend` / `greycode`, `vial:f64c2b3c`); host link (11 C tests), `greyd` + `greyctl` (47 Rust tests), and pin/USB contract (13 checks across firmware, `greyd`, and udev) clean |
 | 2 | PCB ([`pcb/`](../pcb/README.md)) | **Final Rev 1 — ordered & SMT-assembled at PCBWay (4/4 boards verified, 0 defects)**, ready to order from [`pcb/fab/`](../pcb/fab/) (PCBWay-verified, JLCPCB-compatible); 51 generator tests clean |
-| 3 | CNC case ([`cad/`](../cad/README.md)) | Export-ready build123d model, automated checks, STEP/STL, and renders matching Rev 1 PCB. Not yet milled; verify bought OLED, EC11, and screw dimensions before machining or printing |
+| 3 | Enclosures ([`cad/`](../cad/README.md), [`VARIANTS.md`](../cad/VARIANTS.md)) | Export-ready build123d stock CNC, FDM (`PRINT.md`), and 3 Signature Edition variants (`wedge`, `monolith`, `halo` with `BOOT`/`RESET` pinholes and `Oleksandr B` laser mark), automated checks, STEP/STL, and renders matching Rev 1 PCB. Verify bought OLED, EC11, and screw dimensions (`MEASURE` tags) before machining or printing |
 | 4 | Configurator ([`configurator/`](../configurator/README.md)) | Core and UI logic tested (32 Rust + 9 Node tests). Building the Tauri desktop window requires `webkit2gtk-4.1` |
 | 5 | App state ([`freecad/`](../freecad/README.md), `[[profile.state]]`) | FreeCAD add-on reports workbench and Sketcher state (11 unit tests pass against a mock `greyd` socket); firmware layer 4 is the Sketcher layer. GUI integration requires installing into FreeCAD's `Mod` folder |
 | 6 | Focus backends | sway (live), Hyprland and X11 (implemented and unit-tested). No KDE or GNOME Wayland backend yet |
 
 ## Open points
 
-- **USB IDs** use the pid.codes test pair `1209:0001`. Request a dedicated PID before wider
-  distribution.
+- **USB IDs** use the pid.codes private test pair `1209:0001`. Before public hardware distribution,
+  request an assigned PID from [pid.codes](https://pid.codes), update `[board].usb` in `board.toml`,
+  `firmware/greycode/keyboard.json`, `host/src/device.rs`, and `host/udev/70-greycode.rules`, and
+  run `just check` (`tools/check_pins.py` verifies all four stay in lockstep).
 - **OLED burn-in.** The OLED never blanks (`OLED_TIMEOUT 0`) so profile labels stay visible. Tune
   timeout or dimming based on long-term use.
 - **Vial GUI and greyd share the interface.** Pausing while Vial has focus covers the common case;

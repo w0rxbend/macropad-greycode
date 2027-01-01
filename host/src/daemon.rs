@@ -2,8 +2,7 @@
 //! the main loop owns the pad and a 1 s tick (find the pad, heartbeat, config reload).
 
 use std::fs::File;
-use std::io::{self, BufRead, BufReader, Write};
-use std::os::unix::net::{UnixListener, UnixStream};
+use std::io;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -83,37 +82,14 @@ fn start_focus(tx: Sender<Msg>) {
 
 fn start_control(tx: Sender<Msg>) -> io::Result<()> {
     let path = control::socket_path();
-    if UnixStream::connect(&path).is_ok() {
-        return Err(io::Error::new(
-            io::ErrorKind::AddrInUse,
-            format!("{} is taken: greyd already runs", path.display()),
-        ));
-    }
-    let _ = std::fs::remove_file(&path); // stale socket of a greyd that died
-    let listener = UnixListener::bind(&path)?;
+    let listener = control::bind_listener(&path)?;
     log!("control socket {}", path.display());
-    thread::spawn(move || {
-        for stream in listener.incoming().flatten() {
-            if let Err(e) = serve_client(stream, &tx) {
-                log!("control client: {e}");
-            }
-        }
+    control::spawn_server_with(listener, control::CONTROL_TIMEOUT, control::MAX_REQUEST_BYTES, move |req| {
+        let (reply_tx, reply_rx) = mpsc::channel();
+        tx.send(Msg::Control(req, reply_tx)).map_err(io::Error::other)?;
+        reply_rx.recv().map_err(io::Error::other)
     });
     Ok(())
-}
-
-fn serve_client(stream: UnixStream, tx: &Sender<Msg>) -> io::Result<()> {
-    let mut line = String::new();
-    BufReader::new(&stream).read_line(&mut line)?;
-    let reply = match serde_json::from_str::<Request>(&line) {
-        Ok(req) => {
-            let (reply_tx, reply_rx) = mpsc::channel();
-            tx.send(Msg::Control(req, reply_tx)).map_err(io::Error::other)?;
-            reply_rx.recv().map_err(io::Error::other)?
-        }
-        Err(e) => json!({"ok": false, "error": format!("bad request: {e}")}),
-    };
-    writeln!(&stream, "{reply}")
 }
 
 fn stamp(path: &Path) -> Option<SystemTime> {

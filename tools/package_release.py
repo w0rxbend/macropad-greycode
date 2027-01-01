@@ -130,12 +130,14 @@ def collect_entries(root: Path, host_bin_dir: Path | None) -> list[tuple[str, Pa
     add_file("docs/pcb-README.md", root / "pcb/README.md")
     add_file("docs/cad-README.md", root / "cad/README.md")
     add_file("docs/cad-PRINT.md", root / "cad/PRINT.md")
+    if (root / "cad/VARIANTS.md").is_file():
+        add_file("docs/cad-VARIANTS.md", root / "cad/VARIANTS.md")
     add_file("docs/host-README.md", root / "host/README.md")
     add_file("docs/configurator-README.md", root / "configurator/README.md")
     add_file("docs/freecad-README.md", root / "freecad/README.md")
     add_tree("docs/images", root / "docs/images")
 
-    # CAD exports: CNC aluminium case and FDM-printable case (STL + STEP + checks)
+    # CAD exports: CNC aluminium case, FDM-printable case, and optional Signature Edition variants
     for variant, src_subdir in (("cnc", "cad/exports"), ("fdm-print", "cad/exports_print")):
         src_dir = root / src_subdir
         add_file(f"cad/{variant}/assembly.step", src_dir / "assembly.step")
@@ -143,6 +145,10 @@ def collect_entries(root: Path, host_bin_dir: Path | None) -> list[tuple[str, Pa
         for part in CASE_PARTS:
             add_file(f"cad/{variant}/{part}.stl", src_dir / f"{part}.stl")
             add_file(f"cad/{variant}/{part}.step", src_dir / f"{part}.step")
+    variants_root = root / "cad/exports_variants"
+    if variants_root.is_dir():
+        for vdir in sorted(p for p in variants_root.iterdir() if p.is_dir()):
+            add_tree(f"cad/variants/{vdir.name}", vdir)
 
     # PCB fabrication files (production-verified Rev 1)
     gerber_zip = root / "pcb/fab/greycode-gerbers.zip"

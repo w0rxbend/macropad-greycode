@@ -97,3 +97,10 @@ cad-print:
 
 cad-print-check:
     cd {{root}} && cad/.venv/bin/python -B cad/build_print.py check
+
+# Signature Edition case variants (wedge, monolith, halo): checks, STEP/STL + SVG exports, renders
+cad-variants variant="all":
+    cd {{root}} && cad/.venv/bin/python -B cad/build_variants.py {{variant}} all
+
+cad-variants-check variant="all":
+    cd {{root}} && cad/.venv/bin/python -B cad/build_variants.py {{variant}} check

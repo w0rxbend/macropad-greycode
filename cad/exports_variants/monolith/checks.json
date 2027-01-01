@@ -1,0 +1,703 @@
+{
+  "variant": "monolith",
+  "title": "Monolith Two-Tier Console",
+  "soundness": [
+    {
+      "part": "top",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 27949.7,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 35780.42,
+      "ok": true
+    },
+    {
+      "part": "knob",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 5418.21,
+      "ok": true
+    },
+    {
+      "part": "light strip",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1001.39,
+      "ok": true
+    },
+    {
+      "part": "lens",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 666.59,
+      "ok": true
+    },
+    {
+      "part": "pcb",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 10091.93,
+      "ok": true
+    },
+    {
+      "part": "encoder",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 982.3,
+      "ok": true
+    },
+    {
+      "part": "oled module",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 3325.74,
+      "ok": true
+    },
+    {
+      "part": "usb receptacle",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 214.21,
+      "ok": true
+    },
+    {
+      "part": "usb plug",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1430.66,
+      "ok": true
+    },
+    {
+      "part": "switch 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 8",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 8",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "switch 9",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 1866.28,
+      "ok": true
+    },
+    {
+      "part": "socket 9",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 122.1,
+      "ok": true
+    },
+    {
+      "part": "screw 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32.11,
+      "ok": true
+    },
+    {
+      "part": "screw 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32.11,
+      "ok": true
+    },
+    {
+      "part": "screw 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32.11,
+      "ok": true
+    },
+    {
+      "part": "screw 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32.11,
+      "ok": true
+    },
+    {
+      "part": "screw 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32.11,
+      "ok": true
+    },
+    {
+      "part": "screw 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32.11,
+      "ok": true
+    },
+    {
+      "part": "screw 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 32.11,
+      "ok": true
+    },
+    {
+      "part": "edge led 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "edge led 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 6.4,
+      "ok": true
+    },
+    {
+      "part": "keycap 1",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 2",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 3",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 4",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 5",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 6",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 7",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 8",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "keycap 9",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 842.18,
+      "ok": true
+    },
+    {
+      "part": "encoder shaft",
+      "solids": 1,
+      "valid": true,
+      "volume_mm3": 398.07,
+      "ok": true
+    }
+  ],
+  "interference": [
+    {
+      "state": "at rest",
+      "pairs": 1275,
+      "clashes": []
+    },
+    {
+      "state": "keys and knob pressed (moving parts only)",
+      "pairs": 495,
+      "clashes": []
+    }
+  ],
+  "clearances": [
+    {
+      "name": "keycaps at rest to top shell",
+      "value_mm": 3.483,
+      "minimum_mm": 0.4,
+      "ok": true
+    },
+    {
+      "name": "keycaps pressed to top shell",
+      "value_mm": 1.025,
+      "minimum_mm": 0.4,
+      "ok": true
+    },
+    {
+      "name": "knob pressed to top shell",
+      "value_mm": 0.3,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "hot-swap sockets to base",
+      "value_mm": 1.511,
+      "minimum_mm": 0.3,
+      "ok": true
+    },
+    {
+      "name": "side LEDs to base",
+      "value_mm": 0.583,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "side LEDs to light strip",
+      "value_mm": 0.6,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "side LEDs within light strip Z span",
+      "value_mm": 0.3,
+      "minimum_mm": 0.0,
+      "ok": true
+    },
+    {
+      "name": "side LEDs within light strip front aperture X span",
+      "value_mm": 1.0,
+      "minimum_mm": 0.0,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold to top shell",
+      "value_mm": 0.25,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold to base",
+      "value_mm": 0.25,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold above table plane (feet excluded)",
+      "value_mm": 2.65,
+      "minimum_mm": 0.0,
+      "ok": true
+    },
+    {
+      "name": "USB plug overmold in the opening (radial, inside the back wall)",
+      "value_mm": 0.25,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "standoff and base boss inside pcb.hole_keepout_diameter (radial margin)",
+      "value_mm": 0.2,
+      "minimum_mm": 0.0,
+      "ok": true
+    },
+    {
+      "name": "M2 screw tip below end of thread",
+      "value_mm": 0.92,
+      "minimum_mm": 0.2,
+      "ok": true
+    },
+    {
+      "name": "M2 thread engagement in standoff",
+      "value_mm": 2.08,
+      "minimum_mm": 2.0,
+      "ok": true
+    },
+    {
+      "name": "Oleksandr B signature clearance to holes, feet, pinholes & rim",
+      "value_mm": 2.054,
+      "minimum_mm": 1.5,
+      "ok": true
+    },
+    {
+      "name": "Oleksandr B signature laser stroke width",
+      "value_mm": 0.3,
+      "minimum_mm": 0.18,
+      "ok": true
+    }
+  ],
+  "walls": [
+    {
+      "part": "top",
+      "samples": 6000,
+      "thinnest_mm": 1.199,
+      "at": [
+        62.03,
+        91.2,
+        11.92
+      ],
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "samples": 6000,
+      "thinnest_mm": 1.099,
+      "at": [
+        63.72,
+        90.48,
+        7.19
+      ],
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "knob",
+      "samples": 6000,
+      "thinnest_mm": 1.0,
+      "at": [
+        52.85,
+        78.67,
+        35.0
+      ],
+      "minimum_mm": 1.0,
+      "ok": true
+    }
+  ],
+  "feature_gaps": [
+    {
+      "part": "top",
+      "between": [
+        "floating deck step",
+        "oled board pocket"
+      ],
+      "metal_mm": 1.001,
+      "minimum_mm": 1.0,
+      "ok": true,
+      "next": [
+        {
+          "between": [
+            "floating deck step",
+            "M2 standoff 1 envelope"
+          ],
+          "metal_mm": 1.019
+        },
+        {
+          "between": [
+            "floating deck step",
+            "M2 standoff 2 envelope"
+          ],
+          "metal_mm": 1.019
+        },
+        {
+          "between": [
+            "floating deck step",
+            "M2 standoff 3 envelope"
+          ],
+          "metal_mm": 1.019
+        }
+      ]
+    },
+    {
+      "part": "base",
+      "between": [
+        "interior pocket",
+        "foot 1"
+      ],
+      "metal_mm": 1.8,
+      "minimum_mm": 1.0,
+      "ok": true,
+      "next": [
+        {
+          "between": [
+            "interior pocket",
+            "foot 2"
+          ],
+          "metal_mm": 1.8
+        },
+        {
+          "between": [
+            "interior pocket",
+            "foot 3"
+          ],
+          "metal_mm": 1.8
+        },
+        {
+          "between": [
+            "interior pocket",
+            "foot 4"
+          ],
+          "metal_mm": 1.8
+        }
+      ]
+    },
+    {
+      "part": "knob",
+      "between": [
+        "counterbore",
+        "M3 set screw envelope"
+      ],
+      "metal_mm": 1.1,
+      "minimum_mm": 1.0,
+      "ok": true,
+      "next": []
+    }
+  ],
+  "screw_holes": [
+    {
+      "part": "top",
+      "hole": "M2 standoff 1",
+      "metal_mm": 1.0,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 standoff 2",
+      "metal_mm": 1.0,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 standoff 3",
+      "metal_mm": 1.0,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 standoff 4",
+      "metal_mm": 1.0,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 standoff 5",
+      "metal_mm": 1.0,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 standoff 6",
+      "metal_mm": 1.0,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "top",
+      "hole": "M2 standoff 7",
+      "metal_mm": 1.0,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 1",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 2",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 3",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 4",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 5",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 6",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "base",
+      "hole": "M2 countersunk 7",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    },
+    {
+      "part": "knob",
+      "hole": "M3 set screw",
+      "metal_mm": 1.094,
+      "minimum_mm": 1.0,
+      "ok": true
+    }
+  ]
+}

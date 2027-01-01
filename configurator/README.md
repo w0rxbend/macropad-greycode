@@ -50,7 +50,7 @@ checkout may still reject a field the source accepts; its log says so (`journalc
 |---|---|
 | `core/` | `greyconf` library: `document.rs` (toml_edit edits and the view), `session.rs` (open, validate, conflict check, save), `atomic.rs`, `client.rs` (greyd socket), `vial.rs`. No Tauri. |
 | `src-tauri/` | Thin Tauri 2 shell: six commands over `greyconf` (`open`, `apply`, `save`, `status`, `alert`, `open_vial`) |
-| `ui/` | Plain HTML, CSS and ES modules, no build step. `model.js` (OLED layout, raster, list helpers) has no DOM and is unit tested; `font.js` is the firmware's OLED font |
+| `ui/` | Plain HTML, CSS and ES modules, no build step. `model.js` (OLED layout, raster, list helpers) has no DOM and is unit tested; `font.js` is an original MIT-licensed 5x7 ASCII bitmap font |
 
 ## Build
 
@@ -85,13 +85,6 @@ librsvg2-dev`. Resolved versions in `src-tauri/Cargo.lock`: tauri 2.12.5, wry 0.
 
 ## Open points
 
-- **Firmware OLED row 7.** `render_alert` in `firmware/greycode/greycode.c` writes an empty line
-  before the alert, while the cursor is already on row 7 after the last label row. Under QMK's
-  `oled_advance_page`, the alert wraps to row 0 and overwrites the header. The preview draws the
-  intended layout; `firmware/greycode/greycode.c` needs a fix and hardware check.
-- **Font licence.** `ui/font.js` holds the printable glyphs from QMK's `drivers/oled/glcdfont.c`
-  (GPL-2.0, derived from the classic Adafruit GFX 5x7 font). Keep licensing aligned before
-  distributing binaries.
 - Arrays rewritten by the editor (`apps`, `labels`) are formatted on one line; a hand-wrapped array
   loses its wrapping, while inline comments next to the key are kept.
 - Closing the window with unsaved changes does not currently warn.

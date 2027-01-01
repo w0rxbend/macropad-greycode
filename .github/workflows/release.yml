@@ -209,7 +209,7 @@ jobs:
               f"## Release Archive Contents (`greycode-{version}.tar.gz`)\n\n"
               "- **Firmware (`firmware/`):** Hardware-verified RP2040 QMK/Vial binary (`greycode_vial.uf2`) and `vial.json`\n"
               "- **Build Guide & Docs (`docs/`):** `greycode-build-guide.pdf`, `schematic.pdf`, architecture & protocol specs, subsystem guides, and renders\n"
-              "- **CAD / 3D Models (`cad/`):** CNC 6061-T6 (`cad/cnc/`) and FDM-printable (`cad/fdm-print/`) STL & STEP files plus clearance check reports\n"
+              "- **CAD / 3D Models (`cad/`):** CNC 6061-T6 (`cad/cnc/`), FDM-printable (`cad/fdm-print/`), and Signature Edition variants (`cad/variants/{wedge,monolith,halo}/`) STL, STEP & laser-mark SVG files plus clearance check reports\n"
               "- **PCB Manufacturing & Design (`pcb/`):** Production-verified Rev 1 `greycode-gerbers.zip`, JLCPCB/PCBWay BOM & CPL CSVs, individual Gerbers/drills, KiCad 9 project, footprints, and 3D models\n"
               "- **Host Tools (`host/`):** Prebuilt Linux x86_64 `greyd` and `greyctl` binaries, `config.example.toml`, udev rule, and systemd user unit\n"
               "- **FreeCAD Add-on (`freecad/`):** `GreycodeBridge` workbench/Sketcher reporter\n"

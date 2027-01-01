@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2027-01-01
+
+### Added
+- **CAD Signature Edition Variants (`cad/VARIANTS.md`):** Added three new Rev 1 hardware-compatible case designs (`wedge` 6° ergonomic desk console, `monolith` two-tier floating-key studio console, and `halo` R10 soft-pill shell with 3-sided wrap-around light halo), each with underside `BOOT`/`RESET` access pinholes, the `Oleksandr B` Signature Edition fibre-laser mark (`signature_underside.svg`), automated clearance checks (`checks.json`), verified STEP/STL exports, and renders, leaving the stock CNC and FDM models untouched.
+- **Pin & USB Contract (`tools/check_pins.py`):** Added udev rule (`host/udev/70-greycode.rules`) verification against `board.toml` alongside firmware and `greyd` (13 checks).
+- **Release Packaging (`tools/package_release.py`):** Included `cad/VARIANTS.md` and `cad/exports_variants/` in verified release archives.
+
+### Fixed
+- **Firmware (`firmware/greycode/`):** Fixed OLED row-7 alert banner wrapping onto row 0 and overwriting the profile header (`hl_format_oled`), with native ASan/UBSan test coverage and rebuilt `firmware/dist/greycode_vial.uf2`.
+- **Host Daemon (`greyd`):** Enforced `0600` owner-only permissions on `greyd.sock` (including `/tmp` fallback), 2 s read/write timeouts, a 4 KiB request line cap, and bounded concurrent client handling so a stalled peer cannot block `greyctl`, FreeCAD, or the configurator.
+- **Configurator (`configurator/ui/font.js`):** Replaced QMK GPL-2.0 `glcdfont.c` preview glyphs with an original MIT-licensed 5×7 monospace ASCII bitmap font.
+- **Documentation:** Synced `README.md`, `cad/README.md`, and `cad/PRINT.md` check/export transcripts with `v1.0.1` (`51` solids, `1,275` at-rest and `495` pressed pairs).
+
 ## [1.0.1] - 2026-12-29
 
 ### Fixed

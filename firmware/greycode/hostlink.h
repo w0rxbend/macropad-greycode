@@ -88,6 +88,16 @@ enum hl_change {
 	HL_CHANGED_SCREEN = 1 << 1,
 };
 
+// Resolved live keymap snapshot for the currently active layer (after KC_TRNS
+// fallthrough), used whenever greyd is offline or provides no labels for the
+// active layer.
+typedef struct {
+	uint8_t active_layer;
+	uint16_t keys[HL_KEYS];
+	uint16_t enc_ccw;
+	uint16_t enc_cw;
+} hl_keymap_view_t;
+
 void hl_init(hl_state_t* s);
 
 // Handle one frame in place: frame[0] is HL_ID, the reply overwrites the
@@ -108,9 +118,15 @@ bool hl_edge_color(const hl_state_t* s, uint32_t now, hl_rgb_t* out);
 // Device-to-host event for a HOST(n) key.
 void hl_encode_host_key(uint8_t frame[HL_REPORT], uint8_t n, bool pressed);
 
+// Decode a 16-bit QMK/Vial keycode into a concise <=6-char ASCII label.
+void hl_keycode_label(uint16_t kc, char out[HL_LABEL_LEN + 1]);
+
+// Stock/fallback name for a layer index (0..15) when greyd is not driving it.
+void hl_default_layer_name(uint8_t layer, char out[HL_NAME_LEN + 1]);
+
 // Format all 8 rows (21 chars each) of the 128x64 OLED without wrapping past
-// row 7. Row 0 holds the profile/device header, rows 2/4/6 the 3x3 key labels,
-// and row 7 the alert banner.
-void hl_format_oled(const hl_state_t* s, uint8_t active_layer,
+// row 7. Works standalone from `km` when greyd is absent, and upgrades to
+// greyd's custom profile names, labels, link marker, and alerts when connected.
+void hl_format_oled(const hl_state_t* s, const hl_keymap_view_t* km,
 		    char lines[HL_OLED_ROWS][HL_OLED_COLS + 1],
 		    bool* invert_alert);

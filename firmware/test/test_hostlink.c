@@ -168,29 +168,114 @@ static void test_host_key_event(void) {
 	CHECK(memcmp(f, want, HL_REPORT) == 0);
 }
 
-static void test_oled_layout_keeps_header_and_alert_on_row_7(void) {
+static void test_keycode_label_decoding(void) {
+	char out[HL_LABEL_LEN + 1];
+
+	hl_keycode_label(0x0000, out);
+	CHECK(out[0] == '\0');
+	hl_keycode_label(0x0004, out);
+	CHECK(strcmp(out, "A") == 0);
+	hl_keycode_label(0x0045, out);
+	CHECK(strcmp(out, "F12") == 0);
+	hl_keycode_label(0x00AE, out);
+	CHECK(strcmp(out, "Play") == 0);
+	hl_keycode_label(0x0106, out); // C(KC_C)
+	CHECK(strcmp(out, "Copy") == 0);
+	hl_keycode_label(0x0317, out); // C(S(KC_T))
+	CHECK(strcmp(out, "Reopen") == 0);
+	hl_keycode_label(0x0450, out); // A(KC_LEFT)
+	CHECK(strcmp(out, "Back") == 0);
+	hl_keycode_label(0x0313, out); // C(S(KC_P))
+	CHECK(strcmp(out, "^+P") == 0);
+	hl_keycode_label(0x081E, out); // G(KC_1)
+	CHECK(strcmp(out, "#1") == 0);
+	hl_keycode_label(0x4FA8, out); // LT(15, KC_MUTE)
+	CHECK(strcmp(out, "Mute") == 0);
+	hl_keycode_label(0x522F, out); // MO(15)
+	CHECK(strcmp(out, "FN") == 0);
+	hl_keycode_label(0x5262, out); // TG(2)
+	CHECK(strcmp(out, "TG(2)") == 0);
+	hl_keycode_label(0x5703, out); // TD(3)
+	CHECK(strcmp(out, "TD3") == 0);
+	hl_keycode_label(0x770F, out); // M15
+	CHECK(strcmp(out, "M15") == 0);
+	hl_keycode_label(0x7842, out); // RM_TOGG
+	CHECK(strcmp(out, "RGB") == 0);
+	hl_keycode_label(0x7C00, out); // QK_BOOT
+	CHECK(strcmp(out, "Boot") == 0);
+	hl_keycode_label(0x7E02, out); // HOST_2
+	CHECK(strcmp(out, "Host2") == 0);
+	hl_keycode_label(0x7E09, out); // SK_CIRCLE
+	CHECK(strcmp(out, "Circle") == 0);
+}
+
+static void test_oled_standalone_and_greyd_extended_modes(void) {
 	hl_state_t s;
 	uint8_t f[HL_REPORT];
 	char lines[HL_OLED_ROWS][HL_OLED_COLS + 1];
 	bool invert = true;
 
+	// Stock Base layer 0 keymap & encoder (standalone, no greyd running)
+	hl_keymap_view_t base_km = {
+	    .active_layer = 0,
+	    .keys = {0x00AC, 0x00AE, 0x00AB, 0x0106, 0x0119, 0x011D, 0x7E00,
+		     0x7E01, 0x7E02},
+	    .enc_ccw = 0x00AA, // Vol-
+	    .enc_cw = 0x00A9,  // Vol+
+	};
+
 	hl_init(&s);
-	hl_format_oled(&s, 0, lines, &invert);
+	hl_format_oled(&s, &base_km, lines, &invert);
 	CHECK(strcmp(lines[0], "greycode        L0  ") == 0);
-	CHECK(strcmp(lines[3], "   waiting for greyd") == 0);
+	CHECK(strcmp(lines[2], "Prev   Play   Next  ") == 0);
+	CHECK(strcmp(lines[4], "Copy   Paste  Undo  ") == 0);
+	CHECK(strcmp(lines[6], "Host0  Host1  Host2 ") == 0);
+	CHECK(strcmp(lines[7], "Knob: Vol- / Vol+    ") == 0);
 	CHECK(!invert);
 
+	// greyd connects with custom FreeCAD profile, custom label, and alert
+	hl_keymap_view_t fc_km = {
+	    .active_layer = 1,
+	    .keys = {0x0027, 0x001E, 0x0020, 0x001F, 0x002C, 0x004C, 0x011D,
+		     0x011C, 0x0029},
+	    .enc_ccw = 0x0156, // C(KC_PMNS) -> Zoom-
+	    .enc_cw = 0x0157,  // C(KC_PPLS) -> Zoom+
+	};
 	send(&s, "profile_freecad", 100, f);
 	send(&s, "label_4_pad", 100, f);
 	send(&s, "alert_warn", 100, f);
-	hl_format_oled(&s, 1, lines, &invert);
+	hl_format_oled(&s, &fc_km, lines, &invert);
 	CHECK(strcmp(lines[0], "FreeCAD         L1 *") == 0);
-	CHECK(lines[1][0] == '\0' && lines[3][0] == '\0' &&
-	      lines[5][0] == '\0');
 	CHECK(strcmp(lines[4], "       Pad          ") == 0);
 	CHECK(strcmp(lines[7], "Build failed         ") == 0);
 	CHECK(strlen(lines[7]) == HL_OLED_COLS);
 	CHECK(invert);
+
+	// Alert expires -> row 7 returns to live encoder summary
+	send(&s, "alert_clear", 200, f);
+	hl_format_oled(&s, &fc_km, lines, &invert);
+	CHECK(strcmp(lines[7], "Knob: Zoom- / Zoom+  ") == 0);
+	CHECK(!invert);
+
+	// Momentary FN layer 15 held while greyd stays connected: shows FN keys
+	hl_keymap_view_t fn_km = {
+	    .active_layer = 15,
+	    .keys = {0x7842, 0x7843, 0x7845, 0x7847, 0x784B, 0x7849, 0x0000,
+		     0x0000, 0x7C00},
+	    .enc_ccw = 0x784A,
+	    .enc_cw = 0x7849,
+	};
+	hl_format_oled(&s, &fn_km, lines, &invert);
+	CHECK(strcmp(lines[0], "FN              L15*") == 0);
+	CHECK(strcmp(lines[2], "RGB    Mode+  Hue+  ") == 0);
+	CHECK(strcmp(lines[6], "              Boot  ") == 0);
+	CHECK(strcmp(lines[7], "Knob: Bri- / Bri+    ") == 0);
+
+	// greyd times out -> seamlessly resumes standalone Vial keymap display
+	hl_tick(&s, 200 + HL_TIMEOUT_MS);
+	hl_format_oled(&s, &base_km, lines, &invert);
+	CHECK(strcmp(lines[0], "greycode        L0  ") == 0);
+	CHECK(strcmp(lines[2], "Prev   Play   Next  ") == 0);
 }
 
 int main(void) {
@@ -204,7 +289,8 @@ int main(void) {
 	test_key_leds_mask();
 	test_host_silence_drops_profile();
 	test_host_key_event();
-	test_oled_layout_keeps_header_and_alert_on_row_7();
+	test_keycode_label_decoding();
+	test_oled_standalone_and_greyd_extended_modes();
 	if (failures) {
 		fprintf(stderr, "%d check(s) failed\n", failures);
 		return 1;

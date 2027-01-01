@@ -168,6 +168,31 @@ static void test_host_key_event(void) {
 	CHECK(memcmp(f, want, HL_REPORT) == 0);
 }
 
+static void test_oled_layout_keeps_header_and_alert_on_row_7(void) {
+	hl_state_t s;
+	uint8_t f[HL_REPORT];
+	char lines[HL_OLED_ROWS][HL_OLED_COLS + 1];
+	bool invert = true;
+
+	hl_init(&s);
+	hl_format_oled(&s, 0, lines, &invert);
+	CHECK(strcmp(lines[0], "greycode        L0  ") == 0);
+	CHECK(strcmp(lines[3], "   waiting for greyd") == 0);
+	CHECK(!invert);
+
+	send(&s, "profile_freecad", 100, f);
+	send(&s, "label_4_pad", 100, f);
+	send(&s, "alert_warn", 100, f);
+	hl_format_oled(&s, 1, lines, &invert);
+	CHECK(strcmp(lines[0], "FreeCAD         L1 *") == 0);
+	CHECK(lines[1][0] == '\0' && lines[3][0] == '\0' &&
+	      lines[5][0] == '\0');
+	CHECK(strcmp(lines[4], "       Pad          ") == 0);
+	CHECK(strcmp(lines[7], "Build failed         ") == 0);
+	CHECK(strlen(lines[7]) == HL_OLED_COLS);
+	CHECK(invert);
+}
+
 int main(void) {
 	test_hello_reply();
 	test_profile_sets_layer_and_resets_overrides();
@@ -179,6 +204,7 @@ int main(void) {
 	test_key_leds_mask();
 	test_host_silence_drops_profile();
 	test_host_key_event();
+	test_oled_layout_keeps_header_and_alert_on_row_7();
 	if (failures) {
 		fprintf(stderr, "%d check(s) failed\n", failures);
 		return 1;

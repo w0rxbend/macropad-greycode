@@ -1,5 +1,6 @@
 #include "hostlink.h"
 
+#include <stdio.h>
 #include <string.h>
 
 #define BLINK_HALF_MS 500
@@ -180,4 +181,26 @@ void hl_encode_host_key(uint8_t frame[HL_REPORT], uint8_t n, bool pressed) {
 	frame[1] = HL_EVT_HOST_KEY;
 	frame[2] = n;
 	frame[3] = pressed ? 1 : 0;
+}
+
+void hl_format_oled(const hl_state_t* s, uint8_t active_layer,
+		    char lines[HL_OLED_ROWS][HL_OLED_COLS + 1],
+		    bool* invert_alert) {
+	memset(lines, 0, HL_OLED_ROWS * (HL_OLED_COLS + 1));
+	const char* name = s->name[0] ? s->name : "greycode";
+	snprintf(lines[0], HL_OLED_COLS + 1, "%-15.15s L%-2u%c", name,
+		 active_layer, s->connected ? '*' : ' ');
+	if (!s->connected) {
+		snprintf(lines[3], HL_OLED_COLS + 1, "   waiting for greyd");
+		snprintf(lines[7], HL_OLED_COLS + 1, "%-21s", "");
+		*invert_alert = false;
+		return;
+	}
+	for (uint8_t row = 0; row < 3; row++) {
+		const char (*l)[HL_LABEL_LEN + 1] = &s->labels[row * 3];
+		snprintf(lines[2 + row * 2], HL_OLED_COLS + 1, "%-6s %-6s %-6s",
+			 l[0], l[1], l[2]);
+	}
+	snprintf(lines[7], HL_OLED_COLS + 1, "%-21.21s", s->alert.text);
+	*invert_alert = s->alert.level >= HL_LEVEL_WARN;
 }

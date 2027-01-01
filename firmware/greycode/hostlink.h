@@ -16,6 +16,8 @@
 #define HL_NAME_LEN 16
 #define HL_LABEL_LEN 6
 #define HL_TEXT_LEN 20
+#define HL_OLED_ROWS 8
+#define HL_OLED_COLS 21
 #define HL_NO_LAYER 0xFF
 #define HL_TIMEOUT_MS 5000 // host sends a heartbeat every 1000 ms
 
@@ -105,3 +107,10 @@ bool hl_edge_color(const hl_state_t* s, uint32_t now, hl_rgb_t* out);
 
 // Device-to-host event for a HOST(n) key.
 void hl_encode_host_key(uint8_t frame[HL_REPORT], uint8_t n, bool pressed);
+
+// Format all 8 rows (21 chars each) of the 128x64 OLED without wrapping past
+// row 7. Row 0 holds the profile/device header, rows 2/4/6 the 3x3 key labels,
+// and row 7 the alert banner.
+void hl_format_oled(const hl_state_t* s, uint8_t active_layer,
+		    char lines[HL_OLED_ROWS][HL_OLED_COLS + 1],
+		    bool* invert_alert);

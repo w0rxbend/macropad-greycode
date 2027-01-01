@@ -1,8 +1,6 @@
 // QMK glue for the host link: raw HID in, default layer, LEDs and OLED out.
 #include "greycode.h"
 
-#include <stdio.h>
-
 #include "hostlink.h"
 #include "raw_hid.h"
 #include "via.h"
@@ -91,50 +89,22 @@ bool rgb_matrix_indicators_advanced_kb(uint8_t led_min, uint8_t led_max) {
 	return true;
 }
 
-// 21 x 8 characters: name and layer, three label rows, alert on the last row.
-static void render_header(void) {
-	char line[22];
-	uint8_t layer = get_highest_layer(layer_state | default_layer_state);
-	const char* name = host.name[0] ? host.name : "greycode";
-	snprintf(line, sizeof(line), "%-15.15s L%-2u%c", name, layer,
-		 host.connected ? '*' : ' ');
-	oled_write_ln(line, false);
-}
-
-static void render_labels(void) {
-	char line[22];
-	for (uint8_t row = 0; row < 3; row++) {
-		const char (*l)[HL_LABEL_LEN + 1] = &host.labels[row * 3];
-		snprintf(line, sizeof(line), "%-6s %-6s %-6s", l[0], l[1],
-			 l[2]);
-		oled_write_ln("", false);
-		oled_write_ln(line, false);
-	}
-}
-
-static void render_alert(void) {
-	char line[22];
-	snprintf(line, sizeof(line), "%-21s", host.alert.text);
-	oled_write_ln("", false);
-	oled_write(line, host.alert.level >= HL_LEVEL_WARN);
-}
-
+// 21 x 8 characters: row 0 header, rows 2/4/6 labels, row 7 alert banner.
+// Row 7 uses oled_write (never oled_write_ln) at explicit cursor (0, 7) so the
+// last row never wraps to row 0 and overwrites the header.
 bool oled_task_kb(void) {
 	if (!oled_task_user()) {
 		return false;
 	}
-	oled_set_cursor(0, 0);
-	render_header();
-	if (host.connected) {
-		render_labels();
-		render_alert();
-	} else {
-		oled_write_ln("", false);
-		oled_write_ln("", false);
-		oled_write_ln("   waiting for greyd", false);
-		for (uint8_t i = 0; i < 4; i++) {
-			oled_write_ln("", false);
-		}
+	char lines[HL_OLED_ROWS][HL_OLED_COLS + 1];
+	bool invert_alert = false;
+	uint8_t layer = get_highest_layer(layer_state | default_layer_state);
+	hl_format_oled(&host, layer, lines, &invert_alert);
+	for (uint8_t row = 0; row < HL_OLED_ROWS - 1; row++) {
+		oled_set_cursor(0, row);
+		oled_write_ln(lines[row], false);
 	}
+	oled_set_cursor(0, HL_OLED_ROWS - 1);
+	oled_write(lines[HL_OLED_ROWS - 1], invert_alert);
 	return false;
 }

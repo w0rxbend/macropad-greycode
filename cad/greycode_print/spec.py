@@ -54,8 +54,6 @@ MIN_THREAD_WALL = round(LIMITS.min_thread_wall_lines * PRINTING.line_width, 6)
 SWITCH_CUTOUT = cnc.SWITCH_CUTOUT + 2 * FIT.switch_cutout
 USB_OPENING = (cnc.USB_OPENING[0] + 2 * FIT.usb_opening, cnc.USB_OPENING[1] + 2 * FIT.usb_opening)
 SHADOW_GAP_HEIGHT = cnc.STRIP_THICKNESS + FIT.strip  # equals the light channel's height, as in the CNC case
-LENS_THICKNESS = cnc.LENS_DEPTH  # the CNC recess is exactly one lens deep
-LENS_FLOOR = CASE.top_z - LENS_THICKNESS - FIT.lens_seat
 PILOT_END = cnc.PCB_TOP + FASTENERS.pilot_depth
 SET_SCREW_MAJOR = cnc.M3_MAJOR
 # Case z of the horizontal faces something else sits on. They must print on a layer boundary.

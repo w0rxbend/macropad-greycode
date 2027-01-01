@@ -36,7 +36,7 @@ KICAD_FILES = (
     "sym-lib-table",
 )
 
-CASE_PARTS = ("base", "top", "knob", "lens", "light_strip")
+CASE_PARTS = ("base", "top", "knob", "light_strip")
 
 
 def sha256_bytes(data: bytes) -> str:

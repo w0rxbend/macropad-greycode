@@ -23,7 +23,9 @@ from .spec import (
     M2_MAJOR,
     M2_TAP_DRILL,
     OLED_BOARD,
+    OLED_BOARD_CENTRE,
     OLED_GLASS,
+    OLED_GLASS_CENTRE,
     PCB,
     PCB_TOP,
     SCREW_HEAD,
@@ -112,8 +114,8 @@ def encoder_shaft(pressed: bool) -> Part:
 
 def oled_module() -> Part:
     stack = oled_stack()
-    board = _centred_box(tuple(PCB.oled_module_centre), OLED_BOARD[:2], (stack.bottom, stack.board_top))
-    return board + _centred_box(tuple(PCB.oled_window_centre), OLED_GLASS[:2], (stack.board_top, stack.glass_top))
+    board = _centred_box(OLED_BOARD_CENTRE, OLED_BOARD[:2], (stack.bottom, stack.board_top))
+    return board + _centred_box(OLED_GLASS_CENTRE, OLED_GLASS[:2], (stack.board_top, stack.glass_top))
 
 
 def _centred_box(centre: tuple[float, float], size: tuple[float, float], z: tuple[float, float]) -> Part:

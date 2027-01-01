@@ -12,9 +12,11 @@ from build123d import Axis, Circle, Part, Plane, Polygon, Pos, Rectangle, SlotOv
 
 from greycode_case import spec as cnc
 from greycode_case.parts import (
+    bevel_oled_window as bevel_oled_window,
     d_profile,
     knob_bore_end,
     knob_counterbore_top,
+    oled_cuts as oled_cuts,
     set_screw_z,
     strip_centre_x,
 )
@@ -68,28 +70,6 @@ def switch_cutout(centre: tuple[float, float]) -> Part:
         for sign_y in (-1, 1):
             profile += Pos(centre[0] + sign_x * reach, centre[1] + sign_y * reach) * Circle(cnc.DOGBONE_RADIUS)
     return slab(profile, (cnc.PLATE_UNDER - OVER, cnc.CASE.plate_top_z + OVER))
-
-
-def oled_cuts() -> dict[str, Part]:
-    stack = cnc.oled_stack()
-    grow = cnc.pocket_grow(cnc.OLED_POCKET_RADIUS, cnc.OLED_POCKET_SIDE_CLEARANCE)
-    module, window = tuple(cnc.PCB.oled_module_centre), tuple(cnc.PCB.oled_window_centre)
-    window_size = (cnc.OLED_ACTIVE[0] + 2 * cnc.WINDOW_MARGIN, cnc.OLED_ACTIVE[1] + 2 * cnc.WINDOW_MARGIN)
-    lens_size = (window_size[0] + 2 * cnc.LENS_LEDGE, window_size[1] + 2 * cnc.LENS_LEDGE)
-    return {
-        "oled board pocket": slab(
-            rounded(module, (cnc.OLED_BOARD[0] + 2 * grow, cnc.OLED_BOARD[1] + 2 * grow), cnc.OLED_POCKET_RADIUS),
-            (cnc.PLATE_UNDER - OVER, stack.board_ceiling),
-        ),
-        "oled glass pocket": slab(
-            rounded(window, (cnc.OLED_GLASS[0] + 2 * grow, cnc.OLED_GLASS[1] + 2 * grow), cnc.OLED_POCKET_RADIUS),
-            (cnc.PLATE_UNDER - OVER, stack.glass_ceiling),
-        ),
-        "oled window": slab(
-            rounded(window, window_size, cnc.WINDOW_RADIUS), (stack.glass_ceiling - OVER, stack.lens_floor + OVER)
-        ),
-        "lens recess": slab(rounded(window, lens_size, cnc.LENS_RADIUS), (stack.lens_floor, ABOVE)),
-    }
 
 
 def encoder_cuts() -> dict[str, Part]:
@@ -213,15 +193,6 @@ def standard_light_strip(
     points = [(x + px, py) for px, py in half_outline] + [(x - px, py) for px, py in reversed(half_outline)]
     floor_z = cnc.CASE.joint_z - cnc.SHADOW_GAP_HEIGHT
     return Pos(0, 0, floor_z) * extrude(Polygon(*points, align=None), cnc.STRIP_THICKNESS)
-
-
-def standard_lens() -> Part:
-    size = (
-        cnc.OLED_ACTIVE[0] + 2 * (cnc.WINDOW_MARGIN + cnc.LENS_LEDGE - cnc.LENS_FIT),
-        cnc.OLED_ACTIVE[1] + 2 * (cnc.WINDOW_MARGIN + cnc.LENS_LEDGE - cnc.LENS_FIT),
-    )
-    profile = rounded(tuple(cnc.PCB.oled_window_centre), size, cnc.LENS_RADIUS - cnc.LENS_FIT)
-    return slab(profile, (cnc.CASE.top_z - cnc.LENS_DEPTH, cnc.CASE.top_z))
 
 
 def fluted_ring(

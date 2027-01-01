@@ -28,13 +28,12 @@ The venv holds build123d 0.13, trimesh, numpy, matplotlib, rtree (`pyproject.tom
 
 | Part | Made how | Size (mm) | Mass |
 |---|---|---|---|
-| Top shell | 6061-T6, CNC, 2 setups + back face for the USB notch | 77 x 107 x 8.5 (z 9.1 to 17.6) | 76.4 g |
+| Top shell | 6061-T6, CNC, 2 setups + back face for the USB notch | 77 x 107 x 8.5 (z 9.1 to 17.6) | 76.8 g |
 | Base | 6061-T6, CNC, 2 setups + back face for the USB opening | 77 x 107 x 9.1 (z 0 to 9.1) | 79.3 g |
 | Knob | 6061-T6, lathe + 4th axis (or live tooling) for the flutes | 22 dia x 16.6 (z 18.4 to 35.0) | 15.4 g |
 | Light strip | Frosted acrylic, laser cut, 2.8 sheet | 60 x 4.1 x 2.8 (front tongue 56) | - |
-| Lens | Smoked glass or acrylic, 1.0 sheet | 34.22 x 19.5, R0.9 | - |
 
-Masses from the solid volumes (28283.72, 29353.47, 5695.42 mm^3) at 2.70 g/cm^3.
+Masses from the solid volumes (28438.12, 29353.47, 5695.42 mm^3) at 2.70 g/cm^3.
 Case height 17.6 (underside to top face, feet excluded); 35.0 to the knob top.
 
 | | |
@@ -43,7 +42,7 @@ Case height 17.6 (underside to top face, feet excluded); 35.0 to the knob top.
 | ![section](../docs/images/cad/section_knob_oled.png) | ![underside](../docs/images/cad/underside.png) |
 
 The section is the plane through the knob axis (y = 76), seen from the front: knob on the EC11 shaft,
-encoder pocket and bushing hole, OLED module under its window and lens. Behind the plane: the USB-C
+encoder pocket and bushing hole, OLED module under its direct-view 45-degree bevelled window. Behind the plane: the USB-C
 receptacle hanging under the PCB and the opening round it in the back wall, which reaches 0.3 into
 the top shell.
 
@@ -78,11 +77,17 @@ the top shell.
   `SK6812 SIDE-A` side LEDs (`leds.edge_x`, z 6.5 to 7.5) shine directly into it. It is 2 mm wider
   on each side behind the front wall (ears), so it cannot slide out. The channel corners behind the
   ears are R0.5 (reach 2.9 mm from the base top face); the ears are chamfered 0.6 to clear them.
-- **OLED.** Module underside 2.2 above the PCB (needs a low-profile header, MEASURE). Board pocket
-  ceiling 13.1, glass pocket ceiling 14.9, both R1.5 (cut from the joint face: 4.0 and 5.8 deep) (glass top 0.2 below it), window ledge 1.7 thick, lens recess
-  1.0 deep with a 1.5 ledge, window = active area + 1.0 per side. The glass top is 0.2 under the
-  **underside** of the ledge, not under its top: with 0.2 under the top the ledge would be 0.2 thick.
-  The module height is set by the key well: the board pocket keeps 1.001 mm of metal to the well floor.
+- **OLED (direct-view 45-degree bezel, no acrylic lens).** Calibrated to the real `1.30" IIC V2.2`
+  SH1106 module (`35.44 x 33.60 x 1.6 mm` anchored to `J2` at `y = 92.65` with a `1.90 mm` pin-to-edge
+  back margin -> board centre `(23.0, 77.75)`), soldered on short `1.3 mm` header pins (glass top at
+  `9.1 + 1.3 + 1.6 + 1.8 = 13.8 mm`). Board pocket `37.0 x 35.1` (`ceiling 13.1`, keeping `1.003 mm`
+  of metal to the key-well floor), glass pocket `0.4 mm` per side around the `34.4 x 22.0 x 1.8` glass
+  at `(23.0, 76.40)` (`ceiling 14.1`, hugging the `13.8 mm` glass top within `0.3 mm`), plus a `13.0 x 4.5`
+  `J2` pin-tip relief pocket at `(23.0, 92.65)` (`ceiling 14.9`) for the 4 soldered header cones. All
+  three pockets use `R1.5` corners (`4.0`, `5.0`, and `5.8 mm` reach from the joint face). The viewing
+  window (`31.42 x 16.70`, `R1.5`, centred at `(23.0, 79.0)` — shifted `-1.0 mm` in Y so its back edge
+  `y = 87.35` masks the `y = 87.40` glass top) rises `1.6 mm` vertically (`z 14.1 to 15.7`) and opens
+  into a `1.9 mm` 45-degree direct-view viewing bevel (`z 15.7 to 17.6`, outer mouth `35.22 x 20.50`).
 - **Encoder and knob.** EC11 pocket 13.16 square, R1.5, z 12.59 to 15.9
   (0.3 over the body); bushing hole dia 7.4. Knob
   dia 22, 0.8 above the top face; pressed (0.5 travel) it is 0.3 mm above it. Counterbore dia 8.4 for
@@ -107,13 +112,13 @@ the top shell.
 
 ## Checks
 
-`build.py check` on Rev 1 (`v1.0.1`), exact output:
+`build.py check` on Rev 1, exact output:
 
 ```text
 self-test: 20 of 20 known faults and sound shapes judged right
-soundness: 51 of 51 parts are one valid closed solid
-interference (at rest): 1275 pairs, 0 clashes
-interference (keys and knob pressed (moving parts only)): 495 pairs, 0 clashes
+soundness: 50 of 50 parts are one valid closed solid
+interference (at rest): 1225 pairs, 0 clashes
+interference (keys and knob pressed (moving parts only)): 484 pairs, 0 clashes
   keycaps at rest to top shell: 2.634 mm (min 0.4)
   keycaps pressed to top shell: 0.828 mm (min 0.4)
   knob pressed to top shell: 0.3 mm (min 0.2)
@@ -129,13 +134,13 @@ interference (keys and knob pressed (moving parts only)): 495 pairs, 0 clashes
   standoff and base boss inside pcb.hole_keepout_diameter (radial margin): 0.2 mm (min 0.0)
   M2 screw tip below end of thread: 0.92 mm (min 0.2)
   M2 thread engagement in standoff: 2.08 mm (min 2.0)
-wall top: thinnest 1.199 mm at [60.09, 57.59, 9.96] (6000 samples, min 1.0)
+wall top: thinnest 1.199 mm at [42.18, 39.85, 10.31] (6000 samples, min 1.0)
 wall base: thinnest 1.099 mm at [60.28, 93.52, 5.92] (6000 samples, min 1.0)
 wall knob: thinnest 1.0 mm at [49.87, 77.28, 34.0] (6000 samples, min 1.0)
-metal between cuts top: 1.001 mm, key well / oled board pocket (min 1.0)
+metal between cuts top: 1.003 mm, key well / oled board pocket (min 1.0)
 metal between cuts base: 1.416 mm, foot 4 / M2 countersunk 7 envelope (min 1.0)
 metal between cuts knob: 1.062 mm, flutes / M3 set screw envelope (min 1.0)
-inside corners top: smallest R0.5 (oled window), 0 sharp, tool reach over 3.0 mm: encoder pocket R1.5 (6.8 from bottom), key well R1.5 (3.5 from top), oled board pocket R1.5 (4.0 from bottom), oled glass pocket R1.5 (5.8 from bottom), switch 1 R1.5 (5.0 from top), switch 2 R1.5 (5.0 from top), switch 3 R1.5 (5.0 from top), switch 4 R1.5 (5.0 from top), switch 5 R1.5 (5.0 from top), switch 6 R1.5 (5.0 from top), switch 7 R1.5 (5.0 from top), switch 8 R1.5 (5.0 from top), switch 9 R1.5 (5.0 from top), cavity R2.0 (3.5 from bottom); exempt none
+inside corners top: smallest R1.5 (encoder pocket), 0 sharp, tool reach over 3.0 mm: encoder pocket R1.5 (6.8 from bottom), j2 pin pocket R1.5 (5.8 from bottom), key well R1.5 (3.5 from top), oled board pocket R1.5 (4.0 from bottom), oled glass pocket R1.5 (5.0 from bottom), oled window R1.5 (3.5 from top), switch 1 R1.5 (5.0 from top), switch 2 R1.5 (5.0 from top), switch 3 R1.5 (5.0 from top), switch 4 R1.5 (5.0 from top), switch 5 R1.5 (5.0 from top), switch 6 R1.5 (5.0 from top), switch 7 R1.5 (5.0 from top), switch 8 R1.5 (5.0 from top), switch 9 R1.5 (5.0 from top), cavity R2.0 (3.5 from bottom); exempt none
 inside corners base: smallest R0.5 (light channel), 0 sharp, tool reach over 3.0 mm: interior pocket R2.0 (6.7 from top); exempt none
 inside corners knob: smallest R3.025 (d bore), 0 sharp, tool reach over 3.0 mm: d bore R3.025 (15.6 from bottom); exempt {'flutes: ball end mill along the knob axis (4th axis or live tooling), not a vertical cutter': 30, 'D-bore flat corners: broached': 2}
 screw holes top: 7, least metal 1.0 mm (M2 standoff 1, min 1.0)
@@ -143,22 +148,20 @@ screw holes base: 7, least metal 1.094 mm (M2 countersunk 1, min 1.0)
 screw holes knob: 1, least metal 1.094 mm (M3 set screw, min 1.0)
 ```
 
-`build.py export`: 5 part STEPs and `assembly.step` (51 solids) read back valid with volume errors
-below 1e-13; 5 STLs watertight, volume within 3.8e-04 of the solid. Exact lines:
+`build.py export`: 4 part STEPs and `assembly.step` (50 solids) read back valid with volume errors
+below 1e-13; 4 STLs watertight, volume within 3.8e-04 of the solid. Exact lines:
 
 ```text
-  top.step: 1 solids, valid True, volume off by 2.1e-14
-  top.stl: 25928 triangles, watertight True, volume off by 1.2e-05
-  base.step: 1 solids, valid True, volume off by 4.5e-15
+  top.step: 1 solids, valid True, volume off by 1.6e-14
+  top.stl: 26672 triangles, watertight True, volume off by 1.0e-05
+  base.step: 1 solids, valid True, volume off by 4.2e-15
   base.stl: 17982 triangles, watertight True, volume off by 1.2e-05
   knob.step: 1 solids, valid True, volume off by 4.1e-14
   knob.stl: 9476 triangles, watertight True, volume off by 3.8e-04
   light_strip.step: 1 solids, valid True, volume off by 1.7e-16
-  light_strip.stl: 36 triangles, watertight True, volume off by 3.2e-07
-  lens.step: 1 solids, valid True, volume off by 2.9e-15
-  lens.stl: 524 triangles, watertight True, volume off by 1.5e-06
-  assembly.step: 51 solids, valid True, volume off by 2.5e-14
-exported 5 parts and assembly.step to cad/exports; 0 faults reading them back
+  light_strip.stl: 36 triangles, watertight True, volume off by 1.9e-08
+  assembly.step: 50 solids, valid True, volume off by 2.4e-14
+exported 4 parts and assembly.step to cad/exports; 0 faults reading them back
 ```
 
 What each check does:
@@ -184,16 +187,16 @@ build-up.
 
 "Reach" is how far the cutter must go below the face it enters through (top face 17.6 or joint face
 9.1 for the top shell), not the height of the corner wall. Nested pockets add up: the OLED glass
-pocket wall is 1.8 tall but sits 5.8 above the joint face.
+pocket wall is 1.0 tall (`z 13.1 to 14.1`) but sits 5.0 above the joint face.
 
 | R | Feature | Wall | Reach, from | Tool |
 |---|---|---|---|---|
 | 0.5 | light channel behind the ears (base) | 2.9 | 2.9, top (base) | 1 mm end mill |
-| 0.5 | OLED window | 1.7 | 2.7, top (through the lens recess) | 1 mm |
-| 1.0 | lens recess | 1.0 | 1.0, top | 2 mm |
 | 1.5 | switch cutout dog-bones | 1.5 | 5.0, either side (well or cavity) | 3 mm |
+| 1.5 | OLED window (below 1.9 x 45 deg bevel) | 1.6 | 3.5, top | 3 mm + 90 deg chamfer mill |
 | 1.5 | OLED board pocket | 0.5 | 4.0, bottom | 3 mm |
-| 1.5 | OLED glass pocket | 1.8 | 5.8, bottom | 3 mm |
+| 1.5 | OLED glass pocket | 1.0 | 5.0, bottom | 3 mm |
+| 1.5 | J2 pin pocket | 1.8 | 5.8, bottom | 3 mm |
 | 1.5 | key well | 3.5 | 3.5, top | 3 mm |
 | 1.5 | encoder pocket | 3.3 | 6.8, bottom | 3 mm |
 | 2.0 | cavity | 3.5 | 3.5, bottom | 3-4 mm |
@@ -211,22 +214,22 @@ D-bore flat (broached).
 - **Tolerances** ISO 2768-mK unless stated. Edges break 0.1 to 0.2 unless chamfered in the model.
 - **Fits that matter:** switch cutouts 14.00 +0.05/0 with R1.5 dog-bones; bushing hole dia 7.4 +0.1/0; knob D-bore
   6.05 / 4.55 across the flat, +0.02/0 (fits a 6.0 / 4.5 D-shaft, MEASURE the shaft); knob counterbore
-  dia 8.4; lens recess 34.42 x 19.70, 1.00 +0.05/0 deep.
+  dia 8.4; OLED window 31.42 x 16.70 (R1.5) with 1.9 x 45 degree viewing bevel.
 - **Threads.** Top shell: 7x M2x0.4 - 6H, tapped from below, 3.0 full thread, tap drill dia 1.6 x 3.5
   deep (118 degree point). Knob: 1x M3x0.5 - 6H radial, through to the bore, tap drill dia 2.5.
   Base: 7x dia 2.4 through, 90 degree countersink to dia 4.0, counterbore dia 4.0 x 1.1 deep from the
   underside.
-- **Chamfers.** Top outer edge 0.6 x 45 degrees; base bottom outer edge 0.6 x 45 degrees; knob 0.4
-  bottom, 0.6 top.
+- **Chamfers.** Top outer edge 0.6 x 45 degrees; OLED window mouth 1.9 x 45 degrees; base bottom outer
+  edge 0.6 x 45 degrees; knob 0.4 bottom, 0.6 top.
 - **Setups.** Top shell: underside (cavity, pockets, standoffs), top (well, cutouts,
-  window, lens recess, chamfer), back face for the 0.3 USB notch. Base: inside (pocket, bosses,
+  window + 45-degree bevel, outer chamfer), back face for the 0.3 USB notch. Base: inside (pocket, bosses,
   shadow gap, light channel), underside, back face for the USB opening (13 x 7, round ends, z 2.4 to 9.4 in the assembly).
 
 ## Hardware
 
 7x ISO 10642 M2 x 10 (head dia 3.8 max, MEASURE), 1x ISO 4029 M3 x 3 cup-point grub screw, 4x 8 mm
-round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip from 2.8 sheet, lens from
-1.0 smoked glass or acrylic (VHB ring or glue on the ledge).
+round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip from 2.8 sheet (no
+separate OLED lens).
 
 ## MEASURE
 
@@ -235,10 +238,10 @@ round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip fro
 | EC11 body | 12 x 12 x 6.5 above the PCB | `spec.EC11_BODY` |
 | EC11 bushing | M7, 5.0 above the body | `spec.EC11_BUSHING` |
 | EC11 shaft | 6.0 D, 4.5 across the flat, tip 24.5 above the PCB | `spec.EC11_SHAFT`, `EC11_SHAFT_TIP` |
-| OLED board | 35.4 x 33.5 x 1.6 | `pcb.oled_module_size`, `pcb.oled_module_centre`, thickness `spec.OLED_BOARD` |
-| OLED glass | 34.5 x 23.0 x 1.8, centred on the active area (guess) | `spec.OLED_GLASS` |
-| OLED header height | module underside 2.2 above the PCB (guess) | `spec.OLED_HEADER` |
-| OLED active area centre | (23.0, 80.0) | `pcb.oled_window_centre` |
+| OLED board | 35.44 x 33.60 x 1.6 at (23.0, 77.75) (caliper-measured `1.30" IIC V2.2`, J2 at y = 92.65) | `spec.OLED_BOARD`, `spec.OLED_BOARD_CENTRE` |
+| OLED glass | 34.4 x 22.0 x 1.8 at (23.0, 76.40) | `spec.OLED_GLASS`, `spec.OLED_GLASS_CENTRE` |
+| OLED header height | module underside 1.3 above the PCB (short-pin mount) | `spec.OLED_HEADER` |
+| OLED active area centre | (23.0, 79.0) | `pcb.oled_window_centre` |
 | USB-C receptacle | HRO TYPE-C-31-M-12, 8.94 x 7.35 x 3.26, on the PCB bottom face, centre 1.6 below the PCB underside | `spec.USB_RECEPTACLE`, `spec.USB_CENTRE_FROM_PCB`, `pcb.usb_face` |
 | USB-C mouth overhang | 0.5 past the back edge (from the PCB generator) | `pcb.usb_mouth_overhang` |
 | USB-C plug overmold | 12.4 x 6.5, front face 0.1 beyond the receptacle mouth (guess) | `spec.USB_PLUG`, `spec.USB_PLUG_FRONT` |
@@ -263,8 +266,8 @@ round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip fro
    deeper than the mouth does not fit any receptacle.
 4. Screws clamp the PCB between the base bosses (dia 4.6) and top standoffs (dia 4.0); both faces of
    the Rev 1 PCB keep the 5.0 mm mounting-hole keepout clear.
-5. **Tight:** the OLED board pocket keeps 1.001 mm to the key-well floor (limit 1.0). ISO 2768-m
-   position tolerance could take it under 1.0. A thinner module or a 0.1 lower header would help.
+5. **Tight:** the OLED board pocket keeps 1.003 mm to the key-well floor (limit 1.0). ISO 2768-m
+   position tolerance could take it under 1.0.
 6. No 2D drawings; the STEP files and this note are the order.
 
 ## Files
@@ -273,8 +276,8 @@ round silicone bumpers in 8.4 x 0.6 pockets (MEASURE), frosted acrylic strip fro
 |---|---|
 | `build.py` | `check`, `export`, `render`, `all` |
 | `greycode_case/spec.py` | reads `board.toml`; every case and bought-part dimension |
-| `greycode_case/parts.py` | top shell, base, knob, light strip, lens |
+| `greycode_case/parts.py` | top shell, base, knob, light strip (direct-view 45-degree OLED window) |
 | `greycode_case/reference.py` | PCB, switches, keycaps, sockets, EC11, OLED, USB-C, screws (envelopes) |
 | `greycode_case/checks.py`, `measure.py` | checks, self-test, report |
 | `greycode_case/export.py`, `render.py`, `raster.py` | STEP/STL with read-back; numpy rasteriser for the PNGs |
-| `exports/` | `top`, `base`, `knob`, `light_strip`, `lens` `.step` + `.stl`, `assembly.step`, `checks.json` |
+| `exports/` | `top`, `base`, `knob`, `light_strip` `.step` + `.stl`, `assembly.step`, `checks.json` |

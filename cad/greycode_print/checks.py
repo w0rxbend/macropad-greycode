@@ -40,10 +40,9 @@ from .spec import (
     screw_seat,
 )
 
-BED_MOUTHS = ("key well", "lens recess", "bushing hole")  # top-shell openings that lie on the bed
+BED_MOUTHS = ("key well", "oled window", "bushing hole")  # top-shell openings that lie on the bed
 CROP = 0.01  # a part is cut this far from a face it rests on, so that contact is not measured
 PCB_LIFT = 1.0  # the PCB is lifted this far off the bosses, so that only its side gap is measured
-LENS_LIFT = 0.5  # and the lens off its ledge
 STRIP_LIFT = 0.5  # and the light strip off the base channel floor (above drop-in fit so only walls count)
 # What the self-test judges its shapes against, whatever print.toml says: overhang limit in degrees
 # from vertical, bed and margin, first layer and layer height.
@@ -187,10 +186,6 @@ def _fits(rest: dict[str, Part], top: Built) -> list[dict]:
     bed_face = plate.bed_face_of(shell, PARTS["top"].bed_face)
     drop_in = LIMITS.min_drop_in_fit
     return [
-        _row(
-            "lens to its recess wall (per side)", measure.clearance(Pos(0, 0, LENS_LIFT) * rest["lens"], shell), drop_in
-        ),
-        _row("lens top under the top face", CASE.top_z - rest["lens"].bounding_box().max.Z, PRINTING.layer_height),
         _row(
             "light strip to base channel walls (per side)",
             measure.clearance(Pos(0, 0, STRIP_LIFT) * rest["light strip"], rest["base"]),

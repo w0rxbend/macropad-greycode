@@ -22,6 +22,7 @@ from .common import (
     add_base_bosses,
     add_standoffs,
     base_pocket_cut,
+    bevel_oled_window,
     cavity_cut,
     countersunk_hole,
     cut_all,
@@ -32,7 +33,6 @@ from .common import (
     oled_cuts,
     pinhole_cuts,
     set_screw_hole,
-    standard_lens,
     standoff_hole,
     switch_cutout,
     usb_opening,
@@ -150,7 +150,7 @@ def top_shell() -> Built:
     ]
     body = fillet(well_rim, WELL_RIM_FILLET)
     holes = [standoff_hole(index, centre) for index, centre in enumerate(cnc.PCB.holes)]
-    return Built(drill(body, holes), below | cutters, holes)
+    return Built(bevel_oled_window(drill(body, holes)), below | cutters, holes)
 
 
 def base() -> Built:
@@ -207,10 +207,6 @@ def light_strip() -> Part:
     return _halo_solid((floor_z, floor_z + cnc.STRIP_THICKNESS), fit_grow=0.0, front_open_extra=0.0)
 
 
-def lens() -> Part:
-    return standard_lens()
-
-
 @cache
 def built_parts() -> dict[str, Built]:
     return {"top": top_shell(), "base": base(), "knob": knob()}
@@ -224,5 +220,4 @@ def case_parts() -> dict[str, Part]:
         "base": built["base"].solid,
         "knob": built["knob"].solid,
         "light strip": light_strip(),
-        "lens": lens(),
     }

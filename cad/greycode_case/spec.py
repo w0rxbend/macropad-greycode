@@ -95,20 +95,24 @@ KNOB_FLUTE_TOP_MARGIN = 1.2  # plain ring under the top chamfer
 M3_TAP_DRILL = 2.5
 M3_MAJOR = 3.0
 
-# ---- OLED -----------------------------------------------------------------------------------
-OLED_BOARD = (*PCB.oled_module_size, 1.6)  # size from board.toml, thickness MEASURE
-OLED_GLASS = (34.5, 23.0, 1.8)  # guess, centred on the active area, MEASURE
+# ---- OLED (direct-view 1.30" IIC V2.2 SH1106 on short 1.3 mm pins, no acrylic lens) ---------------
+OLED_BOARD_CENTRE = (PCB.oled_module_centre[0], 77.75)  # J2 at y = 92.65 + 1.90 back margin on 33.60 board
+OLED_BOARD = (35.44, 33.60, 1.6)  # caliper-measured 1.30" IIC V2.2 PCB
+OLED_GLASS_CENTRE = (PCB.oled_window_centre[0], 76.40)  # glass spans y = 65.40..87.40
+OLED_GLASS = (34.4, 22.0, 1.8)
 OLED_ACTIVE = (29.42, 14.7)
-OLED_HEADER = 2.2  # module underside above the PCB top: needs a low-profile header, MEASURE
-OLED_POCKET_SIDE_CLEARANCE = 0.2
-OLED_POCKET_TOP_CLEARANCE = 0.2  # glass top under the lens ledge, board top under its pocket
-OLED_POCKET_RADIUS = 1.5  # cut from the joint face: tool reach 4.0 (board) and 5.8 (glass)
+OLED_HEADER = 1.3  # short-pin mount (Option A): glass top at 9.1 + 1.3 + 1.6 + 1.8 = 13.8 mm
+OLED_BOARD_POCKET = (37.0, 35.1)  # generous XY + corner clearance around 35.44 x 33.60 PCB
+OLED_BOARD_CEILING = 13.1  # keeps 1.0 mm under key-well floor (14.1); exact 0.2 mm FDM layer boundary
+OLED_GLASS_CLEARANCE = 0.4
+OLED_GLASS_CEILING = 14.1  # hugs 13.8 mm glass top within 0.3 mm; exact 0.2 mm FDM layer boundary
+OLED_POCKET_RADIUS = 1.5
+J2_PIN_POCKET_CENTRE = (PCB.oled_module_centre[0], 92.65)  # relief over the 4 soldered J2 header pin tips
+J2_PIN_POCKET_SIZE = (13.0, 4.5)
+J2_PIN_POCKET_CEILING = 14.9  # 2.9 mm headroom above OLED PCB; exact 0.2 mm FDM layer boundary
 WINDOW_MARGIN = 1.0
-WINDOW_RADIUS = 0.5
-LENS_LEDGE = 1.5
-LENS_DEPTH = 1.0
-LENS_RADIUS = 1.0
-LENS_FIT = 0.1  # per side
+WINDOW_RADIUS = 1.5  # 3 mm end mill reach (3.5 mm from top face)
+WINDOW_BEVEL = 1.9  # 45-degree direct-view viewing bevel up to top_z = 17.6 (no separate lens)
 
 # ---- Light strip (frosted acrylic, laser cut) -----------------------------------------------------
 # Sits in an open-top channel in the base front wall (below CASE.joint_z), directly facing the six
@@ -170,7 +174,7 @@ def bushing_top() -> float:
 
 
 def oled_stack() -> SimpleNamespace:
-    """Heights of the OLED module and its two pockets, bottom up."""
+    """Heights of the OLED module and its pockets, bottom up (direct-view bezel, no separate lens)."""
     bottom = PCB_TOP + OLED_HEADER
     board_top = bottom + OLED_BOARD[2]
     glass_top = board_top + OLED_GLASS[2]
@@ -178,9 +182,9 @@ def oled_stack() -> SimpleNamespace:
         bottom=bottom,
         board_top=board_top,
         glass_top=glass_top,
-        board_ceiling=board_top + OLED_POCKET_TOP_CLEARANCE,
-        glass_ceiling=glass_top + OLED_POCKET_TOP_CLEARANCE,
-        lens_floor=CASE.top_z - LENS_DEPTH,
+        board_ceiling=OLED_BOARD_CEILING,
+        glass_ceiling=OLED_GLASS_CEILING,
+        pin_ceiling=J2_PIN_POCKET_CEILING,
     )
 
 

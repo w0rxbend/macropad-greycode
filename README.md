@@ -29,7 +29,7 @@ Verified on 2026-12-29 on Rev 1 hardware and via `just test`.
 | Configurator | 32 Rust core tests and 9 Node UI tests pass; desktop Tauri shell builds on systems with `webkit2gtk-4.1` | `just test-configurator` |
 | FreeCAD add-on | 11 unittest tests pass against a mock `greyd` (logic tested standalone; not yet run inside FreeCAD) | `just test-freecad` |
 | PCB & order files | Generated KiCad 9 4-layer board (66 x 96 mm; 915 tracks, 221 vias, 0 unrouted pads; DRC, ERC, and `board.toml` contract clean; 51 generator tests pass). Gerbers, drill files, BOM, and CPL in `pcb/fab/` are production-verified on PCBWay and compatible with JLCPCB | `just pcb`, `just pcb-test`, `just pcb-fab` |
-| Case (CNC, FDM & variants) | Parametric build123d models matching the verified Rev 1 PCB. CNC 6061-T6 (`cad/`) passes 20 / 20 self-tests with 0 clashes across 1275 at-rest and 495 pressed part pairs (51 / 51 solids); FDM variant in `cad/PRINT.md`; 3 additional Signature Edition variants (`wedge`, `monolith`, `halo`) with underside `BOOT`/`RESET` pinholes in [`cad/VARIANTS.md`](cad/VARIANTS.md) (verify bought OLED, EC11, and screw dimensions before fabrication) | `just cad`, `just cad-print` |
+| Case (CNC, FDM & variants) | Parametric build123d models matching the verified Rev 1 PCB and caliper-measured `1.30" IIC V2.2` OLED (direct-view 45° bezel, no acrylic lens). CNC 6061-T6 (`cad/`) passes 20 / 20 self-tests with 0 clashes across 1225 at-rest and 484 pressed part pairs (50 / 50 solids); FDM variant in `cad/PRINT.md`; 3 additional Signature Edition variants (`wedge`, `monolith`, `halo`) with underside `BOOT`/`RESET` pinholes in [`cad/VARIANTS.md`](cad/VARIANTS.md) | `just cad`, `just cad-print` |
 | Pin contract | 13 checks confirm firmware, `greyd`, and udev rule agree with `board.toml` | `just check` |
 
 ## What it is
@@ -45,7 +45,7 @@ Verified on 2026-12-29 on Rev 1 hardware and via `just test`.
 | Firmware | QMK + Vial: 16 layers, encoder map, macros, tap dance, combos, VialRGB (`1209:0001`, `vial:f64c2b3c`) |
 | Host | `greyd` (Linux: sway, Hyprland, X11), `greyctl`, FreeCAD add-on, Tauri configurator |
 | PCB | 4-layer 1.6 mm FR-4, 66 x 96 mm, single-sided bottom SMT assembly, 7 x M2 mounting holes |
-| Case | Export-ready CNC 6061-T6 top shell (integrated switch plate) + base + knurled knob + frosted light strip + smoked lens (77 x 107 x 17.6 mm, 35.0 mm to knob top, 7 x M2 x 10 screws); FDM-printable variant in `cad/PRINT.md` |
+| Case | Export-ready CNC 6061-T6 top shell (integrated switch plate & direct-view 45° OLED bezel) + base + knurled knob + frosted light strip (77 x 107 x 17.6 mm, 35.0 mm to knob top, 7 x M2 x 10 screws); FDM-printable variant in `cad/PRINT.md` |
 
 ## Stock keymap
 
@@ -71,7 +71,7 @@ Edit any of it live in Vial; `KC_TRNS` in a profile falls through to the base la
    details and part notes.
 2. **Hand-solder top-side parts.** Solder the two through-hole components on the top face:
    - **Rotary encoder:** `Alps EC11E18244AU` (or compatible 20 mm D-shaft vertical EC11 with push switch)
-   - **OLED module:** 1.3" 128 x 64 SH1106 I2C OLED with `GND, VCC, SCL, SDA` pinout left-to-right
+   - **OLED module:** 1.3" 128 x 64 SH1106 I2C OLED soldered on short (~1.3 mm) header pins with `GND, VCC, SCL, SDA` pinout left-to-right (on `1.30" IIC V2.2` modules with `VCC, GND` default jumpers, swap the back 0-ohm `VDD`/`GND` jumpers)
 3. **Add switches, keycaps, and case.** Snap 9 MX switches into the hot-swap sockets. Export-ready
    enclosure files matching Rev 1 are in [`cad/`](cad/README.md) (CNC 6061-T6) and
    [`cad/PRINT.md`](cad/PRINT.md) (FDM printable). Verify your bought OLED, EC11, and fastener

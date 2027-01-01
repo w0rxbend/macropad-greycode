@@ -6,7 +6,7 @@
       "part": "top",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 27949.7,
+      "volume_mm3": 28104.1,
       "ok": true
     },
     {
@@ -31,13 +31,6 @@
       "ok": true
     },
     {
-      "part": "lens",
-      "solids": 1,
-      "valid": true,
-      "volume_mm3": 666.59,
-      "ok": true
-    },
-    {
       "part": "pcb",
       "solids": 1,
       "valid": true,
@@ -55,7 +48,7 @@
       "part": "oled module",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 3325.74,
+      "volume_mm3": 3267.49,
       "ok": true
     },
     {
@@ -363,12 +356,12 @@
   "interference": [
     {
       "state": "at rest",
-      "pairs": 1275,
+      "pairs": 1225,
       "clashes": []
     },
     {
       "state": "keys and knob pressed (moving parts only)",
-      "pairs": 495,
+      "pairs": 484,
       "clashes": []
     }
   ],
@@ -482,9 +475,9 @@
       "samples": 6000,
       "thinnest_mm": 1.199,
       "at": [
-        62.03,
-        91.2,
-        11.92
+        62.06,
+        94.0,
+        9.14
       ],
       "minimum_mm": 1.0,
       "ok": true
@@ -521,7 +514,7 @@
         "floating deck step",
         "oled board pocket"
       ],
-      "metal_mm": 1.001,
+      "metal_mm": 1.003,
       "minimum_mm": 1.0,
       "ok": true,
       "next": [

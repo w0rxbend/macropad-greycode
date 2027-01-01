@@ -7,7 +7,7 @@ from build123d import Part, Pos
 from . import parts, reference
 from .spec import EC11_PUSH, key_centres
 
-CASE_PARTS = ("top", "base", "knob", "light strip", "lens")
+CASE_PARTS = ("top", "base", "knob", "light strip")
 
 
 @cache
@@ -18,7 +18,6 @@ def case_parts() -> dict[str, Part]:
         "base": built["base"].solid,
         "knob": built["knob"].solid,
         "light strip": parts.light_strip(),
-        "lens": parts.lens(),
     }
 
 

@@ -1,5 +1,5 @@
 """The printed parts in their assembled position, parallel to greycode_case.parts: top shell, base,
-knob and lens with the print fits; the light strip is the CNC solid unchanged.
+knob and light strip with the print fits (direct-view 45-degree OLED bevel, no separate lens).
 
 A builder is written again here only where the CNC one bakes in a value the print needs different.
 """
@@ -7,11 +7,12 @@ A builder is written again here only where the CNC one bakes in a value the prin
 from functools import cache
 from math import cos, radians, sin
 
-from build123d import Axis, Part, Plane, Pos, Rectangle, Sketch, SlotOverall, chamfer, extrude, fillet
+from build123d import Axis, GeomType, Part, Plane, Pos, Rectangle, SlotOverall, chamfer, extrude, fillet
 
 from greycode_case import spec as cnc
 from greycode_case.parts import (
     Built,
+    bevel_oled_window,
     case_outline,
     d_profile,
     flute_band,
@@ -19,6 +20,7 @@ from greycode_case.parts import (
     knob_bore_end,
     knob_counterbore_top,
     light_strip as cnc_light_strip,
+    oled_cuts,
     set_screw_z,
     strip_centre_x,
     strip_ear_y,
@@ -29,8 +31,6 @@ from .spec import (
     CASE,
     FASTENERS,
     FIT,
-    LENS_FLOOR,
-    LENS_THICKNESS,
     PCB,
     SET_SCREW_MAJOR,
     SHADOW_GAP_HEIGHT,
@@ -71,7 +71,7 @@ def top_shell() -> Built:
     cutters = {
         "key well": slab(rounded(cnc.KEY_GRID_CENTRE, well, cnc.WELL_RADIUS), (CASE.plate_top_z, ABOVE)),
         **{f"switch {index + 1}": _switch_cutout(centre) for index, centre in enumerate(cnc.key_centres())},
-        **_oled_cuts(),
+        **oled_cuts(),
         **_encoder_cuts(),
         "usb opening": usb_opening(),
     }
@@ -81,41 +81,23 @@ def top_shell() -> Built:
 
 
 def _relieve_bed_mouths(body: Part) -> Part:
-    """A small chamfer on every opening in the top face (key well, lens recess, bushing hole). That
-    face lies on the bed: the first layer spreads and would narrow each mouth."""
-    bed_face = body.faces().sort_by(Axis.Z)[-1]
-    mouths = [edge for wire in bed_face.inner_wires() for edge in wire.edges()]
-    return chamfer(mouths, SHELL.bed_edge_chamfer)
+    """Elephant-foot relief on the key-well and bushing-hole mouths on the bed face, plus the full
+    45-degree direct-view viewing bevel on the OLED window."""
+    wx, wy = PCB.oled_window_centre
+    bed_face = body.faces().filter_by(GeomType.PLANE).sort_by(Axis.Z)[-1]
+    mouths = [
+        edge
+        for wire in bed_face.inner_wires()
+        if not (abs(wire.bounding_box().center().X - wx) < 2.0 and abs(wire.bounding_box().center().Y - wy) < 2.0)
+        for edge in wire.edges()
+    ]
+    return bevel_oled_window(chamfer(mouths, SHELL.bed_edge_chamfer))
 
 
 def _switch_cutout(centre: tuple[float, float]) -> Part:
     """Square, no dog-bones: a nozzle prints the corner an end mill cannot cut."""
     profile = Pos(*centre) * Rectangle(SWITCH_CUTOUT, SWITCH_CUTOUT)
     return slab(profile, (cnc.PLATE_UNDER - OVER, CASE.plate_top_z + OVER))
-
-
-def _oled_cuts() -> dict[str, Part]:
-    """As the CNC cuts; only the lens recess is deeper (LENS_FLOOR), so the window ledge is thinner."""
-    stack = cnc.oled_stack()
-    grow = cnc.pocket_grow(cnc.OLED_POCKET_RADIUS, cnc.OLED_POCKET_SIDE_CLEARANCE)
-    module, window = tuple(PCB.oled_module_centre), tuple(PCB.oled_window_centre)
-    window_size = (cnc.OLED_ACTIVE[0] + 2 * cnc.WINDOW_MARGIN, cnc.OLED_ACTIVE[1] + 2 * cnc.WINDOW_MARGIN)
-    lens_size = (window_size[0] + 2 * cnc.LENS_LEDGE, window_size[1] + 2 * cnc.LENS_LEDGE)
-    board, glass = cnc.OLED_BOARD, cnc.OLED_GLASS
-    return {
-        "oled board pocket": slab(
-            rounded(module, (board[0] + 2 * grow, board[1] + 2 * grow), cnc.OLED_POCKET_RADIUS),
-            (cnc.PLATE_UNDER - OVER, stack.board_ceiling),
-        ),
-        "oled glass pocket": slab(
-            rounded(window, (glass[0] + 2 * grow, glass[1] + 2 * grow), cnc.OLED_POCKET_RADIUS),
-            (cnc.PLATE_UNDER - OVER, stack.glass_ceiling),
-        ),
-        "oled window": slab(
-            rounded(window, window_size, cnc.WINDOW_RADIUS), (stack.glass_ceiling - OVER, LENS_FLOOR + OVER)
-        ),
-        "lens recess": slab(rounded(window, lens_size, cnc.LENS_RADIUS), (LENS_FLOOR, ABOVE)),
-    }
 
 
 def _encoder_cuts() -> dict[str, Part]:
@@ -267,24 +249,12 @@ def _set_screw_hole(centre: tuple[float, float]) -> Hole:
     )
 
 
-# ---- Lens ------------------------------------------------------------------------------------------
-
-
-def lens_outline() -> Sketch:
-    inset = cnc.WINDOW_MARGIN + cnc.LENS_LEDGE - FIT.lens
-    size = (cnc.OLED_ACTIVE[0] + 2 * inset, cnc.OLED_ACTIVE[1] + 2 * inset)
-    return rounded(tuple(PCB.oled_window_centre), size, cnc.LENS_RADIUS - FIT.lens)
+# ---- Light strip -----------------------------------------------------------------------------------
 
 
 def light_strip() -> Part:
     """The CNC strip solid seated on the printed base's light-channel floor (FIT.strip below joint_z)."""
     return cnc_light_strip(CASE.joint_z - SHADOW_GAP_HEIGHT)
-
-
-def lens() -> Part:
-    """Cut from bought sheet (or printed clear), taped or glued on the ledge. It sits FIT.lens_seat
-    under the top face, so sag of the supported ledge does not leave it proud."""
-    return slab(lens_outline(), (LENS_FLOOR, LENS_FLOOR + LENS_THICKNESS))
 
 
 @cache

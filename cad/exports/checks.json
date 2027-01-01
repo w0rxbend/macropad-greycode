@@ -4,7 +4,7 @@
       "part": "top",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 28283.72,
+      "volume_mm3": 28438.12,
       "ok": true
     },
     {
@@ -29,13 +29,6 @@
       "ok": true
     },
     {
-      "part": "lens",
-      "solids": 1,
-      "valid": true,
-      "volume_mm3": 666.59,
-      "ok": true
-    },
-    {
       "part": "pcb",
       "solids": 1,
       "valid": true,
@@ -53,7 +46,7 @@
       "part": "oled module",
       "solids": 1,
       "valid": true,
-      "volume_mm3": 3325.74,
+      "volume_mm3": 3267.49,
       "ok": true
     },
     {
@@ -361,12 +354,12 @@
   "interference": [
     {
       "state": "at rest",
-      "pairs": 1275,
+      "pairs": 1225,
       "clashes": []
     },
     {
       "state": "keys and knob pressed (moving parts only)",
-      "pairs": 495,
+      "pairs": 484,
       "clashes": []
     }
   ],
@@ -468,9 +461,9 @@
       "samples": 6000,
       "thinnest_mm": 1.199,
       "at": [
-        60.09,
-        57.59,
-        9.96
+        42.18,
+        39.85,
+        10.31
       ],
       "minimum_mm": 1.0,
       "ok": true
@@ -507,7 +500,7 @@
         "key well",
         "oled board pocket"
       ],
-      "metal_mm": 1.001,
+      "metal_mm": 1.003,
       "minimum_mm": 1.0,
       "ok": true,
       "next": [
@@ -606,27 +599,19 @@
       "part": "top",
       "features": [
         {
-          "feature": "oled window",
-          "corners": 4,
-          "radius_mm": 0.5,
-          "wall_mm": 1.7,
-          "reach_mm": 2.7,
-          "from": "top"
-        },
-        {
-          "feature": "lens recess",
-          "corners": 4,
-          "radius_mm": 1.0,
-          "wall_mm": 1.0,
-          "reach_mm": 1.0,
-          "from": "top"
-        },
-        {
           "feature": "encoder pocket",
           "corners": 4,
           "radius_mm": 1.5,
           "wall_mm": 3.3,
           "reach_mm": 6.8,
+          "from": "bottom"
+        },
+        {
+          "feature": "j2 pin pocket",
+          "corners": 4,
+          "radius_mm": 1.5,
+          "wall_mm": 1.8,
+          "reach_mm": 5.8,
           "from": "bottom"
         },
         {
@@ -649,9 +634,17 @@
           "feature": "oled glass pocket",
           "corners": 4,
           "radius_mm": 1.5,
-          "wall_mm": 1.8,
-          "reach_mm": 5.8,
+          "wall_mm": 1.0,
+          "reach_mm": 5.0,
           "from": "bottom"
+        },
+        {
+          "feature": "oled window",
+          "corners": 4,
+          "radius_mm": 1.5,
+          "wall_mm": 1.6,
+          "reach_mm": 3.5,
+          "from": "top"
         },
         {
           "feature": "switch 1",

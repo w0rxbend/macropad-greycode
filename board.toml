@@ -55,7 +55,7 @@ key_y = [50.1, 31.05, 12.0]
 knob = [52.05, 76.0]
 oled_module_centre = [23.0, 77.5]   # 1.3in SH1106 module, MEASURE
 oled_module_size = [35.4, 33.5]     # module board, MEASURE
-oled_window_centre = [23.0, 80.0]   # centre of the active area, MEASURE
+oled_window_centre = [23.0, 79.0]   # centre of the active area (shifted -1.0 mm in Y for 1.30" IIC V2.2)
 usb_x = 33.0                        # USB-C receptacle centred here on the back edge (y = depth)
 usb_face = "bottom"                 # receptacle on the PCB underside, below the OLED module
 usb_mouth_overhang = 0.5            # receptacle mouth past the back edge

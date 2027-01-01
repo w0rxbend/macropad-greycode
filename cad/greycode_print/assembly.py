@@ -20,7 +20,6 @@ def case_parts() -> dict[str, Part]:
         "base": built["base"].solid,
         "knob": built["knob"].solid,
         "light strip": parts.light_strip(),
-        "lens": parts.lens(),
     }
 
 

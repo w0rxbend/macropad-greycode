@@ -11,14 +11,14 @@ layer_height = 0.2           # skins are counted in layers
 materials = ["PETG", "PLA"]  # PETG is the default for the shells (guess: less brittle round a formed thread)
 bed = [180.0, 180.0]         # smallest bed the parts must fit
 bed_margin = 5.0             # room per side for a skirt or brim (guess)
-supports = true              # supports enabled for key well and lens recess
+supports = true              # supports enabled for key well (direct-view 45 deg OLED bevel needs none)
 overhang_limit_deg = 45.0    # a face flatter than this, measured from vertical, counts as overhang
 
 [limits]
 min_wall_lines = 2           # 0.8: thinnest wall a 0.4 nozzle closes
 min_skin_layers = 4          # 0.8: thinnest closed skin along the print height
 min_thread_wall_lines = 3    # 1.2 round a formed thread that sits in a printed ring (the seven M2 standoffs)
-min_drop_in_fit = 0.2        # smallest gap for a part that drops in: lens, strip, PCB, bushing, OLED, encoder
+min_drop_in_fit = 0.2        # smallest gap for a part that drops in: strip, PCB, bushing, OLED, encoder
 min_sliding_fit = 0.1        # radial, knob bore on the shaft
 min_switch_fit = 0.05        # per side, switch in its cut-out: what the opening is expected to print small (guess)
 min_engagement = 3.0         # screw inside the standoff, point included: 1.5 d (guess; 2 d does not fit under the key well)
@@ -30,12 +30,10 @@ set_screw_pilot_ratio = [0.85, 0.95]  # M3 x 0.5 grub screw: 0.85 is near the ta
 
 [shell]
 floor = 2.3                  # CNC 2.4. Whole layers on a 0.3 first layer; 2.4 could print as 2.5, too near the USB plug
-bed_edge_chamfer = 0.3       # elephant-foot relief on the key-well, lens-recess and bushing-hole mouths: one first layer
+bed_edge_chamfer = 0.3       # elephant-foot relief on the key-well and bushing-hole mouths: one first layer
 
 [fit]
 switch_cutout = 0.05         # per side: cut-out 14.1. Guess, MEASURE with a switch
-lens = 0.2                   # per side, lens in its recess. CNC 0.1
-lens_seat = 0.3              # recess this much deeper than the lens: support sag plus tape or glue (guess)
 strip = 0.2                  # per side and in height, strip in its channel. CNC 0.1. Sets the shadow gap to 3.0
 knob_bore = 0.10             # radial, D-bore on the 6.0 / 4.5 shaft. CNC 0.025. Guess, MEASURE
 bushing_hole = 7.8           # diameter. CNC 7.4. 0.4 radial round the M7 bushing
@@ -65,8 +63,8 @@ made = "printed"
 material = "PETG"
 bed_face = "top"
 first_layer_height = 0.3
-supports = ["key well, under the plate web", "lens recess, under the ledge"]
-max_overhang_mm2 = 1800
+supports = ["key well, under the plate web"]
+max_overhang_mm2 = 1650
 
 [parts.base]
 made = "printed"
@@ -85,16 +83,8 @@ supports = []
 max_overhang_mm2 = 40
 
 [parts."light strip"]
-made = "printed"             # other option: frosted acrylic from 1.4 or 1.5 sheet, as the CNC case
+made = "printed"             # other option: frosted acrylic from 2.8 sheet, as the CNC case
 material = "translucent PETG"
-bed_face = "bottom"
-first_layer_height = 0.2
-supports = []
-max_overhang_mm2 = 0
-
-[parts.lens]
-made = "sheet"               # other option: printed clear PETG (hazy, guess: it blurs the display)
-material = "1.0 clear or smoked sheet"
 bed_face = "bottom"
 first_layer_height = 0.2
 supports = []

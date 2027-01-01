@@ -1,6 +1,6 @@
 # greycode case variants — Signature Edition
 
-Three additional hardware-compatible case variations for the **production Rev 1 `greycode` PCB** ([`board.toml`](../board.toml)), leaving the stock CNC ([`README.md`](README.md)) and FDM ([`PRINT.md`](PRINT.md)) models completely untouched.
+Three additional hardware-compatible case variations for the **production Rev 1 `greycode` PCB** ([`board.toml`](../board.toml)), matching the calibrated `1.30" IIC V2.2` direct-view 45° OLED bezel (no acrylic lens, `-1.0 mm` Y-aligned `[23.0, 79.0]` window, short-pin `1.3 mm` OLED mount, and `J2` pin-tip relief) while leaving the stock CNC ([`README.md`](README.md)) and FDM ([`PRINT.md`](PRINT.md)) models independent.
 
 Every variant fits the exact Rev 1 hardware assembly:
 - **66 × 96 × 1.6 mm Rev 1 4-layer PCB** with all **7 × M2 × 10 ISO 10642** countersunk mounting positions
@@ -76,11 +76,11 @@ cad/.venv/bin/ruff check --config cad/pyproject.toml cad/greycode_variants cad/b
 ### Verification summary (all 3 variants)
 
 Every variant passes all automated checks (`checks.json` in `cad/exports_variants/<variant>/`):
-- **Soundness:** `51 of 51` solids valid and closed (`top`, `base`, `knob`, `light_strip`, `lens`, plus 46 Rev 1 PCB/switch/socket/LED/OLED/EC11/USB/screw reference solids)
-- **Interference:** `0 clashes` across **1,275** at-rest pairs and **495** pressed-state pairs
+- **Soundness:** `50 of 50` solids valid and closed (`top`, `base`, `knob`, `light_strip`, plus 46 Rev 1 PCB/switch/socket/LED/OLED/EC11/USB/screw reference solids)
+- **Interference:** `0 clashes` across **1,225** at-rest pairs and **484** pressed-state pairs
 - **Clearances:** Keycaps (at rest & pressed), pressed knob, hot-swap sockets, all 6 bottom-mounted side LEDs (to base, to diffuser, Z-span, and X-aperture), USB-C plug overmold (to top, to base, radial, and above desk plane), PCB hole keepouts, and M2 thread engagement (`2.08 mm`)
-- **Walls & feature gaps:** `≥ 1.0 mm` across 6,000 raycast samples per machined part and all inter-cut / screw-envelope gaps
+- **Walls & feature gaps:** `≥ 1.0 mm` across 6,000 raycast samples per machined part and all inter-cut / screw-envelope gaps (`1.003 mm` between key well / deck step and OLED board pocket)
 - **Signature Edition laser mark:** `2.054 mm` clearance (min `1.5 mm`) from every underside countersink, silicone foot pocket, `BOOT`/`RESET` pinhole, and perimeter bevel; `0.30 mm` stroke width (min `0.18 mm` fibre-laser markable)
-- **Read-back verification:** Every `.step` and `.stl` (and 51-solid `assembly.step`) re-imported and verified watertight with `0 faults`
+- **Read-back verification:** Every `.step` and `.stl` (and 50-solid `assembly.step`) re-imported and verified watertight with `0 faults`
 
 > **Before machining or printing:** As with the stock enclosures, verify your bought 1.3" SH1106 OLED module, EC11 encoder, USB cable overmold, and M2 × 10 fastener dimensions (`MEASURE` items in [`board.toml`](../board.toml) and [`README.md`](README.md#measure)) with calipers. For CNC anodised shells, apply layer `MARK` of `signature_underside.svg` via fibre laser after anodising (`REFERENCE_DO_NOT_ENGRAVE` holds alignment guides only).

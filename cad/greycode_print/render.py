@@ -1,5 +1,5 @@
 """Pictures of the printed case for docs/images/cad_print/: the five views of the CNC case with the
-same cameras, and the five parts on the bed with what hangs over. Drawn from the solids and meshes
+same cameras, and the four parts on the bed with what hangs over. Drawn from the solids and meshes
 the checks and exports use.
 """
 
@@ -19,8 +19,8 @@ from .parts import WITH_CUTS
 from .spec import PARTS, PCB, PRINTING
 
 # Where each part lies in print_orientation.png, bed coordinates. A layout for the picture, not a
-# print job: the strip and the lens are other materials.
-BED_SPOTS = {"top": (8, 8), "base": (95, 8), "knob": (20, 136), "light strip": (60, 130), "lens": (60, 144)}
+# print job: the strip is translucent PETG.
+BED_SPOTS = {"top": (8, 8), "base": (95, 8), "knob": (20, 136), "light strip": (60, 134)}
 BED_LOOK = Look((0.6, 0.62, 0.66))
 PLASTIC = np.array(look_of("top").colour)
 ON_BED = np.array((0.74, 0.76, 0.8))
@@ -85,7 +85,7 @@ def _section_colour(name: str) -> tuple[float, float, float]:
 
 
 def _on_the_bed() -> np.ndarray:
-    """The five parts as they lie on the bed, seen from under it (so left and right are swapped):
+    """The four parts as they lie on the bed, seen from under it (so left and right are swapped):
     light where a part touches the bed, the accent colour where it hangs over (support or a bridge),
     plastic colour elsewhere."""
     width, depth = PRINTING.bed

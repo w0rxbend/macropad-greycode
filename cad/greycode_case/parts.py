@@ -1,5 +1,5 @@
-"""The made parts in their assembled position: top shell, base, knob (6061-T6, CNC) and the two
-acrylic parts (light strip, lens).
+"""The made parts in their assembled position: top shell, base, knob (6061-T6, CNC) and the
+frosted acrylic light strip (direct-view bevelled OLED window, no separate lens).
 
 Each machined part is an outline slab with every cut it gets kept by name, so the checks can measure
 the metal left between cuts.
@@ -9,7 +9,21 @@ from dataclasses import dataclass, field
 from functools import cache
 from math import cos, radians, sin
 
-from build123d import Axis, Circle, Part, Plane, Polygon, Pos, Rectangle, SlotOverall, Sketch, chamfer, extrude, fillet
+from build123d import (
+    Axis,
+    Circle,
+    GeomType,
+    Part,
+    Plane,
+    Polygon,
+    Pos,
+    Rectangle,
+    Sketch,
+    SlotOverall,
+    chamfer,
+    extrude,
+    fillet,
+)
 
 from .shapes import Hole, box, cylinder, pcb_outline, rounded, slab
 from .spec import (
@@ -31,6 +45,8 @@ from .spec import (
     FOOT_DIAMETER,
     FOOT_EDGE,
     FOOT_SPAN,
+    J2_PIN_POCKET_CENTRE,
+    J2_PIN_POCKET_SIZE,
     KEY_GRID_CENTRE,
     KNOB_BORE_CLEARANCE,
     KNOB_BUSHING_GAP,
@@ -43,10 +59,6 @@ from .spec import (
     KNOB_FLUTES,
     KNOB_SKIN,
     LEDS,
-    LENS_DEPTH,
-    LENS_FIT,
-    LENS_LEDGE,
-    LENS_RADIUS,
     M2_DRILL_DEPTH,
     M2_MAJOR,
     M2_TAP_DRILL,
@@ -54,10 +66,12 @@ from .spec import (
     M3_MAJOR,
     M3_TAP_DRILL,
     OLED_ACTIVE,
-    OLED_BOARD,
+    OLED_BOARD_CENTRE,
+    OLED_BOARD_POCKET,
     OLED_GLASS,
+    OLED_GLASS_CENTRE,
+    OLED_GLASS_CLEARANCE,
     OLED_POCKET_RADIUS,
-    OLED_POCKET_SIDE_CLEARANCE,
     OUTLINE_GROW,
     PCB,
     PCB_TOP,
@@ -78,6 +92,7 @@ from .spec import (
     USB_OPENING,
     WELL_RADIUS,
     WELL_SIZE,
+    WINDOW_BEVEL,
     WINDOW_MARGIN,
     WINDOW_RADIUS,
     BASE_BOSS_DIAMETER,
@@ -134,12 +149,24 @@ def top_shell() -> Built:
     cutters = {
         "key well": slab(rounded(KEY_GRID_CENTRE, (WELL_SIZE, WELL_SIZE), WELL_RADIUS), (CASE.plate_top_z, ABOVE)),
         **{f"switch {index + 1}": _switch_cutout(centre) for index, centre in enumerate(key_centres())},
-        **_oled_cuts(),
+        **oled_cuts(),
         **_encoder_cuts(),
         "usb opening": usb_opening(),
     }
     holes = [_standoff_hole(index, centre) for index, centre in enumerate(PCB.holes)]
-    return Built(_drill(_cut_all(body, cutters), holes), below | cutters, holes)
+    solid = bevel_oled_window(_drill(_cut_all(body, cutters), holes))
+    return Built(solid, below | cutters, holes)
+
+
+def bevel_oled_window(body: Part, bevel: float = WINDOW_BEVEL) -> Part:
+    """Chamfer the direct-view OLED window mouth on the top face at 45 degrees (replaces the separate lens)."""
+    wx, wy = PCB.oled_window_centre
+    top_face = max(body.faces().filter_by(GeomType.PLANE), key=lambda f: f.center().Z)
+    for wire in top_face.inner_wires():
+        c = wire.bounding_box().center()
+        if abs(c.X - wx) < 2.0 and abs(c.Y - wy) < 2.0:
+            return chamfer(wire.edges(), bevel)
+    raise RuntimeError("oled window inner wire not found on top face")
 
 
 def _switch_cutout(centre: tuple[float, float]) -> Part:
@@ -152,34 +179,33 @@ def _switch_cutout(centre: tuple[float, float]) -> Part:
     return slab(profile, (PLATE_UNDER - OVER, CASE.plate_top_z + OVER))
 
 
-def _oled_cuts() -> dict[str, Part]:
+def oled_cuts() -> dict[str, Part]:
     stack = oled_stack()
-    grow = pocket_grow(OLED_POCKET_RADIUS, OLED_POCKET_SIDE_CLEARANCE)
-    module, window = tuple(PCB.oled_module_centre), tuple(PCB.oled_window_centre)
+    glass_grow = pocket_grow(OLED_POCKET_RADIUS, OLED_GLASS_CLEARANCE)
+    window = tuple(PCB.oled_window_centre)
     window_size = (OLED_ACTIVE[0] + 2 * WINDOW_MARGIN, OLED_ACTIVE[1] + 2 * WINDOW_MARGIN)
-    lens_size = (window_size[0] + 2 * LENS_LEDGE, window_size[1] + 2 * LENS_LEDGE)
     return {
         "oled board pocket": slab(
-            rounded(module, (OLED_BOARD[0] + 2 * grow, OLED_BOARD[1] + 2 * grow), OLED_POCKET_RADIUS),
+            rounded(OLED_BOARD_CENTRE, OLED_BOARD_POCKET, OLED_POCKET_RADIUS),
             (PLATE_UNDER - OVER, stack.board_ceiling),
         ),
         "oled glass pocket": slab(
-            rounded(window, (OLED_GLASS[0] + 2 * grow, OLED_GLASS[1] + 2 * grow), OLED_POCKET_RADIUS),
+            rounded(
+                OLED_GLASS_CENTRE,
+                (OLED_GLASS[0] + 2 * glass_grow, OLED_GLASS[1] + 2 * glass_grow),
+                OLED_POCKET_RADIUS,
+            ),
             (PLATE_UNDER - OVER, stack.glass_ceiling),
         ),
-        "oled window": slab(
-            rounded(window, window_size, WINDOW_RADIUS), (stack.glass_ceiling - OVER, stack.lens_floor + OVER)
+        "j2 pin pocket": slab(
+            rounded(J2_PIN_POCKET_CENTRE, J2_PIN_POCKET_SIZE, OLED_POCKET_RADIUS),
+            (PLATE_UNDER - OVER, stack.pin_ceiling),
         ),
-        "lens recess": slab(rounded(window, lens_size, LENS_RADIUS), (stack.lens_floor, ABOVE)),
+        "oled window": slab(
+            rounded(window, window_size, WINDOW_RADIUS),
+            (PLATE_UNDER - OVER, ABOVE),
+        ),
     }
-
-
-def lens_outline() -> Sketch:
-    size = (
-        OLED_ACTIVE[0] + 2 * (WINDOW_MARGIN + LENS_LEDGE - LENS_FIT),
-        OLED_ACTIVE[1] + 2 * (WINDOW_MARGIN + LENS_LEDGE - LENS_FIT),
-    )
-    return rounded(tuple(PCB.oled_window_centre), size, LENS_RADIUS - LENS_FIT)
 
 
 def _encoder_cuts() -> dict[str, Part]:
@@ -388,11 +414,6 @@ def light_strip(z_bottom: float | None = None) -> Part:
     points = [(x + px, py) for px, py in half_outline] + [(x - px, py) for px, py in reversed(half_outline)]
     floor_z = CASE.joint_z - SHADOW_GAP_HEIGHT if z_bottom is None else z_bottom
     return Pos(0, 0, floor_z) * extrude(Polygon(*points, align=None), STRIP_THICKNESS)
-
-
-def lens() -> Part:
-    """Smoked glass or acrylic, glued on the ledge, flush with the top face."""
-    return slab(lens_outline(), (CASE.top_z - LENS_DEPTH, CASE.top_z))
 
 
 @cache

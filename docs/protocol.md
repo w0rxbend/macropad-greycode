@@ -39,8 +39,11 @@ VIA sends every frame back. The pad overwrites bytes 2.. with the reply:
 
 ## Rules
 
-- **Liveness.** The pad drops the host after 5 s without a frame: base layer, no labels, no alert,
-  no key colours. greyd sends HEARTBEAT every second.
+- **Liveness & standalone fallback.** `greyd` is optional. Without it (or after 5 s without a frame),
+  the pad runs standalone: base layer, no alert, no host LED overrides, and the OLED displays live
+  decoded keymap and rotary-encoder labels directly from Vial's EEPROM. When `greyd` connects (sending
+  `HEARTBEAT` every second), `*` appears in the OLED header and `greyd`'s profile layer, custom labels,
+  accent colours, and alerts layer on top.
 - **PROFILE resets** the labels and the key colours. Send LABEL frames after it.
 - **Layers.** The profile layer becomes QMK's default layer. FN is layer 15 and momentary, so it stays
   on top. `KC_TRNS` in a profile falls through to layer 0. Layers 1-14 are for profiles.

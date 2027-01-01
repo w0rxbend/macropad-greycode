@@ -52,11 +52,13 @@ Anything that can run a command can use it: a CI watcher, a build script, a Free
 
 | Event | Result |
 |---|---|
-| greyd stops or crashes | Pad times out after 5 s: base layer, lights back to the RGB effect |
-| Pad unplugged | greyd keeps running, finds it again within 1 s of replug, resends the profile |
-| Config file broken | greyd logs the error and keeps the last good config |
-| Vial in front | greyd pauses (no frames); pad shows its base layer |
-| Not on sway | greyd logs it; alerts and HOST keys work, app profiles do not |
+| No `greyd` installed / other OS | Standalone mode: OLED shows active layer, all 9 live Vial key labels (with `KC_TRNS` fallthrough), and knob CCW/CW actions directly from EEPROM |
+| `greyd` stops or crashes | Pad times out after 5 s: base layer, lights back to the RGB effect, OLED seamlessly returns to standalone live Vial labels |
+| Pad unplugged | `greyd` keeps running, finds it again within 1 s of replug, resends the extended profile (`*` indicator lights up) |
+| Momentary `FN` held while `greyd` linked | OLED temporarily displays `FN`'s live Vial RGB/Boot labels and knob brightness actions until released |
+| Config file broken | `greyd` logs the error and keeps the last good config |
+| Vial in front | `greyd` pauses (no frames); pad shows its standalone live Vial keymap |
+| Not on sway / Hyprland / X11 | `greyd` logs it; alerts and HOST keys work, app profiles do not |
 
 ### Security
 
@@ -73,7 +75,7 @@ Anything that can run a command can use it: a CI watcher, a build script, a Free
 
 | # | Slice | State |
 |---|---|---|
-| 1 | Firmware + host core | Running on Rev 1 hardware. QMK/Vial firmware (`firmware/dist/greycode_vial.uf2`) flashed and verified on 4/4 boards (`1209:0001`, `worxbend` / `greycode`, `vial:f64c2b3c`); host link (11 C tests), `greyd` + `greyctl` (47 Rust tests), and pin/USB contract (13 checks across firmware, `greyd`, and udev) clean |
+| 1 | Firmware + host core | Running on Rev 1 hardware. QMK/Vial firmware (`firmware/dist/greycode_vial.uf2`) flashed and verified on 4/4 boards (`1209:0001`, `worxbend` / `greycode`, `vial:f64c2b3c`) with standalone live Vial OLED labels + optional `greyd` extended mode; host link (12 C tests), `greyd` + `greyctl` (47 Rust tests), and pin/USB contract (13 checks across firmware, `greyd`, and udev) clean |
 | 2 | PCB ([`pcb/`](../pcb/README.md)) | **Final Rev 1 — ordered & SMT-assembled at PCBWay (4/4 boards verified, 0 defects)**, ready to order from [`pcb/fab/`](../pcb/fab/) (PCBWay-verified, JLCPCB-compatible); 51 generator tests clean |
 | 3 | Enclosures ([`cad/`](../cad/README.md), [`VARIANTS.md`](../cad/VARIANTS.md)) | Export-ready build123d stock CNC, FDM (`PRINT.md`), and 3 Signature Edition variants (`wedge`, `monolith`, `halo` with `BOOT`/`RESET` pinholes and `Oleksandr B` laser mark), automated checks, STEP/STL, and renders matching Rev 1 PCB. Verify bought OLED, EC11, and screw dimensions (`MEASURE` tags) before machining or printing |
 | 4 | Configurator ([`configurator/`](../configurator/README.md)) | Core and UI logic tested (32 Rust + 9 Node tests). Building the Tauri desktop window requires `webkit2gtk-4.1` |

@@ -1,9 +1,12 @@
 # greyd
 
-Linux daemon for the greycode pad. It watches which window has focus (sway, Hyprland or X11),
-switches the pad to that app's layer, shows labels on its OLED, lights alerts and runs commands for
-HOST keys. Apps can report what they are doing (FreeCAD: workbench, open sketch) to pick a
-sub-state of their profile. `greyctl` talks to it.
+Optional Linux daemon that unlocks extended host capabilities for the greycode pad. Out of the box
+without `greyd`, the pad's OLED already shows the active layer, 9 key labels, and knob actions
+decoded live from Vial's keymap. Running `greyd` layers host awareness on top (`*` in the OLED
+top-right corner): it watches which window has focus (sway, Hyprland or X11), switches the pad to
+that app's layer, shows custom semantic labels and alert banners on the OLED, drives front-edge and
+per-key RGB indicators, and runs shell commands for `HOST_0..HOST_7` keys. Apps can also report
+sub-states (FreeCAD: workbench, open sketch). `greyctl` talks to it.
 
 > **Focus backend support:** sway (and i3 IPC) is verified live; Hyprland and X11 are implemented
 > and covered by unit tests. No KDE or GNOME Wayland backend yet — on those compositors `greyd`

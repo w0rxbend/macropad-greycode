@@ -24,7 +24,7 @@ Verified on 2026-12-29 on Rev 1 hardware and via `just test`.
 |---|---|---|
 | Real hardware (Rev 1 PCB) | **4 / 4 PCBWay-assembled boards verified, zero defects.** 4-layer 1.6 mm FR-4, USB-C (`HRO TYPE-C-31-M-12`), 5.1k CC, `USBLC6-2SC6` ESD, 27 ohm D+/D-, 500 mA polyfuse, `AP2112K-3.3` LDO, RP2040 + internal 1.1 V VREG + 12 MHz `ABM8-272-T3` crystal, `W25Q128JVSIQ` 16 MB QSPI flash, QMK/Vial firmware (`1209:0001`, `worxbend` / `greycode`, `vial:f64c2b3c`), `74LVC1T45` level shifter + 330 ohm resistor, all 60 / 60 RGB LEDs (9 `SK6812MINI-E` + 6 `SK6812 SIDE-A` per board), and bottom-side `CPG151101S11-2` MX hot-swap sockets | Hardware bring-up (4/4) |
 | Firmware | QMK/Vial for RP2040 (`firmware/dist/greycode_vial.uf2`, vial-qmk `dd43959a`); UF2 flashing, boot, and USB/Vial enumeration verified on all 4 boards | `just firmware` |
-| Host link (pad side) | 11 native C tests pass under ASan + UBSan | `just test-firmware` |
+| Host link (pad side) | 12 native C tests pass under ASan + UBSan (including standalone Vial keycode/OLED decoding) | `just test-firmware` |
 | `greyd`, `greyctl` | 47 Rust tests pass; clippy and rustfmt clean. sway backend verified live; Hyprland and X11 tested in unit/socket tests | `just test-host` |
 | Configurator | 32 Rust core tests and 9 Node UI tests pass; desktop Tauri shell builds on systems with `webkit2gtk-4.1` | `just test-configurator` |
 | FreeCAD add-on | 11 unittest tests pass against a mock `greyd` (logic tested standalone; not yet run inside FreeCAD) | `just test-freecad` |
@@ -40,7 +40,7 @@ Verified on 2026-12-29 on Rev 1 hardware and via `just test`.
 | USB & Power | Bottom-side USB-C (`HRO TYPE-C-31-M-12`), 5.1k CC resistors, `USBLC6-2SC6` ESD, 27 ohm D+/D-, 500 mA polyfuse, `AP2112K-3.3` 3.3 V LDO |
 | Keys | 9 x MX on bottom-side `CPG151101S11-2` hot-swap sockets, one GPIO each (no diodes) |
 | Knob | Through-hole EC11 with push (`Alps EC11E18244AU` or compatible 20 mm D-shaft vertical EC11). Tap: mute. Hold: FN layer |
-| Display | Through-hole 1.3" 128 x 64 I2C OLED (SH1106, 4-pin header `GND, VCC, SCL, SDA` left-to-right): profile name, 9 key labels, alert banner |
+| Display | Through-hole 1.3" 128 x 64 I2C OLED (SH1106, 4-pin header `GND, VCC, SCL, SDA` left-to-right): standalone live Vial layer, 9 key labels & knob actions out of the box; extended app profile names, custom labels & alert banners when `greyd` is running |
 | Lighting | `74LVC1T45` 3.3 V -> 5 V level shifter + 330 ohm resistor driving 15 RGB LEDs: 9 reverse-mount `SK6812MINI-E` per-key + 6 front-edge `SK6812 SIDE-A` |
 | Firmware | QMK + Vial: 16 layers, encoder map, macros, tap dance, combos, VialRGB (`1209:0001`, `vial:f64c2b3c`) |
 | Host | `greyd` (Linux: sway, Hyprland, X11), `greyctl`, FreeCAD add-on, Tauri configurator |
@@ -82,10 +82,17 @@ Edit any of it live in Vial; `KC_TRNS` in a profile falls through to the base la
 1. **Flash firmware.** Hold BOOT while plugging in USB-C (or double-tap RESET), then copy
    [`firmware/dist/greycode_vial.uf2`](firmware/dist/greycode_vial.uf2) to the `RPI-RP2` drive.
    The pad boots and enumerates as `1209:0001` (`worxbend` / `greycode`, `vial:f64c2b3c`).
-2. **Install `greyd` and the udev rule.** Follow [`host/README.md`](host/README.md).
-3. **Configure profiles.** Copy [`host/config.example.toml`](host/config.example.toml) to
+   **Standalone mode works immediately:** the OLED displays the active layer, all 9 live key labels,
+   and rotary knob actions directly from Vial's keymap (updating live whenever you remap keys in
+   [Vial](https://get.vial.today)).
+2. **(Optional) Install `greyd` for extended host capabilities.** Follow [`host/README.md`](host/README.md)
+   to unlock automatic per-app & FreeCAD workbench switching, custom TOML profile labels, edge RGB
+   accent colours, `HOST_0..HOST_7` shell actions, and `greyctl` alert banners (`*` appears in the
+   OLED top-right corner while `greyd` is linked).
+3. **Configure profiles (when using `greyd`).** Copy [`host/config.example.toml`](host/config.example.toml) to
    `~/.config/greycode/config.toml` and edit your app rules, labels, colours, and HOST actions.
-4. **Edit keymaps.** Open [Vial](https://get.vial.today) and modify any layer; changes apply immediately.
+4. **Edit keymaps.** Open [Vial](https://get.vial.today) and modify any layer; changes apply immediately
+   on both the keys and the standalone OLED view.
 5. **Send alerts.** Run `greyctl alert error "CI failed" --timeout 60` from scripts or CI hooks.
 6. **FreeCAD states.** Install the add-on ([`freecad/README.md`](freecad/README.md)): entering a
    sketch switches the pad to the Sketcher layer automatically.
